@@ -13,8 +13,8 @@ window.SITE = {
   facebook:  "https://www.facebook.com/exquisitstyling/",
   instagram: "https://www.instagram.com/xquisite_styling/",
   hours: [
-    ["Mon – Fri", "08:00 – 17:00"],
-    ["Saturday",  "08:00 – 13:00"],
+    ["Tue – Sat", "09:00 – 17:00"],
+    ["Monday",    "Home visits only"],
     ["Sunday",    "Closed"]
   ]
 };

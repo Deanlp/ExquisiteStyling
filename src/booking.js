@@ -22,9 +22,9 @@ const addDays = (date, n) => {
 };
 const weekday = (date) => new Date(date + "T00:00:00Z").getUTCDay();
 
-export function openingHours(date) {
+export function openingHours(date, mode = "salon") {
   if (!DATE_RE.test(date) || BOOKING.closedDates.includes(date)) return null;
-  const h = BOOKING.hours[weekday(date)];
+  const h = (BOOKING.hours[mode] || BOOKING.hours.salon)[weekday(date)];
   return h ? [toMin(h[0]), toMin(h[1])] : null;
 }
 
@@ -82,7 +82,7 @@ export async function busyByDate(DB, from, to) {
 
 /** Free start times for a date, given total service minutes and mode. */
 export function freeSlots(date, mins, mode, busy = []) {
-  const hrs = openingHours(date);
+  const hrs = openingHours(date, mode);
   if (!hrs) return [];
   const now = localNow();
   if (date < now.date || date > lastBookableDate()) return [];

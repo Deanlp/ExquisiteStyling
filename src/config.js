@@ -11,15 +11,27 @@ export const BOOKING = {
   mobileTravelMinutes: 30,    // blocked before AND after every home visit
   maxServicesPerBooking: 6,
 
-  // Working hours per weekday (0 = Sunday). null = closed.
+  // Working hours per weekday (0 = Sunday, 1 = Monday ... 6 = Saturday). null = not offered that day.
+  // "salon" = appointments at the salon, "mobile" = home visits.
   hours: {
-    0: null,
-    1: ["08:00", "17:00"],
-    2: ["08:00", "17:00"],
-    3: ["08:00", "17:00"],
-    4: ["08:00", "17:00"],
-    5: ["08:00", "17:00"],
-    6: ["08:00", "13:00"],
+    salon: {
+      0: null,                // Sunday: closed
+      1: null,                // Monday: home visits only
+      2: ["09:00", "17:00"],
+      3: ["09:00", "17:00"],
+      4: ["09:00", "17:00"],
+      5: ["09:00", "17:00"],
+      6: ["09:00", "17:00"],
+    },
+    mobile: {
+      0: null,                // Sunday: closed
+      1: ["09:00", "17:00"],  // Monday: home visits day
+      2: ["09:00", "17:00"],  // Tue-Sat: home visits fit around salon bookings.
+      3: ["09:00", "17:00"],  //   Set these to null to offer home visits on Mondays only.
+      4: ["09:00", "17:00"],
+      5: ["09:00", "17:00"],
+      6: ["09:00", "17:00"],
+    },
   },
 
   // Optional: dates the salon is fully closed (public holidays, leave).
