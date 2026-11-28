@@ -1,3 +1,7 @@
 User-agent: *
+Disallow: /admin
 Disallow: /admin.html
 Disallow: /api/
+
+# Update this URL when the custom domain is connected
+Sitemap: https://exquisitestyling.dean-lepere.workers.dev/sitemap.xml
