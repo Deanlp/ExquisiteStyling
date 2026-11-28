@@ -307,8 +307,8 @@ footer a:hover{color:var(--gold-light)}
 <body>
 
 <!-- ============================================================
-     EDIT YOUR CONTACT DETAILS IN THE "SITE" SETTINGS AT THE BOTTOM
-     OF THIS FILE (search for: const SITE). They update everywhere.
+     EDIT YOUR CONTACT DETAILS IN site.js — they update every page.
+     Booking hours, services and durations live in lib/config.js.
      ============================================================ -->
 
 <header id="top">
@@ -323,7 +323,7 @@ footer a:hover{color:var(--gold-light)}
       <li><a href="#services">Services</a></li>
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a href="#book" class="btn btn-gold">Book Now</a></li>
+      <li><a href="book.html" class="btn btn-gold">Book Now</a></li>
     </ul>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   </div>
@@ -338,7 +338,7 @@ footer a:hover{color:var(--gold-light)}
       <h1>Hair, crafted<br>with <em class="gold-text">decades</em><br>of artistry.</h1>
       <p class="lead">Exquisite Styling brings a lifetime of expertise to every cut, colour and blow-dry, in our private salon or in the comfort of your own home.</p>
       <div class="hero-ctas">
-        <a href="#book" class="btn btn-gold">Book an Appointment</a>
+        <a href="book.html" class="btn btn-gold">Book Online</a>
         <a href="#experience" class="btn btn-ghost">Mobile Service</a>
       </div>
     </div>
@@ -437,7 +437,7 @@ footer a:hover{color:var(--gold-light)}
           <li>Convenient appointment times</li>
           <li>Personal consultation with every visit</li>
         </ul>
-        <a href="#book" class="btn btn-ghost" data-mode="salon">Book in Salon</a>
+        <a href="book.html?mode=salon" class="btn btn-ghost">Book in Salon</a>
       </article>
       <article class="way featured reveal">
         <span class="ribbon">Signature</span>
@@ -451,7 +451,7 @@ footer a:hover{color:var(--gold-light)}
           <li>Wedding, matric dance &amp; event styling on location</li>
           <li>Care home &amp; home-bound clients welcome</li>
         </ul>
-        <a href="#book" class="btn btn-ghost" data-mode="mobile">Request a Home Visit</a>
+        <a href="book.html?mode=mobile" class="btn btn-ghost">Book a Home Visit</a>
       </article>
     </div>
   </div>
@@ -522,7 +522,7 @@ footer a:hover{color:var(--gold-light)}
       <p>Booking a home visit is effortless. Here is how it works.</p>
     </div>
     <div class="steps">
-      <div class="step reveal"><h4>Get in Touch</h4><p>Send us a WhatsApp, call, or complete the booking form with your preferred day and time.</p></div>
+      <div class="step reveal"><h4>Get in Touch</h4><p>Book online and choose an available time, or send us a WhatsApp or call.</p></div>
       <div class="step reveal"><h4>Consultation</h4><p>We'll chat about your hair, the services you'd like and who in the family is being pampered.</p></div>
       <div class="step reveal"><h4>We Arrive</h4><p>Arriving on time and fully equipped, we set up neatly in a space that suits you.</p></div>
       <div class="step reveal"><h4>Relax &amp; Enjoy</h4><p>Sit back for salon-quality results, and we leave your home exactly as we found it.</p></div>
@@ -572,7 +572,8 @@ footer a:hover{color:var(--gold-light)}
     <div class="book-info reveal">
       <span class="eyebrow">Reservations</span>
       <h2>Reserve your<br><em>moment.</em></h2>
-      <p>Appointments are by booking only, so every client receives our full, unhurried attention. Send a request and we'll confirm your time personally.</p>
+      <p>Appointments are by booking only, so every client receives our full, unhurried attention. See live availability and choose your time online.</p>
+      <p><a href="book.html" class="btn btn-gold">Book Online — See Available Times</a></p>
       <ul class="contact-list">
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg>
@@ -596,8 +597,8 @@ footer a:hover{color:var(--gold-light)}
     </div>
 
     <form class="form reveal" id="bookingForm" novalidate>
-      <h3>Booking Request</h3>
-      <p>Your request opens in WhatsApp, ready to send.</p>
+      <h3>Prefer WhatsApp?</h3>
+      <p>Send us a request instead, and it opens in WhatsApp ready to send.</p>
 
       <div class="choice" role="radiogroup" aria-label="Where would you like your appointment?">
         <input type="radio" name="where" id="w-salon" value="In the salon" checked>
@@ -681,28 +682,9 @@ footer a:hover{color:var(--gold-light)}
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.3a.5.5 0 000-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
 </a>
 
+<script src="site.js"></script>
 <script>
-/* =================================================================
-   SITE SETTINGS — update these and every page element follows.
-   whatsapp: international format, digits only (e.g. 27821234567)
-   ================================================================= */
-const SITE = {
-  years:     "30+",                                   // years of experience
-  phone:     "000 000 0000",                          // display format
-  whatsapp:  "27000000000",                           // 27 + number without leading 0
-  email:     "hello@example.co.za",
-  address:   "Salon address, Suburb, Cape Town",
-  mapQuery:  "Exquisite Styling Cape Town",           // used for the Google Maps link
-  area:      "Cape Town & surrounds",
-  facebook:  "https://www.facebook.com/exquisitstyling/",
-  instagram: "https://www.instagram.com/xquisite_styling/",
-  hours: [
-    ["Mon – Fri", "08:00 – 17:00"],
-    ["Saturday",  "08:00 – 13:00"],
-    ["Sunday",    "Closed"]
-  ]
-};
-
+const SITE = window.SITE;
 (function(){
   const links = {
     tel:       "tel:" + SITE.phone.replace(/[^\d+]/g,""),

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bookings Diary | Exquisite Styling</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#fbf8f2;--ink:#1c1a17;--soft:#5a544b;--muted:#a39d92;--gold:#b08d3c;--gold-deep:#8a6a22;--line:rgba(176,141,60,.3);
+  --grad:linear-gradient(135deg,#8a6a22,#c9a54e 35%,#f1e0a6 50%,#c9a54e 65%,#8a6a22)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ivory);color:var(--ink);font:300 15px/1.6 'Jost',Arial,sans-serif}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{font-size:26px}
+header h1 em{color:var(--gold-deep)}
+button,input,select{font:inherit;color:inherit}
+.btn{border:1px solid var(--gold);background:#fff;padding:9px 16px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.btn.gold{background:var(--grad);color:#fff;border-color:transparent}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.red{border-color:#b54848;color:#b54848}
+.card{background:#fff;border:1px solid var(--line);padding:26px;margin:22px 0}
+.login{max-width:380px;margin:80px auto;text-align:center}
+.login input{width:100%;padding:12px;border:1px solid var(--line);margin:18px 0 12px}
+.err{color:#b54848;font-size:14px;margin-top:10px;min-height:20px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.bar label{font-size:12px;color:var(--soft)}
+.bar input,.bar select{padding:8px 10px;border:1px solid var(--line);background:#fff}
+.day{margin-top:28px}
+.day h2{font-size:26px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline}
+.day h2 small{font:400 12px 'Jost';color:var(--muted);letter-spacing:.1em}
+.bk{display:grid;grid-template-columns:110px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid rgba(176,141,60,.15);align-items:start}
+.bk .t{font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.1}
+.bk .t small{display:block;font:400 12px 'Jost';color:var(--muted)}
+.bk .who strong{font-weight:500}
+.tag{display:inline-block;font-size:10px;letter-spacing:.15em;text-transform:uppercase;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.tag.mobile{background:var(--ink);color:#f1e0a6}
+.tag.salon{border:1px solid var(--gold);color:var(--gold-deep)}
+.tag.block{background:#eee;color:#666}
+.meta{font-size:13px;color:var(--soft)}
+.meta a{color:var(--gold-deep);border-bottom:1px solid var(--line)}
+.cancelled{opacity:.4;text-decoration:line-through}
+.acts{display:flex;flex-direction:column;gap:6px}
+.empty{color:var(--muted);padding:30px 0;text-align:center}
+.block-form{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:10px;align-items:end;margin-top:12px}
+.block-form label{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--soft);display:flex;flex-direction:column;gap:4px}
+.block-form input{padding:8px 10px;border:1px solid var(--line)}
+@media(max-width:700px){.bk{grid-template-columns:80px 1fr}.bk .acts{grid-column:1/-1;flex-direction:row}.block-form{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Exquisite Styling · <em>Diary</em></h1><div id="hdrActs" hidden><button class="btn" id="refresh">Refresh</button> <button class="btn" id="logout">Log out</button></div></div></header>
+
+<div class="wrap">
+  <div class="card login" id="login">
+    <h2 style="font-size:30px">Bookings Diary</h2>
+    <p class="meta">Enter the admin password set in Cloudflare.</p>
+    <form id="loginForm"><input type="password" id="pw" autocomplete="current-password" placeholder="Password" required><button class="btn gold" style="width:100%">Open Diary</button></form>
+    <div class="err" id="loginErr"></div>
+  </div>
+
+  <div id="app" hidden>
+    <div class="card">
+      <h3 style="font-size:22px">Block out time</h3>
+      <p class="meta">Leave, personal appointments or a full day off. Leave the times empty to block the whole day.</p>
+      <form class="block-form" id="blockForm">
+        <label>Date<input type="date" id="bDate" required></label>
+        <label>From<input type="time" id="bStart" step="1800"></label>
+        <label>To<input type="time" id="bEnd" step="1800"></label>
+        <label>Note<input id="bNote" placeholder="e.g. Leave"></label>
+        <button class="btn dark">Block</button>
+      </form>
+      <div class="err" id="blockErr"></div>
+    </div>
+
+    <div class="bar">
+      <label>Show <select id="range"><option value="upcoming">Upcoming</option><option value="past">Past 30 days</option></select></label>
+      <label><input type="checkbox" id="showCancelled"> Show cancelled</label>
+    </div>
+    <div id="list"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let pw = sessionStorageGet();
+  function sessionStorageGet() { try { return sessionStorage.getItem("es_pw") || ""; } catch { return ""; } }
+  function sessionStorageSet(v) { try { v ? sessionStorage.setItem("es_pw", v) : sessionStorage.removeItem("es_pw"); } catch {} }
+
+  async function api(path, body) {
+    const r = await fetch(path, { method: body ? "POST" : "GET", headers: { authorization: "Bearer " + pw, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 401) { logout(); throw new Error(d.error || "Wrong password."); }
+    if (!r.ok) throw new Error(d.error || "Request failed");
+    return d;
+  }
+  const today = () => new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
+  const addDays = (d, n) => { const x = new Date(d + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+  const fmtDate = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const waNum = (p) => { let n = p.replace(/\D/g, ""); if (n.startsWith("0")) n = "27" + n.slice(1); return n; };
+
+  async function load() {
+    $("list").innerHTML = '<p class="empty">Loading…</p>';
+    const past = $("range").value === "past";
+    const q = past ? `?from=${addDays(today(), -30)}&to=${addDays(today(), -1)}` : `?from=${today()}`;
+    let data;
+    try { data = await api("/api/admin/bookings" + q); } catch (e) { $("list").innerHTML = `<p class="empty">${esc(e.message)}</p>`; return; }
+    let rows = data.bookings;
+    if (!$("showCancelled").checked) rows = rows.filter((r) => r.status !== "cancelled");
+    if (past) rows.reverse();
+    if (!rows.length) { $("list").innerHTML = '<p class="empty">No bookings to show.</p>'; return; }
+    const byDay = {};
+    rows.forEach((r) => (byDay[r.date] ||= []).push(r));
+    $("list").innerHTML = Object.entries(byDay).map(([d, list]) => `
+      <div class="day"><h2>${fmtDate(d)} <small>${list.filter((r) => r.kind === "booking" && r.status === "confirmed").length} booking(s)</small></h2>
+      ${list.map((r) => r.kind === "block" ? `
+        <div class="bk ${r.status === "cancelled" ? "cancelled" : ""}"><div class="t">${r.start}<small>to ${r.end === "24:00" ? "end of day" : r.end}</small></div>
+          <div class="who"><strong>Blocked</strong><span class="tag block">Time off</span><div class="meta">${esc(r.notes)}</div></div>
+          <div class="acts">${r.status === "confirmed" ? `<button class="btn" data-cancel="${r.id}" data-label="remove this block">Unblock</button>` : ""}</div></div>` : `
+        <div class="bk ${r.status === "cancelled" ? "cancelled" : ""}"><div class="t">${r.start}<small>to ${r.end}</small></div>
+          <div class="who"><strong>${esc(r.name)}</strong><span class="tag ${r.mode}">${r.mode === "mobile" ? "Home visit" : "Salon"}</span>
+            <div>${esc(r.services)}</div>
+            <div class="meta"><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a> · <a href="https://wa.me/${waNum(r.phone)}" target="_blank" rel="noopener">WhatsApp</a>${r.email ? ` · <a href="mailto:${esc(r.email)}">${esc(r.email)}</a>` : ""}</div>
+            ${r.address ? `<div class="meta">📍 <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.address)}" target="_blank" rel="noopener">${esc(r.address)}</a></div>` : ""}
+            ${r.notes ? `<div class="meta"><em>${esc(r.notes)}</em></div>` : ""}
+            <div class="meta" style="font-size:11px">Ref ${esc(r.ref)}${r.status === "cancelled" ? " · CANCELLED" : ""}</div></div>
+          <div class="acts">${r.status === "confirmed" ? `<button class="btn red" data-cancel="${r.id}" data-label="cancel ${esc(r.name)}'s booking">Cancel</button>` : ""}</div></div>`).join("")}
+      </div>`).join("");
+  }
+
+  $("list").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-cancel]"); if (!b) return;
+    if (!confirm("Are you sure you want to " + b.dataset.label + "? The time becomes bookable again.")) return;
+    try { await api("/api/admin/cancel", { id: Number(b.dataset.cancel) }); load(); } catch (err) { alert(err.message); }
+  });
+
+  $("blockForm").addEventListener("submit", async (e) => {
+    e.preventDefault(); $("blockErr").textContent = "";
+    try {
+      await api("/api/admin/block", { date: $("bDate").value, start: $("bStart").value, end: $("bEnd").value, note: $("bNote").value });
+      e.target.reset(); load();
+    } catch (err) { $("blockErr").textContent = err.message; }
+  });
+
+  function show() { $("login").hidden = true; $("app").hidden = false; $("hdrActs").hidden = false; load(); }
+  function logout() { pw = ""; sessionStorageSet(""); $("login").hidden = false; $("app").hidden = true; $("hdrActs").hidden = true; }
+  $("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault(); pw = $("pw").value; $("loginErr").textContent = "";
+    try { await api("/api/admin/bookings?from=" + today() + "&to=" + today()); sessionStorageSet(pw); show(); }
+    catch (err) { $("loginErr").textContent = err.message; }
+  });
+  $("logout").onclick = logout;
+  $("refresh").onclick = load;
+  $("range").onchange = load;
+  $("showCancelled").onchange = load;
+  if (pw) show();
+})();
+</script>
+</body>
+</html>
