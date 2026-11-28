@@ -14,7 +14,7 @@
       "binding": "DB",
       "database_name": "exquisite-bookings",
       // Paste the Database ID from Cloudflare → Storage & Databases → D1 → exquisite-bookings
-      "database_id": "PASTE-DATABASE-ID-HERE"
+      "database_id": "f30beb55-3f11-4fd8-8151-da5482978395"
     }
   ],
   "observability": { "enabled": true }
