@@ -1,30 +1,31 @@
 # Exquisite Styling — Website
 
-Static website plus an online booking system, hosted on Cloudflare Pages.
+Website plus online booking, deployed as a Cloudflare Worker (static assets + API).
 
-| File | What it is |
+| Path | What it is |
 |---|---|
-| `index.html` | Main website |
-| `book.html` | Online booking page (live availability) |
-| `admin.html` | Stylist's private diary: see bookings, cancel, block time off |
-| `site.js` | **Contact details** (phone, WhatsApp, address, hours shown on the site) |
-| `lib/config.js` | **Booking rules**: working hours, services & durations, notice period, travel buffer, closed dates |
-| `functions/api/*` | Booking API (runs on Cloudflare Pages Functions) |
+| `public/index.html` | Main website |
+| `public/book.html` | Online booking page (live availability) |
+| `public/admin.html` | Stylist's private diary: see bookings, cancel, block time off |
+| `public/site.js` | **Contact details** shown on the site (phone, WhatsApp, address, hours) |
+| `src/config.js` | **Booking rules**: working hours, services & durations, notice period, travel buffer, closed dates |
+| `src/index.js`, `src/api/*` | Booking API |
+| `wrangler.jsonc` | Cloudflare config (Worker name, D1 database binding) |
 
-## One-time Cloudflare setup for bookings
+## One-time Cloudflare setup
+1. **Storage & Databases → D1 → Create** a database named `exquisite-bookings`. Copy its **Database ID** into `wrangler.jsonc` (`database_id`).
+2. Make sure `"name"` in `wrangler.jsonc` matches the Worker's name in the dashboard.
+3. **Workers & Pages → the Worker → Settings → Variables and Secrets → Add** → type *Secret*, name `ADMIN_PASSWORD`.
+4. Commit/push; Cloudflare rebuilds automatically. The database table is created on first use.
 
-1. **Create the database:** Cloudflare dashboard → *Storage & Databases → D1* → **Create database** → name it `exquisite-bookings`.
-2. **Connect it to the site:** *Workers & Pages → your project → Settings → Bindings* → **Add → D1 database** → Variable name `DB` → select `exquisite-bookings`. Do this for **Production** (and Preview if you use it).
-3. **Set the admin password:** *Settings → Variables and Secrets* → **Add** → type *Secret*, name `ADMIN_PASSWORD`, value = a strong password (at least 8 characters).
-4. **Redeploy:** *Deployments* → latest → **Retry deployment** (bindings only apply to new deployments).
-
-The table is created automatically on first use.
-
-### Optional: email alert for every new booking
-Create a free account at resend.com, then add these under *Variables and Secrets*:
-- `RESEND_API_KEY` (Secret)
-- `NOTIFY_EMAIL`: the address that should receive booking alerts (must be the Resend account's email until a domain is verified)
+Optional email alert per booking: add secrets `RESEND_API_KEY` and `NOTIFY_EMAIL` (resend.com, free tier).
 
 ## Day-to-day
 - Diary: `https://<your-site>/admin.html`
-- Change hours/services/durations: edit `lib/config.js` and commit.
+- Change hours/services/durations: edit `src/config.js` and push.
+
+## Local development
+```
+echo "ADMIN_PASSWORD=testpass123" > .dev.vars
+npx wrangler dev
+```

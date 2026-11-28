@@ -1,4 +1,4 @@
-import { json, BOOKING, SERVICES, localNow, lastBookableDate } from "../../lib/booking.js";
+import { json, BOOKING, SERVICES, localNow, lastBookableDate } from "../booking.js";
 
 export const onRequestGet = () =>
   json({

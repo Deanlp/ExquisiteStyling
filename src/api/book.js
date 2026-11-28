@@ -1,6 +1,6 @@
 import {
   json, db, busyByDate, freeSlots, resolveServices, occupied, toMin, makeRef, withErrors,
-} from "../../lib/booking.js";
+} from "../booking.js";
 
 const clean = (v, max) => (typeof v === "string" ? v.trim().replace(/\s+/g, " ").slice(0, max) : "");
 

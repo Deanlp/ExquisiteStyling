@@ -1,4 +1,4 @@
-import { json, db, checkAdmin, makeRef, toMin, withErrors } from "../../../lib/booking.js";
+import { json, db, checkAdmin, makeRef, toMin, withErrors } from "../../booking.js";
 
 // POST /api/admin/block { date, start?: 'HH:MM', end?: 'HH:MM', note? }  — omit start/end to block the whole day
 export const onRequestPost = ({ request, env }) => withErrors(async () => {

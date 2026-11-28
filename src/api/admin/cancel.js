@@ -1,4 +1,4 @@
-import { json, db, checkAdmin, withErrors } from "../../../lib/booking.js";
+import { json, db, checkAdmin, withErrors } from "../../booking.js";
 
 // POST /api/admin/cancel { id }
 export const onRequestPost = ({ request, env }) => withErrors(async () => {

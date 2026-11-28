@@ -1,4 +1,4 @@
-import { json, db, checkAdmin, localNow, toHHMM, withErrors } from "../../../lib/booking.js";
+import { json, db, checkAdmin, localNow, toHHMM, withErrors } from "../../booking.js";
 
 // GET /api/admin/bookings?from=YYYY-MM-DD&to=YYYY-MM-DD
 export const onRequestGet = ({ request, env }) => withErrors(async () => {

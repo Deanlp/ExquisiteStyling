@@ -1,4 +1,4 @@
-import { json, db, busyByDate, freeSlots, resolveServices, localNow, lastBookableDate, withErrors } from "../../lib/booking.js";
+import { json, db, busyByDate, freeSlots, resolveServices, localNow, lastBookableDate, withErrors } from "../booking.js";
 
 // GET /api/availability?services=a,b&mode=salon|mobile           -> { days: { 'YYYY-MM-DD': ['08:00', ...] } }
 // GET /api/availability?services=a,b&mode=salon|mobile&date=...  -> same, one day only
