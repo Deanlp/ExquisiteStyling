@@ -79,6 +79,7 @@ Both are free Google Fonts. The website self-hosts them as woff2 files in `publi
 - Key phrases: *Luxury Hair Salon* · *Over 15 years of artistry* · *Your private salon sanctuary* · *Home visits by special request*.
 
 ## 7. Contact block (standard)
+- Salon: **154 Belvedere Road, Claremont, Cape Town**
 - WhatsApp / call: **071 499 4433**
 - Email: **Xquisitestyling@gmail.com**
 - Instagram: **@xquisite_styling**
