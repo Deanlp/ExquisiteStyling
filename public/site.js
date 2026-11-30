@@ -3,11 +3,11 @@
    whatsapp: international format, digits only (e.g. 27821234567)
    ================================================================= */
 window.SITE = {
-  years:     "30+",                                   // years of experience
-  phone:     "000 000 0000",                          // display format
-  whatsapp:  "27000000000",                           // 27 + number without leading 0
-  email:     "hello@example.co.za",
-  address:   "Salon address, Suburb, Cape Town",
+  years:     "15+",                                   // years of experience
+  phone:     "071 499 4433",                          // display format
+  whatsapp:  "27714994433",                           // 27 + number without leading 0
+  email:     "Xquisitestyling@gmail.com",
+  address:   "",                                      // salon street address (leave empty to hide)
   mapQuery:  "Exquisite Styling Cape Town",           // used for the Google Maps link
   area:      "Cape Town & surrounds",
   facebook:  "https://www.facebook.com/exquisitstyling/",
