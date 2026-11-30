@@ -178,7 +178,9 @@ header.scrolled .logo-mark{height:42px}
 .menu-item{padding:26px 0;border-bottom:1px solid rgba(176,141,60,.22)}
 .menu-item h4{font-size:26px;display:flex;align-items:baseline;gap:14px}
 .menu-item h4::after{content:"";flex:1;border-bottom:1px dotted var(--gold);transform:translateY(-6px)}
-.menu-item h4 small{order:2;font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);white-space:nowrap}
+.menu-item h4 small{order:2;font-family:var(--sans);font-size:15px;font-weight:400;letter-spacing:.04em;color:var(--gold-deep);white-space:nowrap;font-variant-numeric:tabular-nums}
+.menu-item .tiers{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:14px;color:var(--ink-soft)}
+.menu-item .tiers b{font-weight:400;color:var(--ink);margin-left:4px;font-variant-numeric:tabular-nums}
 .menu-item p{color:var(--ink-soft);font-size:15px;margin-top:6px}
 .menu-note{text-align:center;margin-top:56px;color:var(--ink-soft);font-size:15px}
 .menu-note a{color:var(--gold-deep);border-bottom:1px solid var(--gold)}
@@ -475,53 +477,44 @@ footer a:hover{color:var(--gold-light)}
     <div class="section-head reveal">
       <span class="eyebrow both">The Menu</span>
       <h2>Services for <em>the whole family.</em></h2>
-      <p>Every service includes a personal consultation. Pricing depends on hair length, thickness and the look you want, so please ask us for a quote.</p>
+      <p>Every service includes a personal consultation. Prices may vary depending on hair length, density and product usage.</p>
     </div>
 
     <div class="tabs reveal" role="tablist">
-      <button class="tab active" role="tab" aria-selected="true" data-tab="ladies">Ladies</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="gents">Gents</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="kids">Boys &amp; Girls</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="colour">Colour &amp; Treatments</button>
+      <button class="tab active" role="tab" aria-selected="true" data-tab="cuts">Cuts &amp; Blow-Dry</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="colour">Colour</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="treatments">Treatments</button>
     </div>
 
-    <div class="menu active" id="tab-ladies" role="tabpanel">
-      <div class="menu-item"><h4>Cut &amp; Blow-Dry <small>On quote</small></h4><p>Consultation, luxury wash, precision cut and a finished, polished blow-dry.</p></div>
-      <div class="menu-item"><h4>Wash &amp; Blow-Dry <small>On quote</small></h4><p>Smooth and sleek, full and bouncy, or soft waves. A finish that lasts.</p></div>
-      <div class="menu-item"><h4>Restyle <small>On quote</small></h4><p>Ready for a change? A complete new shape designed around you.</p></div>
-      <div class="menu-item"><h4>Fringe &amp; Neaten <small>On quote</small></h4><p>A quick tidy between appointments to keep your style fresh.</p></div>
-      <div class="menu-item"><h4>Curling &amp; Styling <small>On quote</small></h4><p>Tong curls, waves and sculpted finishes for any occasion.</p></div>
-      <div class="menu-item"><h4>Occasion &amp; Up-Styles <small>On quote</small></h4><p>Weddings, matric dances and special events. On-location styling by request.</p></div>
-    </div>
-
-    <div class="menu" id="tab-gents" role="tabpanel">
-      <div class="menu-item"><h4>Gents' Cut <small>On quote</small></h4><p>A tailored scissor or clipper cut, finished and styled.</p></div>
-      <div class="menu-item"><h4>Wash, Cut &amp; Style <small>On quote</small></h4><p>The full experience, with a relaxing wash and expert finish.</p></div>
-      <div class="menu-item"><h4>Clipper Cut &amp; Fade <small>On quote</small></h4><p>Clean, sharp and precise, from classic short back and sides to skin fades.</p></div>
-      <div class="menu-item"><h4>Beard Shape &amp; Neck Tidy <small>On quote</small></h4><p>Defined lines and a neat neckline to complete the look.</p></div>
-      <div class="menu-item"><h4>Grey Blending <small>On quote</small></h4><p>A natural, subtle reduction of grey. Refreshed, never obvious.</p></div>
-      <div class="menu-item"><h4>Senior Gents <small>On quote</small></h4><p>Gentle, unhurried cuts. Home visits available on request.</p></div>
-    </div>
-
-    <div class="menu" id="tab-kids" role="tabpanel">
-      <div class="menu-item"><h4>Boys' Cut <small>On quote</small></h4><p>Smart, school-ready cuts, done patiently and with a smile.</p></div>
-      <div class="menu-item"><h4>Girls' Cut <small>On quote</small></h4><p>Trims, layers and fringes kept healthy and easy to manage.</p></div>
-      <div class="menu-item"><h4>First Haircut <small>On quote</small></h4><p>A calm, patient and special first experience for your little one.</p></div>
-      <div class="menu-item"><h4>Girls' Blow-Dry &amp; Styling <small>On quote</small></h4><p>Party styles, plaits and curls for birthdays and special days.</p></div>
-      <div class="menu-item"><h4>Teen Restyle <small>On quote</small></h4><p>On-trend cuts for teens who know exactly what they want.</p></div>
-      <div class="menu-item"><h4>Family Bookings <small>On quote</small></h4><p>Book the whole family back-to-back in one online booking. Simple and stress-free.</p></div>
+    <!-- PRICES: update here and in src/config.js (online booking) -->
+    <div class="menu active" id="tab-cuts" role="tabpanel">
+      <div class="menu-item"><h4>Ladies Cut <small>R385</small></h4><p>Consultation, wash and a precision cut, finished naturally.</p></div>
+      <div class="menu-item"><h4>Ladies Cut &amp; Blow-Dry <small>R605</small></h4><p>Consultation, wash, precision cut and a polished blow-dry.</p></div>
+      <div class="menu-item"><h4>Blow-Dry <small>R275</small></h4><p>Wash and a smooth, bouncy or sleek finish. Includes flat iron.</p></div>
+      <div class="menu-item"><h4>Gents Haircut <small>R290</small></h4><p>A tailored scissor or clipper cut, finished and styled.</p></div>
+      <div class="menu-item"><h4>Kiddies Cut <small>R220</small></h4><p>Patient, school-ready cuts for boys and girls.</p></div>
+      <div class="menu-item"><h4>Upstyles &amp; Styling <small>On consultation</small></h4><p>Upstyles, curls and occasion styling for weddings, matric dances and events. Priced on consultation. <a data-site-href="whatsapp" target="_blank" rel="noopener" style="color:var(--gold-deep);border-bottom:1px solid var(--gold)">Enquire on WhatsApp</a></p></div>
     </div>
 
     <div class="menu" id="tab-colour" role="tabpanel">
-      <div class="menu-item"><h4>Full Colour <small>On quote</small></h4><p>Rich, even, long-lasting colour, from natural tones to bold shades.</p></div>
-      <div class="menu-item"><h4>Root Touch-Up <small>On quote</small></h4><p>Seamless regrowth coverage to keep your colour flawless.</p></div>
-      <div class="menu-item"><h4>Highlights &amp; Lowlights <small>On quote</small></h4><p>Half or full head foils for dimension, brightness and depth.</p></div>
-      <div class="menu-item"><h4>Balayage &amp; Toning <small>On quote</small></h4><p>Soft, hand-painted, sun-kissed colour with a perfectly tuned tone.</p></div>
-      <div class="menu-item"><h4>Deep Conditioning Treatment <small>On quote</small></h4><p>Intensive moisture and repair for dry, coloured or stressed hair.</p></div>
-      <div class="menu-item"><h4>Smoothing &amp; Keratin <small>On quote</small></h4><p>Tame frizz and enjoy glossy, manageable hair for weeks.</p></div>
+      <div class="menu-item"><h4>Root Tint <small>R825</small></h4><p>Seamless regrowth coverage to keep your colour flawless.</p></div>
+      <div class="menu-item"><h4>Full Colour <small>R935</small></h4><p>Rich, even colour from roots to ends.</p></div>
+      <div class="menu-item"><h4>T-Panel Foils <small>R495</small></h4><p>10 to 15 foils along the parting and hairline for brightness where it shows.</p></div>
+      <div class="menu-item"><h4>Toner <small>R400</small></h4><p>Refreshes and perfects your tone, from cool blonde to warm brunette.</p></div>
+      <div class="menu-item"><h4>Half Head Highlights <small>R950</small></h4><p>Foils through the top and sides for dimension and brightness.</p></div>
+      <div class="menu-item"><h4>Full Head Highlights <small>R1,210</small></h4><p>All-over foils for maximum brightness and depth.</p></div>
+      <div class="menu-item"><h4>Half Head Balayage <small>R1,100</small></h4><p>Soft, hand-painted colour framing the face and top layers.</p></div>
+      <div class="menu-item"><h4>Full Head Balayage <small>R1,485</small></h4><p>Hand-painted, sun-kissed colour with a natural, low-maintenance grow-out.</p></div>
     </div>
 
-    <p class="menu-note reveal">Not sure what you need? <a href="#book">Ask for a complimentary consultation</a>, and we'll advise you honestly.</p>
+    <div class="menu" id="tab-treatments" role="tabpanel">
+      <div class="menu-item"><h4>In-Salon Basin Treatment <small>R250</small></h4><p>An intensive moisture and repair treatment at the basin.</p></div>
+      <div class="menu-item"><h4>Nanoplastia <small>from R950</small></h4><p>Smooths frizz and adds lasting softness and shine.</p><p class="tiers"><span>Short <b>R950</b></span><span>Medium <b>R1,155</b></span><span>Long <b>R1,375</b></span></p></div>
+      <div class="menu-item"><h4>Brazilian Hair Treatment <small>from R1,155</small></h4><p>Long-lasting smoothing for sleek, manageable, frizz-free hair.</p><p class="tiers"><span>Short <b>R1,155</b></span><span>Medium <b>R1,375</b></span><span>Long <b>R1,595</b></span></p></div>
+      <div class="menu-item"><h4>Botox Hair Treatment <small>from R650</small></h4><p>Deep reconstruction that restores softness, body and shine.</p><p class="tiers"><span>Short <b>R650</b></span><span>Medium <b>R850</b></span><span>Long <b>R1,050</b></span></p></div>
+    </div>
+
+    <p class="menu-note reveal">Not sure what you need? <a data-site-href="whatsapp" target="_blank" rel="noopener">Ask us on WhatsApp</a>, and we'll advise you honestly. <a href="book.html">Book online</a></p>
   </div>
 </section>
 
@@ -677,7 +670,7 @@ footer a:hover{color:var(--gold-light)}
       </div>
       <div>
         <h5>Services</h5>
-        <ul><li>Ladies</li><li>Gents</li><li>Boys &amp; Girls</li><li>Colour &amp; Treatments</li></ul>
+        <ul><li>Cuts &amp; Blow-Dry</li><li>Colour &amp; Balayage</li><li>Smoothing Treatments</li><li>Ladies, Gents &amp; Kids</li></ul>
       </div>
       <div>
         <h5>Contact</h5>

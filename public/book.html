@@ -239,7 +239,7 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
         <div class="step-b">
           <div class="cats" id="cats"></div>
           <div class="svc-list" id="svcList"></div>
-          <p class="hint">Booking for the family? Select a service for each person. Tap <b style="color:var(--gold-deep)">+1</b> to add the same service again, e.g. two Boys' Cuts.</p>
+          <p class="hint">Booking for the family? Select a service for each person. Tap <b style="color:var(--gold-deep)">+1</b> to add the same service again, e.g. two Kiddies Cuts. Not sure of your hair length for a treatment? Choose the closest, and we'll confirm at your consultation. Upstyles and occasion styling are priced on consultation, so please <a data-site-href="whatsapp" target="_blank" rel="noopener" style="color:var(--gold-deep);border-bottom:1px solid var(--gold)">WhatsApp us</a>.</p>
           <div style="margin-top:24px"><button class="btn btn-gold" id="toDate" type="button" disabled>Choose a Date &amp; Time</button></div>
         </div>
       </section>
@@ -281,7 +281,8 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
       <div class="sum-row"><small>Services</small><div id="sumSvc" class="ph">No services yet</div></div>
       <div class="sum-row"><small>When</small><span id="sumWhen" class="ph">Choose a date &amp; time</span></div>
       <div class="sum-total"><span>Estimated time</span><strong id="sumDur">—</strong></div>
-      <p class="sum-note">Prices are confirmed at your consultation, as they depend on hair length and the look you want.</p>
+      <div class="sum-total" style="padding-top:6px"><span>Estimated price</span><strong id="sumPrice">—</strong></div>
+      <p class="sum-note">Prices may vary depending on hair length, density and product usage, and are confirmed at your consultation.</p>
       <p class="sum-help">Need help or a time that isn't shown? <a data-site-href="whatsapp" target="_blank" rel="noopener">WhatsApp us</a>.</p>
     </aside>
   </div>
@@ -314,6 +315,8 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
   const state = { mode: null, services: [], date: null, time: null, cfg: null, avail: null, availKey: "", month: null };
   const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   const DOW = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  const fmtR = (n) => "R" + Number(n).toLocaleString("en-US");
+  const totalPrice = () => state.services.reduce((a, id) => a + (state.cfg.services.find((s) => s.id === id)?.price || 0), 0);
   const fmtDur = (m) => (m >= 60 ? Math.floor(m / 60) + "h" + (m % 60 ? " " + (m % 60) + "m" : "") : m + " min");
   const fmtDate = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -358,10 +361,11 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
     $("sumWhere").className = state.mode ? "" : "ph";
     const svcs = state.services.map((id) => state.cfg.services.find((s) => s.id === id));
     $("sumSvc").className = svcs.length ? "" : "ph";
-    $("sumSvc").innerHTML = svcs.length ? "<ul>" + svcs.map((s) => `<li>${esc(s.name)} <span style="opacity:.55">· ${fmtDur(s.mins)}</span></li>`).join("") + "</ul>" : "No services yet";
+    $("sumSvc").innerHTML = svcs.length ? "<ul>" + svcs.map((s) => `<li>${esc(s.name)} <span style="opacity:.55">· ${s.price ? fmtR(s.price) : ""}</span></li>`).join("") + "</ul>" : "No services yet";
     $("v2").textContent = svcs.length ? svcs.length + (svcs.length > 1 ? " services" : " service") + " · " + fmtDur(totalMins()) : "";
     const mins = totalMins();
     $("sumDur").textContent = mins ? fmtDur(mins) : "—";
+    const tp = totalPrice(); $("sumPrice").textContent = tp ? fmtR(tp) : "—";
     const when = state.date && state.time ? fmtDate(state.date) + " at " + state.time : "";
     $("sumWhen").textContent = when || "Choose a date & time"; $("sumWhen").className = when ? "" : "ph";
     $("v3").textContent = when;
@@ -392,7 +396,7 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
     $("svcList").innerHTML = state.cfg.services.filter((s) => s.cat === activeCat).map((s) => {
       const count = state.services.filter((id) => id === s.id).length;
       return `<button type="button" class="svc ${count ? "sel" : ""}" data-id="${s.id}" aria-pressed="${!!count}">
-        <span class="box"></span><span class="nm">${esc(s.name)}${count > 1 ? ` <b style="color:var(--gold-deep)">×${count}</b>` : ""}</span><span class="dur">${fmtDur(s.mins)}</span>${count ? `<span class="plus" data-add="${s.id}" title="Add another (for another person)" role="button" aria-label="Add another ${esc(s.name)}">+1</span>` : ""}</button>`;
+        <span class="box"></span><span class="nm">${esc(s.name)}${count > 1 ? ` <b style="color:var(--gold-deep)">×${count}</b>` : ""}</span><span class="dur">${s.price ? fmtR(s.price) + " · " : ""}${fmtDur(s.mins)}</span>${count ? `<span class="plus" data-add="${s.id}" title="Add another (for another person)" role="button" aria-label="Add another ${esc(s.name)}">+1</span>` : ""}</button>`;
     }).join("");
   }
   $("cats").addEventListener("click", (e) => { const b = e.target.closest(".cat"); if (b) { activeCat = b.dataset.cat; renderServices(); } });
@@ -514,7 +518,7 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
     $("okName").textContent = name.split(" ")[0];
     $("okRef").textContent = "Reference " + r.ref;
     const where = r.mode === "mobile" ? "Home visit, " + $("address").value.trim() : (SITE.address || "Our salon");
-    $("okList").innerHTML = [["When", fmtDate(r.date) + ", " + r.time], ["Duration", fmtDur(r.minutes)], ["Where", where], ["Services", r.services]]
+    $("okList").innerHTML = [["When", fmtDate(r.date) + ", " + r.time], ["Duration", fmtDur(r.minutes)], ["Where", where], ["Services", r.services], ["Estimated price", fmtR(totalPrice()) + " (may vary with hair length & density)"]]
       .map(([k, val]) => `<dt>${k}</dt><dd>${esc(val)}</dd>`).join("");
     const msg = `Hello Exquisite Styling, I've just booked online.\nRef: ${r.ref}\n${fmtDate(r.date)} at ${r.time}\n${r.services}\nName: ${name}`;
     $("waBtn").href = wa + "?text=" + encodeURIComponent(msg);

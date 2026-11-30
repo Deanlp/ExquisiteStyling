@@ -47,31 +47,33 @@ export const BOOKING = {
   ],
 };
 
+// Prices in rand (from the salon price list). "mins" = time blocked in the diary.
+// Prices may vary depending on hair length, density and product usage.
 export const SERVICES = [
-  // Ladies
-  { id: "l-cut-blow",   cat: "Ladies", name: "Cut & Blow-Dry",            mins: 75 },
-  { id: "l-wash-blow",  cat: "Ladies", name: "Wash & Blow-Dry",           mins: 45 },
-  { id: "l-restyle",    cat: "Ladies", name: "Restyle",                   mins: 90 },
-  { id: "l-fringe",     cat: "Ladies", name: "Fringe & Neaten",           mins: 15 },
-  { id: "l-curl",       cat: "Ladies", name: "Curling & Styling",         mins: 60 },
-  { id: "l-occasion",   cat: "Ladies", name: "Occasion & Up-Style",       mins: 90 },
-  // Gents
-  { id: "g-cut",        cat: "Gents", name: "Gents' Cut",                 mins: 30 },
-  { id: "g-wash-cut",   cat: "Gents", name: "Wash, Cut & Style",          mins: 45 },
-  { id: "g-fade",       cat: "Gents", name: "Clipper Cut & Fade",         mins: 45 },
-  { id: "g-beard",      cat: "Gents", name: "Beard Shape & Neck Tidy",    mins: 15 },
-  { id: "g-grey",       cat: "Gents", name: "Grey Blending",              mins: 45 },
-  // Boys & Girls
-  { id: "k-boy",        cat: "Boys & Girls", name: "Boys' Cut",           mins: 30 },
-  { id: "k-girl",       cat: "Boys & Girls", name: "Girls' Cut",          mins: 30 },
-  { id: "k-first",      cat: "Boys & Girls", name: "First Haircut",       mins: 30 },
-  { id: "k-style",      cat: "Boys & Girls", name: "Girls' Blow-Dry & Styling", mins: 45 },
-  { id: "k-teen",       cat: "Boys & Girls", name: "Teen Restyle",        mins: 45 },
-  // Colour & Treatments
-  { id: "c-full",       cat: "Colour & Treatments", name: "Full Colour",              mins: 120 },
-  { id: "c-roots",      cat: "Colour & Treatments", name: "Root Touch-Up",            mins: 90 },
-  { id: "c-highlights", cat: "Colour & Treatments", name: "Highlights & Lowlights",   mins: 150 },
-  { id: "c-balayage",   cat: "Colour & Treatments", name: "Balayage & Toning",        mins: 180 },
-  { id: "c-treatment",  cat: "Colour & Treatments", name: "Deep Conditioning Treatment", mins: 45 },
-  { id: "c-keratin",    cat: "Colour & Treatments", name: "Smoothing & Keratin",      mins: 180 },
+  // Cuts & Blow-Dry
+  { id: "cut-ladies",       cat: "Cuts & Blow-Dry", name: "Ladies Cut",                 mins: 45,  price: 385 },
+  { id: "cut-ladies-blow",  cat: "Cuts & Blow-Dry", name: "Ladies Cut & Blow-Dry",      mins: 75,  price: 605 },
+  { id: "blowdry",          cat: "Cuts & Blow-Dry", name: "Blow-Dry (incl. flat iron)", mins: 45,  price: 275 },
+  { id: "cut-gents",        cat: "Cuts & Blow-Dry", name: "Gents Haircut",              mins: 30,  price: 290 },
+  { id: "cut-kids",         cat: "Cuts & Blow-Dry", name: "Kiddies Cut",                mins: 30,  price: 220 },
+  // Colour
+  { id: "col-roots",        cat: "Colour", name: "Root Tint",                 mins: 90,  price: 825 },
+  { id: "col-full",         cat: "Colour", name: "Full Colour (roots to ends)", mins: 120, price: 935 },
+  { id: "col-tpanel",       cat: "Colour", name: "T-Panel Foils (10–15)",     mins: 75,  price: 495 },
+  { id: "col-toner",        cat: "Colour", name: "Toner",                     mins: 30,  price: 400 },
+  { id: "col-half-hl",      cat: "Colour", name: "Half Head Highlights",      mins: 120, price: 950 },
+  { id: "col-full-hl",      cat: "Colour", name: "Full Head Highlights",      mins: 150, price: 1210 },
+  { id: "col-half-bal",     cat: "Colour", name: "Half Head Balayage",        mins: 150, price: 1100 },
+  { id: "col-full-bal",     cat: "Colour", name: "Full Head Balayage",        mins: 180, price: 1485 },
+  // Treatments
+  { id: "tr-basin",         cat: "Treatments", name: "In-Salon Basin Treatment",       mins: 30,  price: 250 },
+  { id: "tr-nano-s",        cat: "Treatments", name: "Nanoplastia – Short hair",       mins: 150, price: 950 },
+  { id: "tr-nano-m",        cat: "Treatments", name: "Nanoplastia – Medium hair",      mins: 180, price: 1155 },
+  { id: "tr-nano-l",        cat: "Treatments", name: "Nanoplastia – Long hair",        mins: 210, price: 1375 },
+  { id: "tr-braz-s",        cat: "Treatments", name: "Brazilian Treatment – Short hair",  mins: 150, price: 1155 },
+  { id: "tr-braz-m",        cat: "Treatments", name: "Brazilian Treatment – Medium hair", mins: 180, price: 1375 },
+  { id: "tr-braz-l",        cat: "Treatments", name: "Brazilian Treatment – Long hair",   mins: 210, price: 1595 },
+  { id: "tr-botox-s",       cat: "Treatments", name: "Botox Treatment – Short hair",   mins: 120, price: 650 },
+  { id: "tr-botox-m",       cat: "Treatments", name: "Botox Treatment – Medium hair",  mins: 150, price: 850 },
+  { id: "tr-botox-l",       cat: "Treatments", name: "Botox Treatment – Long hair",    mins: 180, price: 1050 },
 ];
