@@ -40,9 +40,9 @@ Personality: refined · warm · natural · trustworthy. Never loud, discount-led
 ### Sage (secondary)
 | Name | Hex | Use |
 |---|---|---|
-| Sage | `#7A8769` | Primary action buttons ("Book an Appointment"), leaf illustrations |
-| Sage Deep | `#5E6A4E` | Feature cards, marquee band, selected states, headline accent ("15 years") |
-| Sage Ink | `#2F3628` | Dark sections, footer, booking summary |
+| Sage | `#7A8769` | Leaf illustrations, large decorative accents |
+| Sage Deep | `#5E6A4E` | Primary action buttons ("Book an Appointment"), marquee band, selected states, headline accent ("15 years") |
+| Sage Ink | `#2F3628` | Dark sections, featured card, footer, button hover |
 | Sage Light | `#C9D1B9` | Borders and dividers on sage backgrounds |
 | Sage Mist | `#EEF1E7` | Soft backgrounds, hero wave, selected list items |
 
@@ -54,7 +54,7 @@ Personality: refined · warm · natural · trustworthy. Never loud, discount-led
 
 **Balance:** roughly 70% white/ivory · 15% sage · 10% gold · 5% ink. Gold is the jewellery; use it sparingly so it stays special. Sage brings calm and the "natural care" feel.
 
-**Accessibility:** white text on Sage (#7A8769) is suitable for large/bold text and buttons only; use Sage Deep or Sage Ink behind smaller white text. Never set body text in gold.
+**Accessibility:** white text on Sage (#7A8769) fails WCAG AA for normal text (3.8:1), so buttons and small white text sit on Sage Deep (5.5:1) or Sage Ink. Gold Light text needs Sage Ink behind it. Never set body text in gold.
 
 ## 4. Typography
 | Role | Font | Style |
@@ -63,7 +63,7 @@ Personality: refined · warm · natural · trustworthy. Never loud, discount-led
 | Body | Jost | Light 300, 16–17 px, generous line height (1.7) |
 | Labels / buttons | Jost | Medium 500, UPPERCASE, letter-spacing 0.25–0.38em, 11–12 px |
 
-Both are free Google Fonts. For Word/Canva use: Cormorant Garamond + Jost (fallbacks: Georgia + Century Gothic).
+Both are free Google Fonts. The website self-hosts them as woff2 files in `public/fonts/`. For Word/Canva use: Cormorant Garamond + Jost (fallbacks: Georgia + Century Gothic).
 
 ## 5. Imagery & graphic elements
 - **Photos:** warm, natural light; real clients and real work. The stylist at work is the most valuable image (trust). No stock photos in "Recent work".

@@ -4,18 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exquisite Styling | Luxury Hair Salon in Cape Town</title>
-<meta name="description" content="Exquisite Styling — over 15 years of hairdressing expertise for ladies, gents, boys and girls. A private, unhurried salon experience, with home visits by special request. Cuts, blow-dries, colour and treatments.">
-<meta property="og:title" content="Exquisite Styling | Luxury Hair Salon">
+<meta name="description" content="Private luxury hair salon in Cape Town. Over 15 years of cuts, colour, balayage and smoothing treatments for ladies, gents and children. Book on WhatsApp.">
+<link rel="canonical" href="https://exquisitestyling.dean-lepere.workers.dev/">
+<!-- Update BASE URLs (canonical, og:url, og:image, JSON-LD, sitemap, robots) when the custom domain is connected -->
+<meta property="og:site_name" content="Exquisite Styling">
+<meta property="og:title" content="Exquisite Styling | Luxury Hair Salon in Cape Town">
 <meta property="og:description" content="Over 15 years of artistry for ladies, gents, boys and girls, in our private salon. Book on WhatsApp.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#ffffff">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<meta property="og:locale" content="en_ZA">
+<meta property="og:url" content="https://exquisitestyling.dean-lepere.workers.dev/">
+<meta property="og:image" content="https://exquisitestyling.dean-lepere.workers.dev/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Exquisite Styling, luxury hair salon in Cape Town">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbf8f2">
+<link rel="preload" href="/fonts/cormorant-garamond-300_500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jost-300_500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "name": "Exquisite Styling",
+  "description": "Private luxury hair salon with over 15 years of experience. Cuts, blow-dries, colour, balayage and smoothing treatments for ladies, gents, boys and girls. Home visits by special request.",
+  "url": "https://exquisitestyling.dean-lepere.workers.dev/",
+  "image": "https://exquisitestyling.dean-lepere.workers.dev/images/og.jpg",
+  "logo": "https://exquisitestyling.dean-lepere.workers.dev/images/apple-touch-icon.png",
+  "telephone": "+27714994433",
+  "email": "Xquisitestyling@gmail.com",
+  "priceRange": "R220 to R1,595",
+  "currenciesAccepted": "ZAR",
+  "address": { "@type": "PostalAddress", "addressLocality": "Cape Town", "addressRegion": "Western Cape", "addressCountry": "ZA" },
+  "areaServed": "Cape Town",
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "17:00" }
+  ],
+  "sameAs": ["https://www.facebook.com/exquisitstyling/", "https://www.instagram.com/xquisite_styling/"]
+}
+</script>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
 <style>
+@font-face{font-family:'Cormorant Garamond';src:url('/fonts/cormorant-garamond-300_500-normal.woff2') format('woff2');font-weight:300 500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';src:url('/fonts/cormorant-garamond-300_500-italic.woff2') format('woff2');font-weight:300 500;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Jost';src:url('/fonts/jost-300_500-normal.woff2') format('woff2');font-weight:300 500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
   --white:#ffffff;
   --ivory:#fbf8f2;
@@ -41,6 +74,12 @@ html{scroll-behavior:smooth}
 body{background:var(--white);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
+.process :focus-visible,footer :focus-visible,.way.featured :focus-visible{outline-color:var(--gold-light)}
+.skip{position:fixed;left:16px;top:-80px;z-index:100;background:var(--sage-ink);color:#fff;padding:12px 20px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;transition:top .3s}
+.skip:focus{top:16px}
+.link{color:var(--gold-deep);border-bottom:1px solid var(--gold);padding:4px 0;transition:border-color .3s,color .3s}
+.link:hover{color:var(--sage-deep);border-color:var(--sage-deep)}
 .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
 
 /* ---------- Typography ---------- */
@@ -59,8 +98,10 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spac
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 36px;font-family:var(--sans);font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;border:1px solid var(--gold);transition:all .35s ease;cursor:pointer;position:relative;overflow:hidden}
 .btn-gold{background:var(--gold-grad);background-size:200% 200%;color:#fff;border-color:transparent;text-shadow:0 1px 1px rgba(90,65,10,.35)}
 .btn-gold:hover{background-position:100% 0;box-shadow:0 12px 30px -10px rgba(138,106,34,.6)}
-.btn-sage{background:var(--sage);color:#fff;border-color:var(--sage)}
-.btn-sage:hover{background:var(--sage-deep);border-color:var(--sage-deep);box-shadow:0 12px 30px -12px rgba(62,74,48,.6)}
+.btn-sage{background:var(--sage-deep);color:#fff;border-color:var(--sage-deep)}
+.btn-sage:hover{background:var(--sage-ink);border-color:var(--sage-ink);box-shadow:0 12px 30px -12px rgba(62,74,48,.6)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0);transition-duration:.1s}
 .btn-ghost{background:transparent;color:var(--ink)}
 .btn-ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 
@@ -75,20 +116,22 @@ header.scrolled::before{opacity:1}
 .logo-mark{height:52px;width:auto;flex-shrink:0}
 .logo-text{display:flex;flex-direction:column}
 header.scrolled .logo-mark{height:42px}
-.logo-mark{transition:height .4s ease}
+.logo-mark{transition:height .4s ease,transform .6s ease}
+.logo:hover .logo-mark{transform:rotate(-8deg)}
 .logo-main{font-family:var(--serif);font-size:30px;letter-spacing:.06em;font-weight:500}
 .logo-sub{font-size:10px;letter-spacing:.55em;text-transform:uppercase;color:var(--gold-deep);margin-top:6px;padding-left:2px}
 .nav-links{display:flex;gap:38px;list-style:none;align-items:center}
-.nav-links a{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:400;position:relative;padding:6px 0}
-.nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .35s}
-.nav-links a:not(.btn):hover::after{width:100%}
+.nav-links a{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:400;position:relative;padding:12px 0;display:inline-block}
+.nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:6px;width:0;height:1px;background:var(--gold);transition:width .35s}
+.nav-links a:not(.btn):hover::after,.nav-links a:not(.btn):focus-visible::after,.nav-links a.current::after{width:100%}
 .nav-links .btn{padding:12px 24px}
-.burger{display:none;background:none;border:0;width:34px;height:24px;position:relative;cursor:pointer}
+.burger{display:none;background:none;border:0;width:44px;height:44px;position:relative;cursor:pointer;margin-right:-5px}
+.burger span{left:5px!important;right:5px!important}
 .burger span{position:absolute;left:0;right:0;height:1px;background:var(--ink);transition:.3s}
-.burger span:nth-child(1){top:4px}.burger span:nth-child(2){top:12px}.burger span:nth-child(3){top:20px}
-.nav-open .burger span:nth-child(1){top:12px;transform:rotate(45deg)}
+.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:30px}
+.nav-open .burger span:nth-child(1){top:22px;transform:rotate(45deg)}
 .nav-open .burger span:nth-child(2){opacity:0}
-.nav-open .burger span:nth-child(3){top:12px;transform:rotate(-45deg)}
+.nav-open .burger span:nth-child(3){top:22px;transform:rotate(-45deg)}
 
 /* ---------- Hero ---------- */
 .hero{min-height:100vh;display:flex;align-items:center;position:relative;background:
@@ -100,13 +143,14 @@ header.scrolled .logo-mark{height:42px}
 .hero h1 em{font-style:italic}
 .sage-em{color:var(--sage-deep);position:relative;white-space:nowrap}
 .sage-em::after{content:"";position:absolute;left:8%;right:2%;bottom:-.06em;height:2px;background:linear-gradient(90deg,transparent,var(--sage) 20%,var(--sage) 80%,transparent);border-radius:2px}
-.hero p.lead{font-size:19px;color:var(--ink-soft);max-width:520px;margin-bottom:44px}
+.hero p.lead{font-size:19px;line-height:1.6;color:var(--ink-soft);max-width:520px;margin-bottom:44px}
 .hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
 .hero-art{position:relative;aspect-ratio:4/5;max-width:470px;margin-left:auto;width:100%}
 .arch{position:absolute;inset:0;border-radius:240px 240px 0 0;overflow:hidden;background:
   linear-gradient(160deg,#fff 0%,#f6eedb 45%,#e8d7a8 100%);box-shadow:0 40px 80px -40px rgba(138,106,34,.45)}
 .arch-frame{position:absolute;inset:-16px;border:1px solid var(--gold);border-radius:256px 256px 0 0;pointer-events:none}
-.arch-mark{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:62%;height:auto;filter:drop-shadow(0 18px 28px rgba(138,106,34,.28))}
+.arch-mark{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:62%;height:auto;filter:drop-shadow(0 18px 28px rgba(138,106,34,.28));animation:drift 9s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(-50%,-50%) rotate(0)}50%{transform:translate(-50%,-52.5%) rotate(-1.2deg)}}
 .hero-badge{position:absolute;left:-46px;bottom:60px;width:150px;height:150px;border-radius:50%;background:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 20px 50px -20px rgba(0,0,0,.25);border:1px solid var(--line)}
 .hero-badge strong{font-family:var(--serif);font-size:46px;font-weight:400;line-height:1}
 .hero-badge span{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-soft);margin-top:6px;line-height:1.5}
@@ -157,8 +201,8 @@ header.scrolled .logo-mark{height:42px}
 .way ul{list-style:none;margin-bottom:36px}
 .way li{padding:10px 0 10px 28px;border-bottom:1px solid rgba(176,141,60,.18);position:relative;font-size:16px}
 .way li::before{content:"";position:absolute;left:0;top:50%;width:12px;height:1px;background:var(--gold)}
-.way.featured{background:var(--sage-deep);color:#fff}
-.way.featured p,.way.featured li{color:rgba(255,255,255,.78)}
+.way.featured{background:var(--sage-ink);color:#fff}
+.way.featured p,.way.featured li{color:rgba(255,255,255,.84)}
 .way.featured .tag{color:var(--gold-light)}
 .way.featured::before{border-color:rgba(227,204,143,.35)}
 .way.featured li{border-color:rgba(227,204,143,.15)}
@@ -170,20 +214,21 @@ header.scrolled .logo-mark{height:42px}
 /* ---------- Services ---------- */
 .tabs{display:flex;justify-content:center;gap:8px;margin-bottom:60px;flex-wrap:wrap}
 .tab{background:none;border:1px solid var(--line);padding:14px 30px;font-family:var(--sans);font-size:12px;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;color:var(--ink-soft);transition:.3s}
-.tab:hover{border-color:var(--gold);color:var(--ink)}
+.tab:hover{border-color:var(--gold);color:var(--ink);transform:translateY(-2px)}
+.tab{transition:color .3s,border-color .3s,background .3s,transform .3s}
 .tab.active{background:var(--sage-deep);color:#fff;border-color:var(--sage-deep)}
 .menu{display:none;grid-template-columns:1fr 1fr;gap:0 80px;max-width:1000px;margin:0 auto;animation:fade .6s ease}
 .menu.active{display:grid}
 @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .menu-item{padding:26px 0;border-bottom:1px solid rgba(176,141,60,.22)}
-.menu-item h4{font-size:26px;display:flex;align-items:baseline;gap:14px}
-.menu-item h4::after{content:"";flex:1;border-bottom:1px dotted var(--gold);transform:translateY(-6px)}
-.menu-item h4 small{order:2;font-family:var(--sans);font-size:15px;font-weight:400;letter-spacing:.04em;color:var(--gold-deep);white-space:nowrap;font-variant-numeric:tabular-nums}
+.menu-item h3{font-size:26px;display:flex;align-items:baseline;gap:14px}
+.menu-item h3::after{content:"";flex:1;border-bottom:1px dotted var(--gold);transform:translateY(-6px)}
+.menu-item h3 small{order:2;font-family:var(--sans);font-size:15px;font-weight:400;letter-spacing:.04em;color:var(--gold-deep);white-space:nowrap;font-variant-numeric:tabular-nums}
 .menu-item .tiers{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:14px;color:var(--ink-soft)}
 .menu-item .tiers b{font-weight:400;color:var(--ink);margin-left:4px;font-variant-numeric:tabular-nums}
 .menu-item p{color:var(--ink-soft);font-size:15px;margin-top:6px}
 .menu-note{text-align:center;margin-top:56px;color:var(--ink-soft);font-size:15px}
-.menu-note a{color:var(--gold-deep);border-bottom:1px solid var(--gold)}
+.menu-note a{display:inline-block}
 
 /* ---------- Experience / Process ---------- */
 .process{background:var(--sage-ink);color:#fff;position:relative;overflow:hidden}
@@ -195,7 +240,7 @@ header.scrolled .logo-mark{height:42px}
 .step{padding:40px 30px;border:1px solid rgba(227,204,143,.22);position:relative;transition:.4s}
 .step:hover{border-color:var(--gold-light);background:rgba(255,255,255,.03)}
 .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:58px;font-weight:300;display:block;line-height:1;margin-bottom:22px;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.step h4{font-size:26px;margin-bottom:12px}
+.step h3{font-size:26px;margin-bottom:12px}
 .step p{color:rgba(255,255,255,.68);font-size:15px}
 
 /* ---------- Gallery ---------- */
@@ -203,12 +248,12 @@ header.scrolled .logo-mark{height:42px}
 .g{position:relative;overflow:hidden;background:var(--cream);display:block}
 .g.tall{grid-row:span 2}
 .g img,.g video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s ease}
-.g:hover img,.g:hover video{transform:scale(1.05)}
+.g:hover img,.g:hover video,.g:focus-visible img{transform:scale(1.06)}
 .g::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(28,26,23,.6));opacity:0;transition:.4s;pointer-events:none}
-.g:hover::after{opacity:1}
+.g:hover::after,.g:focus-visible::after{opacity:1}
 .g .cap{position:absolute;left:20px;bottom:16px;color:#fff;z-index:2;font-family:var(--serif);font-size:22px;font-style:italic;opacity:0;transform:translateY(10px);transition:.4s}
-.g:hover .cap{opacity:1;transform:none}
-@media (hover:none){.g::after{opacity:.85}.g .cap{opacity:1;transform:none;font-size:18px;left:14px;bottom:10px}}
+.g:hover .cap,.g:focus-visible .cap{opacity:1;transform:none}
+@media (hover:none){.g::after{opacity:1;background:linear-gradient(transparent 70%,rgba(28,26,23,.55))}.g .cap{opacity:1;transform:none;font-size:18px;left:14px;bottom:10px}}
 .g .play{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);z-index:2}
 .g .play::before{content:"";position:absolute;left:13px;top:10px;border-left:11px solid var(--sage-deep);border-top:7px solid transparent;border-bottom:7px solid transparent}
 .g.playing .play{opacity:0;transition:opacity .4s}
@@ -217,7 +262,7 @@ header.scrolled .logo-mark{height:42px}
 .g-cta-in{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px}
 .g-cta svg{width:34px;height:34px;color:var(--gold-light)}
 .g-cta strong{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}
-.g-cta small{font-size:12px;letter-spacing:.2em;color:var(--sage-light)}
+.g-cta small{font-size:12px;letter-spacing:.2em;color:#fff}
 .g-cta:hover{background:var(--sage-ink)}
 .gallery-cta{text-align:center;margin-top:50px}
 
@@ -225,7 +270,7 @@ header.scrolled .logo-mark{height:42px}
 .promise{background:var(--ivory);text-align:center}
 .promise blockquote{font-family:var(--serif);font-size:clamp(30px,4vw,48px);font-weight:300;font-style:italic;max-width:900px;margin:30px auto 0;line-height:1.3}
 .promise-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:80px;text-align:center}
-.promise-grid div h4{font-size:24px;margin:18px 0 8px}
+.promise-grid div h3{font-size:24px;margin:18px 0 8px}
 .promise-grid div p{font-size:15px;color:var(--ink-soft)}
 .promise-grid svg{width:46px;height:46px;margin:0 auto}
 
@@ -238,6 +283,7 @@ header.scrolled .logo-mark{height:42px}
 .contact-list li{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
 .contact-list svg{width:22px;height:22px;flex-shrink:0;margin-top:4px;color:var(--gold)}
 .contact-list small{display:block;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-deep)}
+.contact-list a{display:inline-block;padding:4px 0}
 .contact-list a:hover{color:var(--gold-deep)}
 .hours{display:grid;grid-template-columns:auto 1fr;gap:2px 24px;font-size:15px}
 .form{background:var(--ivory);padding:56px;position:relative}
@@ -256,7 +302,7 @@ header.scrolled .logo-mark{height:42px}
 /* Booking form (shared with book.html) */
 .wa-form .fl{display:block;margin-bottom:20px}
 .wa-form .fl > span{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
-.wa-form .fl > span i{font-style:normal;text-transform:none;letter-spacing:0;color:#a39d92}
+.wa-form .fl > span i{font-style:normal;text-transform:none;letter-spacing:0;color:var(--ink-soft)}
 .wa-form input,.wa-form select,.wa-form textarea{display:block;width:100%;border:0;border-bottom:1px solid rgba(28,26,23,.25);background:transparent;padding:10px 0;font:300 16px var(--sans);color:var(--ink);outline:none;border-radius:0;-webkit-appearance:none;appearance:none;min-height:44px}
 .wa-form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b08d3c'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;padding-right:24px;text-overflow:ellipsis}
 .wa-form input:focus,.wa-form select:focus,.wa-form textarea:focus{border-color:var(--gold)}
@@ -276,9 +322,10 @@ footer{background:var(--sage-ink);color:rgba(255,255,255,.72);padding:90px 0 36p
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px;padding-bottom:60px;border-bottom:1px solid rgba(227,204,143,.18)}
 footer .logo-main{color:#fff}
 footer .logo-sub{color:var(--gold-light)}
-footer h5{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-light);font-weight:500;margin-bottom:22px}
+footer h2{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-light);font-weight:500;margin-bottom:22px}
 footer ul{list-style:none}
-footer li{margin-bottom:10px;font-size:15px}
+footer li{margin-bottom:6px;font-size:15px}
+footer li a{display:inline-block;padding:4px 0}
 footer a:hover{color:var(--gold-light)}
 .foot-about{font-size:15px;margin-top:22px;max-width:320px}
 .socials{display:flex;gap:12px;margin-top:26px}
@@ -294,8 +341,9 @@ footer a:hover{color:var(--gold-light)}
 
 /* ---------- Reveal ---------- */
 .reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.marquee-track,.scroll-cue::after{animation:none}html{scroll-behavior:auto}}
+.reveal.in,.reveal:focus-within{opacity:1;transform:none}
+.reveal:focus-within{transition:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.marquee-track,.scroll-cue::after,.arch-mark,.menu{animation:none}.btn:hover,.tab:hover,.way:hover{transform:none}html{scroll-behavior:auto}}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1024px){
@@ -308,7 +356,9 @@ footer a:hover{color:var(--gold-light)}
   .section{padding:90px 0}
   .nav-links{position:fixed;inset:0;background:var(--white);flex-direction:column;justify-content:center;gap:30px;transform:translateY(-100%);transition:transform .5s ease;z-index:-1}
   .nav-open .nav-links{transform:none}
-  .nav-links a{font-size:14px}
+  .nav-links a{font-size:14px;visibility:hidden}
+  .nav-open .nav-links a{visibility:visible}
+  body.nav-open{overflow:hidden}
   .burger{display:block}
   .hero-grid,.about-grid,.ways-grid,.book-grid{grid-template-columns:1fr}
   .hero{padding-top:130px;text-align:center}
@@ -344,37 +394,35 @@ footer a:hover{color:var(--gold-light)}
   .about-visual .p2{padding:24px}
   .about-visual .p2 blockquote{font-size:20px}
   .tab{padding:12px 18px;font-size:11px}
-  .menu-item h4{font-size:22px}
+  .menu-item h3{font-size:22px}
   .hero-ctas .btn{width:100%}
 }
 </style>
 </head>
 <body>
 
-<!-- ============================================================
-     EDIT YOUR CONTACT DETAILS IN public/site.js — they update every page.
-     Booking hours, services and durations live in src/config.js.
-     ============================================================ -->
+<!-- Contact details: public/site.js. Services and prices: public/services.js AND the Services menu below. -->
+<a class="skip" href="#main">Skip to content</a>
 
 <header id="top">
   <div class="wrap nav">
-    <a href="#top" class="logo" aria-label="Exquisite Styling home">
+    <a href="#top" class="logo">
       <img class="logo-mark" src="images/logo-mark-sm.webp" alt="" width="120" height="162">
       <span class="logo-text"><span class="logo-main">Exquisite</span><span class="logo-sub">Styling</span></span>
     </a>
-    <ul class="nav-links" id="navLinks">
+    <nav aria-label="Main"><ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
       <li><a href="#experience">The Salon</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a href="#book" class="btn btn-gold">Book Now</a></li>
-    </ul>
+    </ul></nav>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   </div>
 </header>
 
-<main>
+<main id="main">
 <!-- ================= HERO ================= -->
 <section class="hero">
   <div class="wrap hero-grid">
@@ -390,7 +438,7 @@ footer a:hover{color:var(--gold-light)}
     <div class="hero-art reveal" aria-hidden="true">
       <div class="arch-frame"></div>
       <div class="arch">
-        <img class="arch-mark" src="images/logo-mark.webp" alt="" width="480" height="647">
+        <img class="arch-mark" src="images/logo-mark.webp" alt="" width="480" height="647" fetchpriority="high">
       </div>
       <div class="hero-badge">
         <strong class="gold-text" data-site="years">15+</strong>
@@ -415,9 +463,7 @@ footer a:hover{color:var(--gold-light)}
   <div class="wrap about-grid">
     <div class="about-visual reveal">
       <div class="panel p1">
-        <img src="images/logo-mark.webp" alt="" width="480" height="647" style="position:absolute;left:12%;top:10%;width:38%;height:auto;opacity:.9">
-        <!-- Stylist photo: upload it as public/images/stylist.jpg. Until then the logo shows instead. -->
-        <img class="stylist-photo" src="images/stylist.jpg" alt="Our stylist putting the finishing touches on a bridal half-up style" loading="lazy" onerror="this.remove()">
+        <img class="stylist-photo" src="images/stylist.jpg" alt="Our stylist putting the finishing touches on a bridal half-up style" width="1600" height="1066" loading="lazy" decoding="async">
       </div>
       <div class="panel p2">
         <blockquote>&ldquo;Beautiful hair is never rushed. It is understood.&rdquo;</blockquote>
@@ -449,7 +495,7 @@ footer a:hover{color:var(--gold-light)}
     </div>
     <div class="ways-grid">
       <article class="way featured reveal">
-        <span class="ribbon">Tue – Sat</span>
+        <span class="ribbon">Tue to Sat</span>
         <svg class="way-icon" viewBox="0 0 64 64" fill="none" stroke="#e3cc8f" stroke-width="1.3" aria-hidden="true"><path d="M8 56h48M12 56V26l20-14 20 14v30"/><path d="M26 56V40h12v16"/><circle cx="32" cy="28" r="4"/></svg>
         <h3>In the Salon</h3>
         <span class="tag">Private &middot; Relaxed &middot; Refined</span>
@@ -490,41 +536,41 @@ footer a:hover{color:var(--gold-light)}
       <p>Every service includes a personal consultation. Prices may vary depending on hair length, density and product usage.</p>
     </div>
 
-    <div class="tabs reveal" role="tablist">
-      <button class="tab active" role="tab" aria-selected="true" data-tab="cuts">Cuts &amp; Blow-Dry</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="colour">Colour</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="treatments">Treatments</button>
+    <div class="tabs reveal" role="tablist" aria-label="Service categories">
+      <button class="tab active" role="tab" id="t-cuts" aria-controls="tab-cuts" aria-selected="true" data-tab="cuts">Cuts &amp; Blow-Dry</button>
+      <button class="tab" role="tab" id="t-colour" aria-controls="tab-colour" aria-selected="false" tabindex="-1" data-tab="colour">Colour</button>
+      <button class="tab" role="tab" id="t-treatments" aria-controls="tab-treatments" aria-selected="false" tabindex="-1" data-tab="treatments">Treatments</button>
     </div>
 
     <!-- PRICES: update here and in services.js (booking page) -->
-    <div class="menu active" id="tab-cuts" role="tabpanel">
-      <div class="menu-item"><h4>Ladies Cut <small>R385</small></h4><p>Consultation, wash and a precision cut, finished naturally.</p></div>
-      <div class="menu-item"><h4>Ladies Cut &amp; Blow-Dry <small>R605</small></h4><p>Consultation, wash, precision cut and a polished blow-dry.</p></div>
-      <div class="menu-item"><h4>Blow-Dry <small>R275</small></h4><p>Wash and a smooth, bouncy or sleek finish. Includes flat iron.</p></div>
-      <div class="menu-item"><h4>Gents Haircut <small>R290</small></h4><p>A tailored scissor or clipper cut, finished and styled.</p></div>
-      <div class="menu-item"><h4>Kiddies Cut <small>R220</small></h4><p>Patient, school-ready cuts for boys and girls.</p></div>
-      <div class="menu-item"><h4>Upstyles &amp; Styling <small>On consultation</small></h4><p>Upstyles, curls and occasion styling for weddings, matric dances and events. Priced on consultation. <a data-site-href="whatsapp" target="_blank" rel="noopener" style="color:var(--gold-deep);border-bottom:1px solid var(--gold)">Enquire on WhatsApp</a></p></div>
+    <div class="menu active" id="tab-cuts" role="tabpanel" aria-labelledby="t-cuts">
+      <div class="menu-item"><h3>Ladies Cut <small>R385</small></h3><p>Consultation, wash and a precision cut, finished naturally.</p></div>
+      <div class="menu-item"><h3>Ladies Cut &amp; Blow-Dry <small>R605</small></h3><p>Consultation, wash, precision cut and a polished blow-dry.</p></div>
+      <div class="menu-item"><h3>Blow-Dry <small>R275</small></h3><p>Wash and a smooth, bouncy or sleek finish. Includes flat iron.</p></div>
+      <div class="menu-item"><h3>Gents Haircut <small>R290</small></h3><p>A tailored scissor or clipper cut, finished and styled.</p></div>
+      <div class="menu-item"><h3>Kiddies Cut <small>R220</small></h3><p>Patient, school-ready cuts for boys and girls.</p></div>
+      <div class="menu-item"><h3>Upstyles &amp; Styling <small>On consultation</small></h3><p>Upstyles, curls and occasion styling for weddings, matric dances and events. Priced on consultation. <a class="link" data-site-href="whatsapp" target="_blank" rel="noopener">Enquire on WhatsApp</a></p></div>
     </div>
 
-    <div class="menu" id="tab-colour" role="tabpanel">
-      <div class="menu-item"><h4>Root Tint <small>R825</small></h4><p>Seamless regrowth coverage to keep your colour flawless.</p></div>
-      <div class="menu-item"><h4>Full Colour <small>R935</small></h4><p>Rich, even colour from roots to ends.</p></div>
-      <div class="menu-item"><h4>T-Panel Foils <small>R495</small></h4><p>10 to 15 foils along the parting and hairline for brightness where it shows.</p></div>
-      <div class="menu-item"><h4>Toner <small>R400</small></h4><p>Refreshes and perfects your tone, from cool blonde to warm brunette.</p></div>
-      <div class="menu-item"><h4>Half Head Highlights <small>R950</small></h4><p>Foils through the top and sides for dimension and brightness.</p></div>
-      <div class="menu-item"><h4>Full Head Highlights <small>R1,210</small></h4><p>All-over foils for maximum brightness and depth.</p></div>
-      <div class="menu-item"><h4>Half Head Balayage <small>R1,100</small></h4><p>Soft, hand-painted colour framing the face and top layers.</p></div>
-      <div class="menu-item"><h4>Full Head Balayage <small>R1,485</small></h4><p>Hand-painted, sun-kissed colour with a natural, low-maintenance grow-out.</p></div>
+    <div class="menu" id="tab-colour" role="tabpanel" aria-labelledby="t-colour">
+      <div class="menu-item"><h3>Root Tint <small>R825</small></h3><p>Even regrowth coverage that blends into your existing colour.</p></div>
+      <div class="menu-item"><h3>Full Colour <small>R935</small></h3><p>Rich, even colour from roots to ends.</p></div>
+      <div class="menu-item"><h3>T-Panel Foils <small>R495</small></h3><p>10 to 15 foils along the parting and hairline for brightness where it shows.</p></div>
+      <div class="menu-item"><h3>Toner <small>R400</small></h3><p>Refreshes and perfects your tone, from cool blonde to warm brunette.</p></div>
+      <div class="menu-item"><h3>Half Head Highlights <small>R950</small></h3><p>Foils through the top and sides for dimension and brightness.</p></div>
+      <div class="menu-item"><h3>Full Head Highlights <small>R1,210</small></h3><p>All-over foils for maximum brightness and depth.</p></div>
+      <div class="menu-item"><h3>Half Head Balayage <small>R1,100</small></h3><p>Soft, hand-painted colour framing the face and top layers.</p></div>
+      <div class="menu-item"><h3>Full Head Balayage <small>R1,485</small></h3><p>Hand-painted, sun-kissed colour with a natural, low-maintenance grow-out.</p></div>
     </div>
 
-    <div class="menu" id="tab-treatments" role="tabpanel">
-      <div class="menu-item"><h4>In-Salon Basin Treatment <small>R250</small></h4><p>An intensive moisture and repair treatment at the basin.</p></div>
-      <div class="menu-item"><h4>Nanoplastia <small>from R950</small></h4><p>Smooths frizz and adds lasting softness and shine.</p><p class="tiers"><span>Short <b>R950</b></span><span>Medium <b>R1,155</b></span><span>Long <b>R1,375</b></span></p></div>
-      <div class="menu-item"><h4>Brazilian Hair Treatment <small>from R1,155</small></h4><p>Long-lasting smoothing for sleek, manageable, frizz-free hair.</p><p class="tiers"><span>Short <b>R1,155</b></span><span>Medium <b>R1,375</b></span><span>Long <b>R1,595</b></span></p></div>
-      <div class="menu-item"><h4>Botox Hair Treatment <small>from R650</small></h4><p>Deep reconstruction that restores softness, body and shine.</p><p class="tiers"><span>Short <b>R650</b></span><span>Medium <b>R850</b></span><span>Long <b>R1,050</b></span></p></div>
+    <div class="menu" id="tab-treatments" role="tabpanel" aria-labelledby="t-treatments">
+      <div class="menu-item"><h3>In-Salon Basin Treatment <small>R250</small></h3><p>An intensive moisture and repair treatment at the basin.</p></div>
+      <div class="menu-item"><h3>Nanoplastia <small>from R950</small></h3><p>Smooths frizz and adds lasting softness and shine.</p><p class="tiers"><span>Short <b>R950</b></span><span>Medium <b>R1,155</b></span><span>Long <b>R1,375</b></span></p></div>
+      <div class="menu-item"><h3>Brazilian Hair Treatment <small>from R1,155</small></h3><p>Long-lasting smoothing for sleek, manageable, frizz-free hair.</p><p class="tiers"><span>Short <b>R1,155</b></span><span>Medium <b>R1,375</b></span><span>Long <b>R1,595</b></span></p></div>
+      <div class="menu-item"><h3>Botox Hair Treatment <small>from R650</small></h3><p>Deep reconstruction that restores softness, body and shine.</p><p class="tiers"><span>Short <b>R650</b></span><span>Medium <b>R850</b></span><span>Long <b>R1,050</b></span></p></div>
     </div>
 
-    <p class="menu-note reveal">Not sure what you need? <a data-site-href="whatsapp" target="_blank" rel="noopener">Ask us on WhatsApp</a>, and we'll advise you honestly. <a href="#book">Book an appointment</a></p>
+    <p class="menu-note reveal">Not sure what you need? <a class="link" data-site-href="whatsapp" target="_blank" rel="noopener">Ask us on WhatsApp</a> and we'll advise you honestly, or <a class="link" href="#book">book an appointment</a>.</p>
   </div>
 </section>
 
@@ -537,10 +583,10 @@ footer a:hover{color:var(--gold-light)}
       <p>From booking to the final mirror check, every step is designed around you.</p>
     </div>
     <div class="steps">
-      <div class="step reveal"><h4>Book</h4><p>Fill in your details and book via WhatsApp in under a minute.</p></div>
-      <div class="step reveal"><h4>Consultation</h4><p>We start by listening: your hair, your lifestyle and the look you'd love, with honest advice.</p></div>
-      <div class="step reveal"><h4>Your Service</h4><p>Relax in a calm, private salon with professional products and expert, unhurried hands.</p></div>
-      <div class="step reveal"><h4>Leave Radiant</h4><p>Walk out feeling confident, with simple tips to keep your hair looking its best at home.</p></div>
+      <div class="step reveal"><h3>Book</h3><p>Fill in your details and book via WhatsApp in under a minute.</p></div>
+      <div class="step reveal"><h3>Consultation</h3><p>We start by listening: your hair, your lifestyle and the look you'd love, with honest advice.</p></div>
+      <div class="step reveal"><h3>Your Service</h3><p>Relax in a calm, private salon with professional products and expert, unhurried hands.</p></div>
+      <div class="step reveal"><h3>Leave Radiant</h3><p>Walk out feeling confident, with simple tips to keep your hair looking its best at home.</p></div>
     </div>
   </div>
 </section>
@@ -553,8 +599,6 @@ footer a:hover{color:var(--gold-light)}
       <h2>Recent <em>work.</em></h2>
       <p>Real clients, real results: a glimpse of the cuts, colours and styles we create every week.</p>
     </div>
-    <!-- GALLERY: add photos to an /images folder and replace each <div class="ph">…</div> with
-         <img src="images/your-photo.jpg" alt="Describe the style" loading="lazy"> -->
     <!-- GALLERY: photos live in images/work/. To swap one, replace the file (keep the name) or edit the src/alt below. -->
     <div class="gallery reveal">
       <a class="g tall" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/bridal-up-style.webp" alt="A romantic bridal up-style with soft curls" width="900" height="1351" loading="lazy"><span class="cap">Bridal Up-Style</span></a>
@@ -566,7 +610,7 @@ footer a:hover{color:var(--gold-light)}
       <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/sleek-blow-dry.webp" alt="Glossy, sleek straight blow-dry" width="720" height="997" loading="lazy"><span class="cap">Sleek Blow-Dry</span></a>
       <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/gents-textured-cut.webp" alt="Gentleman's textured cut" width="720" height="1129" loading="lazy"><span class="cap">Gents' Textured Cut</span></a>
       <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/gents-fade-highlights.webp" alt="Gentleman's skin fade with highlights" width="720" height="892" loading="lazy"><span class="cap">Fade &amp; Highlights</span></a>
-      <a class="g g-cta" data-site-href="instagram" target="_blank" rel="noopener"><span class="g-cta-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg><strong>More on Instagram</strong><small>@xquisite_styling</small></span></a>
+      <a class="g g-cta" data-site-href="instagram" target="_blank" rel="noopener"><span class="g-cta-in"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg><strong>More on Instagram</strong><small>@xquisite_styling</small></span></a>
     </div>
     <div class="gallery-cta reveal"><a data-site-href="instagram" target="_blank" rel="noopener" class="btn btn-ghost">Follow on Instagram</a></div>
   </div>
@@ -578,10 +622,10 @@ footer a:hover{color:var(--gold-light)}
     <span class="eyebrow both reveal">The Exquisite Promise</span>
     <blockquote class="reveal">&ldquo;Every client leaves feeling more confident than when they arrived. That is the only standard we work to.&rdquo;</blockquote>
     <div class="promise-grid">
-      <div class="reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#b08d3c" stroke-width="1.2"><path d="M24 4l5.6 12.2L43 18l-9.8 9.2L35.6 41 24 34.4 12.4 41l2.4-13.8L5 18l13.4-1.8z"/></svg><h4>15+ Years of Skill</h4><p>Experience you can see in every detail of the finish.</p></div>
-      <div class="reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#b08d3c" stroke-width="1.2"><path d="M24 42s-16-9.6-16-22a9 9 0 0116-5.6A9 9 0 0140 20c0 12.4-16 22-16 22z"/></svg><h4>Personal Care</h4><p>One-on-one attention. You are never just another booking.</p></div>
-      <div class="reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#b08d3c" stroke-width="1.2"><path d="M16 6h16l-2 10h-12z"/><rect x="14" y="16" width="20" height="26" rx="3"/><path d="M20 26h8M20 32h8"/></svg><h4>Premium Products</h4><p>Professional, salon-grade colour and care products only.</p></div>
-      <div class="reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#b08d3c" stroke-width="1.2"><circle cx="24" cy="24" r="18"/><path d="M24 12v12l8 5"/></svg><h4>Easy Booking</h4><p>Request on WhatsApp any time; we confirm your appointment personally.</p></div>
+      <div class="reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#b08d3c" stroke-width="1.2" aria-hidden="true"><path d="M24 4l5.6 12.2L43 18l-9.8 9.2L35.6 41 24 34.4 12.4 41l2.4-13.8L5 18l13.4-1.8z"/></svg><h3>15+ Years of Skill</h3><p>Experience you can see in every detail of the finish.</p></div>
+      <div class="reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#b08d3c" stroke-width="1.2" aria-hidden="true"><path d="M24 42s-16-9.6-16-22a9 9 0 0116-5.6A9 9 0 0140 20c0 12.4-16 22-16 22z"/></svg><h3>Personal Care</h3><p>One-on-one attention. You are never just another booking.</p></div>
+      <div class="reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#b08d3c" stroke-width="1.2" aria-hidden="true"><path d="M16 6h16l-2 10h-12z"/><rect x="14" y="16" width="20" height="26" rx="3"/><path d="M20 26h8M20 32h8"/></svg><h3>Premium Products</h3><p>Professional, salon-grade colour and care products only.</p></div>
+      <div class="reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#b08d3c" stroke-width="1.2" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 12v12l8 5"/></svg><h3>Easy Booking</h3><p>Request on WhatsApp any time; we confirm your appointment personally.</p></div>
     </div>
   </div>
 </section>
@@ -595,19 +639,19 @@ footer a:hover{color:var(--gold-light)}
       <p>Appointments are by booking only, so every client receives our full, unhurried attention.</p>
       <ul class="contact-list">
         <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg>
           <div><small>Call or WhatsApp</small><a data-site-href="tel" data-site="phone">071 499 4433</a></div>
         </li>
         <li data-needs="address">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          <div><small>Salon</small><a data-site-href="map" target="_blank" rel="noopener" data-site="address"></a></div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div><small>Salon</small><a data-site-href="map" target="_blank" rel="noopener" data-site="address" aria-label="Salon address on Google Maps"></a></div>
         </li>
         <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 17V11l3-5h9l4 5h2v6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
-          <div><small>Home Visits</small><span>By special request. <a data-site-href="homevisit" target="_blank" rel="noopener" style="color:var(--gold-deep);border-bottom:1px solid var(--gold)">Ask on WhatsApp</a></span></div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 17V11l3-5h9l4 5h2v6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+          <div><small>Home Visits</small><span>By special request. <a class="link" data-site-href="homevisit" target="_blank" rel="noopener">Ask on WhatsApp</a></span></div>
         </li>
         <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           <div><small>Hours</small>
             <div class="hours" id="hours"></div>
           </div>
@@ -615,8 +659,8 @@ footer a:hover{color:var(--gold-light)}
       </ul>
     </div>
 
-    <form class="form wa-form reveal" data-wa-book novalidate>
-      <h3>Book an Appointment</h3>
+    <form class="form wa-form reveal" data-wa-book novalidate aria-labelledby="book-title">
+      <h3 id="book-title">Book an Appointment</h3>
       <label class="fl"><span>Full name</span><input name="name" autocomplete="name" maxlength="80" required><em class="err-msg"></em></label>
       <label class="fl"><span>Service</span><select name="service" required></select><em class="err-msg"></em></label>
       <label class="fl"><span>Additional service <i>(optional)</i></span><select name="service2"></select></label>
@@ -639,21 +683,21 @@ footer a:hover{color:var(--gold-light)}
         <a href="#top" class="logo"><img class="logo-mark" src="images/logo-mark-sm.webp" alt="" width="120" height="162"><span class="logo-text"><span class="logo-main">Exquisite</span><span class="logo-sub">Styling</span></span></a>
         <p class="foot-about">Over 15 years of hairdressing artistry for ladies, gents, boys and girls, in our private salon. Home visits by special request.</p>
         <div class="socials">
-          <a data-site-href="facebook" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V11H7v4h3v9h4v-9h3l1-4h-4V8.6c0-.4.3-.6.7-.6z"/></svg></a>
-          <a data-site-href="instagram" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
-          <a data-site-href="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.3a.5.5 0 000-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg></a>
+          <a data-site-href="facebook" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V11H7v4h3v9h4v-9h3l1-4h-4V8.6c0-.4.3-.6.7-.6z"/></svg></a>
+          <a data-site-href="instagram" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+          <a data-site-href="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.3a.5.5 0 000-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg></a>
         </div>
       </div>
       <div>
-        <h5>Explore</h5>
+        <h2>Explore</h2>
         <ul><li><a href="#about">About</a></li><li><a href="#experience">The Salon</a></li><li><a href="#services">Services</a></li><li><a href="#gallery">Gallery</a></li></ul>
       </div>
       <div>
-        <h5>Services</h5>
+        <h2>Services</h2>
         <ul><li>Cuts &amp; Blow-Dry</li><li>Colour &amp; Balayage</li><li>Smoothing Treatments</li><li>Ladies, Gents &amp; Kids</li></ul>
       </div>
       <div>
-        <h5>Contact</h5>
+        <h2>Contact</h2>
         <ul>
           <li><a data-site-href="tel" data-site="phone">071 499 4433</a></li>
           <li><a data-site-href="email" data-site="email">Xquisitestyling@gmail.com</a></li>
@@ -670,7 +714,7 @@ footer a:hover{color:var(--gold-light)}
 </footer>
 
 <a class="wa-float" data-site-href="whatsapp" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.3a.5.5 0 000-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.3a.5.5 0 000-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
 </a>
 
 <script src="site.js"></script>
@@ -701,21 +745,52 @@ const SITE = window.SITE;
 
   // Mobile menu
   const burger = document.getElementById("burger");
-  burger.addEventListener("click", () => {
-    const open = document.body.classList.toggle("nav-open");
+  const setNav = (open) => {
+    document.body.classList.toggle("nav-open", open);
     burger.setAttribute("aria-expanded", open);
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  burger.addEventListener("click", () => {
+    const open = !document.body.classList.contains("nav-open");
+    setNav(open);
+    if (open) document.querySelector(".nav-links a").focus();
   });
-  document.querySelectorAll(".nav-links a").forEach(a => a.addEventListener("click", () => {
-    document.body.classList.remove("nav-open"); burger.setAttribute("aria-expanded", false);
-  }));
+  document.querySelectorAll(".nav-links a").forEach(a => a.addEventListener("click", () => setNav(false)));
+  document.addEventListener("keydown", e => {
+    if (!document.body.classList.contains("nav-open")) return;
+    if (e.key === "Escape") { setNav(false); burger.focus(); return; }
+    if (e.key === "Tab") { // keep focus inside the open menu
+      const items = [burger, ...document.querySelectorAll(".nav-links a")];
+      const i = items.indexOf(document.activeElement);
+      const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i === items.length - 1 ? 0 : i + 1);
+      e.preventDefault(); items[next].focus();
+    }
+  });
+
+  // Mark the section in view in the nav
+  if ("IntersectionObserver" in window) {
+    const navLinks = [...document.querySelectorAll('.nav-links a:not(.btn)')];
+    const spy = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      navLinks.forEach(a => { const on = a.getAttribute("href") === "#" + en.target.id; a.classList.toggle("current", on); on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    ["about","experience","services","gallery","book"].forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+  }
 
   // Service tabs
-  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(x => { x.classList.remove("active"); x.setAttribute("aria-selected","false"); });
-    document.querySelectorAll(".menu").forEach(m => m.classList.remove("active"));
-    t.classList.add("active"); t.setAttribute("aria-selected","true");
-    document.getElementById("tab-" + t.dataset.tab).classList.add("active");
-  }));
+  const tabs = [...document.querySelectorAll(".tab")];
+  const selectTab = (t) => {
+    tabs.forEach(x => { const on = x === t; x.classList.toggle("active", on); x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; });
+    document.querySelectorAll(".menu").forEach(m => m.classList.toggle("active", m.id === "tab-" + t.dataset.tab));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => selectTab(t));
+    t.addEventListener("keydown", e => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length]; selectTab(n); n.focus(); e.preventDefault();
+    });
+  });
 
   // Gallery reel: play only while visible (saves data on phones)
   const reel = document.querySelector(".g-video video");
