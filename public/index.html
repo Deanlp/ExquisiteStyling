@@ -66,7 +66,10 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spac
 
 /* ---------- Header ---------- */
 header{position:fixed;top:0;left:0;right:0;z-index:50;transition:all .4s ease;padding:26px 0}
-header.scrolled{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14px 0;box-shadow:0 1px 0 var(--line)}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);opacity:0;transition:opacity .4s ease}
+header.scrolled{padding:14px 0}
+header.scrolled::before{opacity:1}
+/* (blur lives on ::before so the fixed mobile menu isn't trapped inside the header) */
 .nav{display:flex;align-items:center;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:12px;line-height:1}
 .logo-mark{height:52px;width:auto;flex-shrink:0}
@@ -125,9 +128,9 @@ header.scrolled .logo-mark{height:42px}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
 .about-visual{position:relative;aspect-ratio:1;max-width:500px}
 .about-visual .panel{position:absolute;background:var(--cream)}
-.about-visual .p1{inset:0 18% 18% 0;background:linear-gradient(150deg,var(--sage-mist),#d9dfcb)}
-.about-visual .p2{inset:30% 0 0 34%;background:var(--white);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;padding:40px}
-.about-visual .p2 blockquote{font-family:var(--serif);font-size:27px;font-style:italic;line-height:1.3;font-weight:300}
+.about-visual .p1{inset:0 0 14% 0;background:linear-gradient(150deg,var(--sage-mist),#d9dfcb)}
+.about-visual .p2{inset:56% 0 0 40%;background:var(--white);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;padding:40px}
+.about-visual .p2 blockquote{font-family:var(--serif);font-size:23px;font-style:italic;line-height:1.3;font-weight:300}
 .about-visual .p2 cite{display:block;margin-top:18px;font-style:normal;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-deep)}
 .stylist-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 30%}
 .about-copy h2{font-size:clamp(38px,4.6vw,56px);margin:20px 0 28px}
@@ -191,18 +194,26 @@ header.scrolled .logo-mark{height:42px}
 .step p{color:rgba(255,255,255,.68);font-size:15px}
 
 /* ---------- Gallery ---------- */
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:14px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:300px;grid-auto-flow:dense;gap:14px}
 .g{position:relative;overflow:hidden;background:var(--cream);display:block}
-.g:nth-child(1){grid-row:span 2}
-.g:nth-child(3){grid-column:span 2}
-.g img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
-.g:hover img{transform:scale(1.06)}
-.g .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--gold-deep);font-size:11px;letter-spacing:.3em;text-transform:uppercase;background:linear-gradient(145deg,#fbf6ea,#efe1bd)}
-.g .ph svg{width:42px;height:42px;opacity:.75}
-.g::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(28,26,23,.55));opacity:0;transition:.4s}
+.g.tall{grid-row:span 2}
+.g img,.g video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s ease}
+.g:hover img,.g:hover video{transform:scale(1.05)}
+.g::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(28,26,23,.6));opacity:0;transition:.4s;pointer-events:none}
 .g:hover::after{opacity:1}
-.g .cap{position:absolute;left:22px;bottom:18px;color:#fff;z-index:2;font-family:var(--serif);font-size:22px;font-style:italic;opacity:0;transform:translateY(10px);transition:.4s}
+.g .cap{position:absolute;left:20px;bottom:16px;color:#fff;z-index:2;font-family:var(--serif);font-size:22px;font-style:italic;opacity:0;transform:translateY(10px);transition:.4s}
 .g:hover .cap{opacity:1;transform:none}
+@media (hover:none){.g::after{opacity:.85}.g .cap{opacity:1;transform:none;font-size:18px;left:14px;bottom:10px}}
+.g .play{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);z-index:2}
+.g .play::before{content:"";position:absolute;left:13px;top:10px;border-left:11px solid var(--sage-deep);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.g.playing .play{opacity:0;transition:opacity .4s}
+.g-cta{background:var(--sage-deep);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center}
+.g-cta::after{display:none}
+.g-cta-in{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px}
+.g-cta svg{width:34px;height:34px;color:var(--gold-light)}
+.g-cta strong{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}
+.g-cta small{font-size:12px;letter-spacing:.2em;color:var(--sage-light)}
+.g-cta:hover{background:var(--sage-ink)}
 .gallery-cta{text-align:center;margin-top:50px}
 
 /* ---------- Promise band ---------- */
@@ -300,9 +311,8 @@ footer a:hover{color:var(--gold-light)}
   .scroll-cue{display:none}
   .about-visual{margin:0 auto;width:100%}
   .menu{grid-template-columns:1fr}
-  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
-  .g:nth-child(3){grid-column:auto}
-  .g:nth-child(6){grid-column:span 2}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:230px;gap:10px}
+  .g-cta strong{font-size:21px}
 }
 @media (max-width:560px){
   body{font-size:16px}
@@ -334,7 +344,7 @@ footer a:hover{color:var(--gold-light)}
 <header id="top">
   <div class="wrap nav">
     <a href="#top" class="logo" aria-label="Exquisite Styling home">
-      <img class="logo-mark" src="images/logo-mark-sm.webp" alt="" width="98" height="144">
+      <img class="logo-mark" src="images/logo-mark-sm.webp" alt="" width="120" height="162">
       <span class="logo-text"><span class="logo-main">Exquisite</span><span class="logo-sub">Styling</span></span>
     </a>
     <ul class="nav-links" id="navLinks">
@@ -365,7 +375,7 @@ footer a:hover{color:var(--gold-light)}
     <div class="hero-art reveal" aria-hidden="true">
       <div class="arch-frame"></div>
       <div class="arch">
-        <img class="arch-mark" src="images/logo-mark.webp" alt="" width="295" height="433">
+        <img class="arch-mark" src="images/logo-mark.webp" alt="" width="480" height="647">
       </div>
       <div class="hero-badge">
         <strong class="gold-text" data-site="years">15+</strong>
@@ -395,7 +405,7 @@ footer a:hover{color:var(--gold-light)}
   <div class="wrap about-grid">
     <div class="about-visual reveal">
       <div class="panel p1">
-        <img src="images/logo-mark.webp" alt="" width="295" height="433" style="position:absolute;left:12%;top:10%;width:38%;height:auto;opacity:.9">
+        <img src="images/logo-mark.webp" alt="" width="480" height="647" style="position:absolute;left:12%;top:10%;width:38%;height:auto;opacity:.9">
         <!-- Stylist photo: upload it as public/images/stylist.jpg. Until then the logo shows instead. -->
         <img class="stylist-photo" src="images/stylist.jpg" alt="Our stylist putting the finishing touches on a bridal half-up style" loading="lazy" onerror="this.remove()">
       </div>
@@ -539,17 +549,22 @@ footer a:hover{color:var(--gold-light)}
     <div class="section-head reveal">
       <span class="eyebrow both">Portfolio</span>
       <h2>Recent <em>work.</em></h2>
-      <p>A glimpse of the cuts, colours and styles we create every week. See more on Instagram.</p>
+      <p>Real clients, real results: a glimpse of the cuts, colours and styles we create every week.</p>
     </div>
     <!-- GALLERY: add photos to an /images folder and replace each <div class="ph">…</div> with
          <img src="images/your-photo.jpg" alt="Describe the style" loading="lazy"> -->
+    <!-- GALLERY: photos live in images/work/. To swap one, replace the file (keep the name) or edit the src/alt below. -->
     <div class="gallery reveal">
-      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><div class="ph"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="6" y="10" width="36" height="28" rx="2"/><circle cx="18" cy="20" r="4"/><path d="M6 34l12-10 10 8 6-5 8 7"/></svg>Balayage</div><span class="cap">Balayage</span></a>
-      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><div class="ph"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="6" y="10" width="36" height="28" rx="2"/><circle cx="18" cy="20" r="4"/><path d="M6 34l12-10 10 8 6-5 8 7"/></svg>Blow-Dry</div><span class="cap">Signature Blow-Dry</span></a>
-      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><div class="ph"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="6" y="10" width="36" height="28" rx="2"/><circle cx="18" cy="20" r="4"/><path d="M6 34l12-10 10 8 6-5 8 7"/></svg>Gents</div><span class="cap">Gents' Cut</span></a>
-      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><div class="ph"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="6" y="10" width="36" height="28" rx="2"/><circle cx="18" cy="20" r="4"/><path d="M6 34l12-10 10 8 6-5 8 7"/></svg>Colour</div><span class="cap">Colour Transformation</span></a>
-      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><div class="ph"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="6" y="10" width="36" height="28" rx="2"/><circle cx="18" cy="20" r="4"/><path d="M6 34l12-10 10 8 6-5 8 7"/></svg>Occasion</div><span class="cap">Occasion Styling</span></a>
-      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><div class="ph"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="6" y="10" width="36" height="28" rx="2"/><circle cx="18" cy="20" r="4"/><path d="M6 34l12-10 10 8 6-5 8 7"/></svg>Kids</div><span class="cap">Boys &amp; Girls</span></a>
+      <a class="g tall" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/bridal-up-style.webp" alt="A romantic bridal up-style with soft curls" width="900" height="1351" loading="lazy"><span class="cap">Bridal Up-Style</span></a>
+      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/blonde-balayage-waves.webp" alt="Soft blonde balayage with loose waves" width="720" height="1027" loading="lazy"><span class="cap">Blonde Balayage</span></a>
+      <a class="g g-video" data-site-href="instagram" target="_blank" rel="noopener" aria-label="Watch more of our work on Instagram"><video src="images/work/recent-work-reel.mp4" poster="images/work/recent-work-reel-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="cap">Colour Reel</span><span class="play" aria-hidden="true"></span></a>
+      <a class="g tall" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/brunette-balayage.webp" alt="Brunette balayage with bouncy curls" width="720" height="1091" loading="lazy"><span class="cap">Brunette Balayage</span></a>
+      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/copper-colour.webp" alt="Vibrant copper hair colour" width="720" height="1035" loading="lazy"><span class="cap">Copper Colour</span></a>
+      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/natural-curls.webp" alt="Defined, healthy natural curls" width="720" height="929" loading="lazy"><span class="cap">Natural Curls</span></a>
+      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/sleek-blow-dry.webp" alt="Glossy, sleek straight blow-dry" width="720" height="997" loading="lazy"><span class="cap">Sleek Blow-Dry</span></a>
+      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/gents-textured-cut.webp" alt="Gentleman's textured cut" width="720" height="1129" loading="lazy"><span class="cap">Gents' Textured Cut</span></a>
+      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/gents-fade-highlights.webp" alt="Gentleman's skin fade with highlights" width="720" height="892" loading="lazy"><span class="cap">Fade &amp; Highlights</span></a>
+      <a class="g g-cta" data-site-href="instagram" target="_blank" rel="noopener"><span class="g-cta-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg><strong>More on Instagram</strong><small>@xquisite_styling</small></span></a>
     </div>
     <div class="gallery-cta reveal"><a data-site-href="instagram" target="_blank" rel="noopener" class="btn btn-ghost">Follow on Instagram</a></div>
   </div>
@@ -649,7 +664,7 @@ footer a:hover{color:var(--gold-light)}
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a href="#top" class="logo"><img class="logo-mark" src="images/logo-mark-sm.webp" alt="" width="98" height="144"><span class="logo-text"><span class="logo-main">Exquisite</span><span class="logo-sub">Styling</span></span></a>
+        <a href="#top" class="logo"><img class="logo-mark" src="images/logo-mark-sm.webp" alt="" width="120" height="162"><span class="logo-text"><span class="logo-main">Exquisite</span><span class="logo-sub">Styling</span></span></a>
         <p class="foot-about">Over 15 years of hairdressing artistry for ladies, gents, boys and girls, in our private salon. Home visits by special request.</p>
         <div class="socials">
           <a data-site-href="facebook" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V11H7v4h3v9h4v-9h3l1-4h-4V8.6c0-.4.3-.6.7-.6z"/></svg></a>
@@ -766,6 +781,15 @@ const SITE = window.SITE;
     if (f.get("notes")) lines.push("Notes: " + f.get("notes"));
     window.open("https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
   });
+
+  // Gallery reel: play only while visible (saves data on phones)
+  const reel = document.querySelector(".g-video video");
+  if (reel && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    new IntersectionObserver(([en]) => {
+      if (en.isIntersecting) { reel.preload = "auto"; reel.play().then(() => reel.parentElement.classList.add("playing")).catch(() => {}); }
+      else reel.pause();
+    }, { threshold: .4 }).observe(reel);
+  }
 
   // Reveal on scroll
   const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(en => {
