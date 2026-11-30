@@ -114,7 +114,7 @@ header.scrolled .logo-mark{height:42px}
 .scroll-cue::after{content:"";width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-.hero-sprig{position:absolute;left:-10px;bottom:20px;width:180px;height:auto;opacity:.7;pointer-events:none;z-index:1}
+.hero-sprig{position:absolute;left:-46px;bottom:-30px;width:270px;height:auto;opacity:.9;pointer-events:none;z-index:1;transform:rotate(-6deg)}
 .hero-wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:110px;pointer-events:none}
 .hero .wrap{position:relative;z-index:2}
 /* ---------- Marquee ---------- */
@@ -141,7 +141,10 @@ header.scrolled .logo-mark{height:42px}
 .stat span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft)}
 
 /* ---------- Two ways ---------- */
-.ways{background:linear-gradient(180deg,var(--ivory),var(--sage-mist))}
+.ways{background:linear-gradient(180deg,var(--ivory),var(--sage-mist));position:relative;overflow:hidden}
+.ways .wrap{position:relative;z-index:1}
+.ways-sprig{position:absolute;right:-70px;top:40px;width:240px;height:auto;opacity:.35;transform:scaleX(-1) rotate(-8deg);pointer-events:none}
+@media (max-width:880px){.ways-sprig{width:150px;right:-50px;top:10px;opacity:.25}}
 .ways-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px}
 .way{background:var(--white);padding:64px 54px;position:relative;border:1px solid transparent;transition:all .45s ease}
 .way::before{content:"";position:absolute;inset:14px;border:1px solid var(--line);pointer-events:none;transition:inset .45s ease}
@@ -300,7 +303,7 @@ footer a:hover{color:var(--gold-light)}
   .hero .eyebrow{justify-content:center;letter-spacing:.28em}
   .hero .eyebrow::before{display:none}
   .hero-art{max-width:300px!important}
-  .hero-sprig{width:110px;opacity:.5}
+  .hero-sprig{width:140px;opacity:.55;left:-36px;bottom:-14px}
   .logo-mark{height:44px}
   .about-visual{aspect-ratio:auto;height:420px}
   .hero p.lead{margin-left:auto;margin-right:auto}
@@ -383,12 +386,7 @@ footer a:hover{color:var(--gold-light)}
       </div>
     </div>
   </div>
-  <svg class="hero-sprig" viewBox="0 0 220 260" aria-hidden="true"><g fill="var(--sage)" stroke="none">
-    <path d="M30 255C60 190 95 130 150 40" fill="none" stroke="var(--sage-deep)" stroke-width="2"/>
-    <path d="M150 40c-4 26-24 40-46 38 6-22 24-36 46-38z" opacity=".75"/><path d="M132 72c16 18 16 42 2 58-14-18-14-40-2-58z" opacity=".6"/>
-    <path d="M120 92c-6 26-28 38-50 34 8-22 28-34 50-34z" opacity=".8"/><path d="M104 122c16 20 14 44-2 58-12-20-10-42 2-58z" opacity=".55"/>
-    <path d="M90 140c-8 24-32 34-54 28 10-22 32-32 54-28z" opacity=".7"/><path d="M76 172c14 20 10 42-6 54-10-20-6-42 6-54z" opacity=".5"/>
-    <path d="M62 190c-10 22-34 30-54 22 12-20 34-28 54-22z" opacity=".65"/></g></svg>
+  <img class="hero-sprig" src="images/sage-sprig.webp" alt="" width="560" height="764" aria-hidden="true">
   <svg class="hero-wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110C240 40 480 30 760 80s520 70 680 10V160H0z" fill="var(--sage-mist)"/><path d="M0 130C300 70 560 70 820 110s440 40 620 0" fill="none" stroke="var(--gold)" stroke-width="1" opacity=".6"/></svg>
   <div class="scroll-cue">Discover</div>
 </section>
@@ -430,6 +428,7 @@ footer a:hover{color:var(--gold-light)}
 
 <!-- ================= THE SALON ================= -->
 <section class="section ways" id="experience">
+  <img class="ways-sprig" src="images/sage-sprig.webp" alt="" width="560" height="764" aria-hidden="true" loading="lazy">
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow both">The Salon Experience</span>
