@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Book an Appointment | Exquisite Styling</title>
-<meta name="description" content="Book your hair appointment with Exquisite Styling online. See live availability for our salon or mobile home visits.">
+<title>Request a Booking | Exquisite Styling</title>
+<meta name="description" content="Request your hair appointment with Exquisite Styling. Choose your services and preferred time, and send your request on WhatsApp.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -193,6 +193,18 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
   .back span{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* WhatsApp request flow */
+.when{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.field select{width:100%;border:0;border-bottom:1px solid rgba(28,26,23,.25);background:transparent;padding:10px 0;font:300 16px var(--sans);color:var(--ink);outline:none;border-radius:0;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b08d3c'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center}
+.field select:focus{border-color:var(--gold)}
+.warn{font-size:13px;color:#8a2b2b;margin-top:6px;min-height:0}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 auto;max-width:760px;padding:0 24px 34px}
+.how div{background:var(--white);border:1px solid var(--line-soft);padding:16px 18px;font-size:14px;color:var(--ink-soft)}
+.how b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;color:var(--ink);margin-bottom:2px}
+.wa-ico{width:18px;height:18px;flex-shrink:0}
+.success .note{max-width:460px;margin:0 auto 26px;font-size:14px;color:var(--ink-soft)}
+@media (max-width:620px){.when{grid-template-columns:1fr}.how{grid-template-columns:1fr;padding:0 16px 26px}}
 </style>
 </head>
 <body>
@@ -206,68 +218,55 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
 
 <main>
   <div class="wrap page-head" id="pageHead">
-    <span class="eyebrow">Online Reservations</span>
-    <h1>Book your <em class="gold-text">appointment</em></h1>
-    <p>Choose your service and time at our private salon, Tuesday to Saturday. Every time you see is genuinely available, and your booking is confirmed instantly.</p>
+    <span class="eyebrow">Bookings via WhatsApp</span>
+    <h1>Request your <em class="gold-text">appointment</em></h1>
+    <p>Choose your services and a preferred day and time. Your request opens in WhatsApp, ready to send, and we'll confirm your appointment personally.</p>
     <p class="hv-note">Need a home visit? Home visits are by special request. <a id="hvLink" target="_blank" rel="noopener">Request one on WhatsApp</a></p>
   </div>
-
-  <div class="notice" id="notice"></div>
+  <div class="how" id="how">
+    <div><b>1. Choose</b>Your services and preferred time.</div>
+    <div><b>2. Send</b>Your request opens in WhatsApp. Tap send.</div>
+    <div><b>3. Confirmed</b>We reply to confirm your appointment.</div>
+  </div>
 
   <div class="wrap layout" id="layout">
     <div>
       <!-- STEP 1 -->
-      <section class="step" id="s1" hidden>
-        <div class="step-h"><span class="num">1</span><h2>Where</h2><span class="val" id="v1"></span></div>
+      <section class="step" id="s1">
+        <div class="step-h"><span class="num">1</span><h2>Services</h2><span class="val" id="v1"></span></div>
         <div class="step-b">
-          <div class="where">
-            <button class="opt" data-mode="salon" type="button">
-              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" style="color:var(--gold)"><path d="M8 56h48M12 56V26l20-14 20 14v30"/><path d="M26 56V40h12v16"/><circle cx="32" cy="28" r="4"/></svg>
-              <strong>In the Salon</strong><span>Visit our private salon · Tue – Sat</span>
-            </button>
-            <button class="opt" data-mode="mobile" type="button">
-              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" style="color:var(--gold)"><path d="M6 46V30l8-12h26l10 12h6v16"/><circle cx="18" cy="46" r="5"/><circle cx="46" cy="46" r="5"/><path d="M23 46h18M16 30h32"/></svg>
-              <strong>At My Home</strong><span>We come to you, fully equipped · Mon – Sat</span>
-            </button>
-          </div>
+          <div class="cats" id="cats"></div>
+          <div class="svc-list" id="svcList"></div>
+          <p class="hint">Booking for the family? Select a service for each person. Tap <b style="color:var(--gold-deep)">+1</b> to add the same service again, e.g. two Kiddies Cuts. Not sure of your hair length for a treatment? Choose the closest, and we'll confirm. Upstyles and occasion styling are priced on consultation: just mention it in your notes.</p>
+          <div style="margin-top:24px"><button class="btn btn-gold" id="toWhen" type="button" disabled>Next: Preferred Time</button></div>
         </div>
       </section>
 
       <!-- STEP 2 -->
       <section class="step locked" id="s2">
-        <div class="step-h"><span class="num">1</span><h2>Services</h2><span class="val" id="v2"></span></div>
+        <div class="step-h"><span class="num">2</span><h2>Preferred Time</h2><span class="val" id="v2"></span></div>
         <div class="step-b">
-          <div class="cats" id="cats"></div>
-          <div class="svc-list" id="svcList"></div>
-          <p class="hint">Booking for the family? Select a service for each person. Tap <b style="color:var(--gold-deep)">+1</b> to add the same service again, e.g. two Kiddies Cuts. Not sure of your hair length for a treatment? Choose the closest, and we'll confirm at your consultation. Upstyles and occasion styling are priced on consultation, so please <a data-site-href="whatsapp" target="_blank" rel="noopener" style="color:var(--gold-deep);border-bottom:1px solid var(--gold)">WhatsApp us</a>.</p>
-          <div style="margin-top:24px"><button class="btn btn-gold" id="toDate" type="button" disabled>Choose a Date &amp; Time</button></div>
+          <p class="hint" style="margin:0 0 20px">The salon is open Tuesday to Saturday, 09:00 to 17:00. Pick your preferred day; if it's taken, we'll suggest the closest available time.</p>
+          <div class="when">
+            <div class="field"><label for="date">Preferred date</label><input id="date" type="date"><div class="warn" id="dateWarn"></div></div>
+            <div class="field"><label for="time">Preferred time</label>
+              <select id="time"><option>Morning (09:00 – 12:00)</option><option>Midday (12:00 – 14:00)</option><option>Afternoon (14:00 – 17:00)</option><option>Any time</option></select></div>
+          </div>
+          <div class="field"><label for="alt">Alternative date or time <i>(optional)</i></label><input id="alt" maxlength="80" placeholder="e.g. any Saturday morning"></div>
+          <div style="margin-top:8px"><button class="btn btn-gold" id="toDetails" type="button">Next: Your Details</button></div>
         </div>
       </section>
 
       <!-- STEP 3 -->
       <section class="step locked" id="s3">
-        <div class="step-h"><span class="num">2</span><h2>Date &amp; Time</h2><span class="val" id="v3"></span></div>
-        <div class="step-b">
-          <div id="calArea"></div>
-        </div>
-      </section>
-
-      <!-- STEP 4 -->
-      <section class="step locked" id="s4">
         <div class="step-h"><span class="num">3</span><h2>Your Details</h2></div>
         <div class="step-b">
           <form id="form" novalidate>
             <div class="err" id="err" role="alert"></div>
-            <div class="grid2">
-              <div class="field"><label for="name">Full name</label><input id="name" autocomplete="name" required maxlength="80"></div>
-              <div class="field"><label for="phone">Mobile number</label><input id="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="e.g. 082 123 4567"></div>
-            </div>
-            <div class="field"><label for="email">Email <i>(optional)</i></label><input id="email" type="email" autocomplete="email" maxlength="120"></div>
-            <div class="field" id="addrField" hidden><label for="address">Address for home visit</label><input id="address" autocomplete="street-address" maxlength="200" placeholder="Street, suburb"></div>
-            <div class="field"><label for="notes">Notes <i>(optional: hair length, colour history, who it's for)</i></label><textarea id="notes" maxlength="500" rows="3"></textarea></div>
-            <div class="hp" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
-            <label class="consent"><input type="checkbox" id="consent"><span>I agree that Exquisite Styling may store my name, contact details and booking notes to manage this appointment and contact me about it. My details won't be shared or used for marketing. (POPIA)</span></label>
-            <button class="btn btn-gold full" id="submit" type="submit">Confirm Booking</button>
+            <div class="field"><label for="name">Full name</label><input id="name" autocomplete="name" required maxlength="80"></div>
+            <div class="field"><label for="notes">Notes <i>(optional: hair length, colour history, who it's for, occasion)</i></label><textarea id="notes" maxlength="500" rows="3"></textarea></div>
+            <button class="btn btn-gold full" id="submit" type="submit"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.3a.5.5 0 000-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg> Send Request on WhatsApp</button>
+            <p class="hint" style="text-align:center">Nothing is booked until we confirm. Your details go only to Exquisite Styling, in your WhatsApp chat.</p>
           </form>
         </div>
       </section>
@@ -275,285 +274,160 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
 
     <!-- SUMMARY -->
     <aside class="summary" aria-live="polite">
-      <span class="eyebrow">Your Booking</span>
+      <span class="eyebrow">Your Request</span>
       <h3>Summary</h3>
-      <div class="sum-row"><small>Where</small><span id="sumWhere" class="ph">Choose a location</span></div>
+      <div class="sum-row"><small>Where</small><span>In the salon</span></div>
       <div class="sum-row"><small>Services</small><div id="sumSvc" class="ph">No services yet</div></div>
-      <div class="sum-row"><small>When</small><span id="sumWhen" class="ph">Choose a date &amp; time</span></div>
+      <div class="sum-row"><small>Preferred time</small><span id="sumWhen" class="ph">Choose a day &amp; time</span></div>
       <div class="sum-total"><span>Estimated time</span><strong id="sumDur">—</strong></div>
       <div class="sum-total" style="padding-top:6px"><span>Estimated price</span><strong id="sumPrice">—</strong></div>
       <p class="sum-note">Prices may vary depending on hair length, density and product usage, and are confirmed at your consultation.</p>
-      <p class="sum-help">Need help or a time that isn't shown? <a data-site-href="whatsapp" target="_blank" rel="noopener">WhatsApp us</a>.</p>
+      <p class="sum-help">Questions first? <a data-site-href="whatsapp" target="_blank" rel="noopener">WhatsApp us</a> or call 071 499 4433.</p>
     </aside>
   </div>
 
-  <!-- SUCCESS -->
+  <!-- SENT -->
   <section class="success" id="success" aria-live="polite">
     <div class="tick"></div>
-    <span class="eyebrow">Booking Confirmed</span>
-    <h2>Thank you, <em id="okName"></em></h2>
-    <span class="ref" id="okRef"></span>
+    <span class="eyebrow">Almost done</span>
+    <h2>Tap <em>send</em> in WhatsApp</h2>
+    <p class="note">Your request has opened in WhatsApp. Please press <b>send</b> there, and we'll reply to confirm your appointment. If WhatsApp didn't open, use the button below.</p>
     <dl id="okList"></dl>
     <div class="acts">
-      <button class="btn btn-gold" id="icsBtn" type="button">Add to Calendar</button>
-      <a class="btn btn-ghost" id="waBtn" target="_blank" rel="noopener">Message Us on WhatsApp</a>
+      <a class="btn btn-gold" id="waBtn" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.3a.5.5 0 000-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg> Open WhatsApp Again</a>
+      <a class="btn btn-ghost" href="index.html">Back to the Website</a>
     </div>
-    <p class="small">Need to change or cancel? Please let us know at least 24 hours before, on WhatsApp or by phone, quoting your reference.</p>
-    <p class="small"><a href="index.html" style="border-bottom:1px solid var(--gold)">Return to the website</a></p>
+    <p class="small">Prefer to call? 071 499 4433</p>
   </section>
 </main>
 
 <script src="site.js"></script>
+<script src="services.js"></script>
 <script>
 (() => {
-  const SITE = window.SITE || {};
+  const SITE = window.SITE || {}, SERVICES = window.SERVICES || [], SALON = window.SALON || { openDays: [2,3,4,5,6], closedDates: [] };
   const $ = (id) => document.getElementById(id);
   const wa = "https://wa.me/" + (SITE.whatsapp || "");
   document.querySelectorAll('[data-site-href="whatsapp"]').forEach((a) => (a.href = wa));
   $("hvLink").href = wa + "?text=" + encodeURIComponent("Hello Exquisite Styling, I'd like to request a home visit.\n\nName:\nSuburb:\nService(s):\nPreferred date(s):\nOccasion (if any):");
 
-  const state = { mode: null, services: [], date: null, time: null, cfg: null, avail: null, availKey: "", month: null };
-  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  const DOW = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  const state = { services: [], started: false };
+  const svc = (id) => SERVICES.find((s) => s.id === id);
   const fmtR = (n) => "R" + Number(n).toLocaleString("en-US");
-  const totalPrice = () => state.services.reduce((a, id) => a + (state.cfg.services.find((s) => s.id === id)?.price || 0), 0);
   const fmtDur = (m) => (m >= 60 ? Math.floor(m / 60) + "h" + (m % 60 ? " " + (m % 60) + "m" : "") : m + " min");
   const fmtDate = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const totalMins = () => state.services.reduce((a, id) => a + (state.cfg.services.find((s) => s.id === id)?.mins || 0), 0);
+  const totalMins = () => state.services.reduce((a, id) => a + (svc(id)?.mins || 0), 0);
+  const totalPrice = () => state.services.reduce((a, id) => a + (svc(id)?.price || 0), 0);
+  const MAX = 6;
 
-  function notice(html) { $("notice").innerHTML = html; $("notice").classList.add("show"); }
-
-  async function api(path, opts) {
-    const r = await fetch(path, opts);
-    let data = {};
-    try { data = await r.json(); } catch {}
-    if (!r.ok) { const e = new Error(data.error || "Something went wrong. Please try again."); e.data = data; e.status = r.status; throw e; }
-    return data;
-  }
-
-  // ---------- step states ----------
+  // ---------- steps ----------
+  const done = { 1: () => state.services.length > 0 && state.ok1, 2: () => !!$("date").value && state.ok2 };
   function setStep(n) {
-    const first = !state.started; state.started = true; // don't auto-scroll on first load
-    [1, 2, 3, 4].forEach((i) => {
-      const el = $("s" + i);
-      el.classList.toggle("locked", i > n && !isDone(i));
-      el.classList.toggle("collapsed", i !== n && isDone(i));
-      el.classList.toggle("done", isDone(i) && i !== n);
-      const h = el.querySelector(".step-h");
-      h.querySelector(".edit")?.remove();
-      if (i !== n && isDone(i)) {
-        const b = document.createElement("button");
-        b.className = "edit"; b.type = "button"; b.textContent = "Change";
-        b.onclick = () => setStep(i);
-        h.appendChild(b);
-      }
+    const first = !state.started; state.started = true;
+    [1, 2, 3].forEach((i) => {
+      const el = $("s" + i), isDone = done[i] ? done[i]() : false;
+      el.classList.toggle("locked", i > n && !isDone);
+      el.classList.toggle("collapsed", i !== n && isDone);
+      el.classList.toggle("done", isDone && i !== n);
+      const h = el.querySelector(".step-h"); h.querySelector(".edit")?.remove();
+      if (i !== n && isDone) { const b = document.createElement("button"); b.className = "edit"; b.type = "button"; b.textContent = "Change"; b.onclick = () => setStep(i); h.appendChild(b); }
     });
-    if (n === 3) renderCalendar();
-    const target = $("s" + n);
-    if (!first) setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+    if (!first) setTimeout(() => $("s" + n).scrollIntoView({ behavior: "smooth", block: "start" }), 60);
   }
-  const isDone = (i) => (i === 1 ? !!state.mode : i === 2 ? state.services.length > 0 && state.step2ok : i === 3 ? !!state.time : false);
 
   function updateSummary() {
-    $("v1").textContent = state.mode ? (state.mode === "mobile" ? "At my home" : "In the salon") : "";
-    $("sumWhere").textContent = state.mode ? (state.mode === "mobile" ? "Mobile home visit" : "In the salon") : "Choose a location";
-    $("sumWhere").className = state.mode ? "" : "ph";
-    const svcs = state.services.map((id) => state.cfg.services.find((s) => s.id === id));
-    $("sumSvc").className = svcs.length ? "" : "ph";
-    $("sumSvc").innerHTML = svcs.length ? "<ul>" + svcs.map((s) => `<li>${esc(s.name)} <span style="opacity:.55">· ${s.price ? fmtR(s.price) : ""}</span></li>`).join("") + "</ul>" : "No services yet";
-    $("v2").textContent = svcs.length ? svcs.length + (svcs.length > 1 ? " services" : " service") + " · " + fmtDur(totalMins()) : "";
-    const mins = totalMins();
-    $("sumDur").textContent = mins ? fmtDur(mins) : "—";
-    const tp = totalPrice(); $("sumPrice").textContent = tp ? fmtR(tp) : "—";
-    const when = state.date && state.time ? fmtDate(state.date) + " at " + state.time : "";
-    $("sumWhen").textContent = when || "Choose a date & time"; $("sumWhen").className = when ? "" : "ph";
-    $("v3").textContent = when;
-    $("toDate").disabled = !svcs.length;
-    $("addrField").hidden = state.mode !== "mobile";
+    const list = state.services.map(svc);
+    $("sumSvc").className = list.length ? "" : "ph";
+    $("sumSvc").innerHTML = list.length ? "<ul>" + list.map((s) => `<li>${esc(s.name)} <span style="opacity:.55">· ${fmtR(s.price)}</span></li>`).join("") + "</ul>" : "No services yet";
+    $("v1").textContent = list.length ? list.length + (list.length > 1 ? " services" : " service") + " · " + fmtR(totalPrice()) : "";
+    $("sumDur").textContent = list.length ? fmtDur(totalMins()) : "—";
+    $("sumPrice").textContent = list.length ? fmtR(totalPrice()) : "—";
+    const d = $("date").value, when = d ? fmtDate(d) + ", " + $("time").value.split(" (")[0].toLowerCase() : "";
+    $("sumWhen").textContent = when || "Choose a day & time"; $("sumWhen").className = when ? "" : "ph";
+    $("v2").textContent = when;
+    $("toWhen").disabled = !list.length;
   }
 
-  // ---------- step 1 ----------
-  document.querySelectorAll(".opt").forEach((b) =>
-    b.addEventListener("click", () => {
-      state.mode = b.dataset.mode;
-      document.querySelectorAll(".opt").forEach((x) => x.classList.toggle("sel", x === b));
-      state.time = null;
-      updateSummary();
-      setStep(2);
-    })
-  );
-
-  // ---------- step 2 ----------
+  // ---------- services ----------
   let activeCat = null;
   function renderServices() {
-    const cats = [...new Set(state.cfg.services.map((s) => s.cat))];
+    const cats = [...new Set(SERVICES.map((s) => s.cat))];
     activeCat ||= cats[0];
     $("cats").innerHTML = cats.map((c) => {
-      const n = state.services.filter((id) => state.cfg.services.find((s) => s.id === id).cat === c).length;
+      const n = state.services.filter((id) => svc(id).cat === c).length;
       return `<button type="button" class="cat ${c === activeCat ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}${n ? `<span class="badge">${n}</span>` : ""}</button>`;
     }).join("");
-    $("svcList").innerHTML = state.cfg.services.filter((s) => s.cat === activeCat).map((s) => {
+    $("svcList").innerHTML = SERVICES.filter((s) => s.cat === activeCat).map((s) => {
       const count = state.services.filter((id) => id === s.id).length;
       return `<button type="button" class="svc ${count ? "sel" : ""}" data-id="${s.id}" aria-pressed="${!!count}">
-        <span class="box"></span><span class="nm">${esc(s.name)}${count > 1 ? ` <b style="color:var(--gold-deep)">×${count}</b>` : ""}</span><span class="dur">${s.price ? fmtR(s.price) + " · " : ""}${fmtDur(s.mins)}</span>${count ? `<span class="plus" data-add="${s.id}" title="Add another (for another person)" role="button" aria-label="Add another ${esc(s.name)}">+1</span>` : ""}</button>`;
+        <span class="box"></span><span class="nm">${esc(s.name)}${count > 1 ? ` <b style="color:var(--gold-deep)">×${count}</b>` : ""}</span><span class="dur">${fmtR(s.price)}</span>${count ? `<span class="plus" data-add="${s.id}" title="Add another (for another person)" role="button" aria-label="Add another ${esc(s.name)}">+1</span>` : ""}</button>`;
     }).join("");
   }
   $("cats").addEventListener("click", (e) => { const b = e.target.closest(".cat"); if (b) { activeCat = b.dataset.cat; renderServices(); } });
   $("svcList").addEventListener("click", (e) => {
     const b = e.target.closest(".svc"); if (!b) return;
-    const id = b.dataset.id, i = state.services.indexOf(id);
-    const full = state.services.length >= state.cfg.maxServices;
-    if (e.target.closest("[data-add]")) {
-      if (full) return alert(`You can book up to ${state.cfg.maxServices} services at once. For larger groups, please WhatsApp us.`);
-      state.services.push(id);
-    } else if (i >= 0) state.services.splice(i, 1);
-    else if (full) return alert(`You can book up to ${state.cfg.maxServices} services at once. For larger groups, please WhatsApp us.`);
+    const id = b.dataset.id, i = state.services.indexOf(id), full = state.services.length >= MAX;
+    if (e.target.closest("[data-add]")) { if (full) return; state.services.push(id); }
+    else if (i >= 0) state.services.splice(i, 1);
+    else if (full) return;
     else state.services.push(id);
-    state.time = null; state.step2ok = false;
-    renderServices(); updateSummary();
+    state.ok1 = false; renderServices(); updateSummary();
   });
-  $("toDate").addEventListener("click", () => { state.step2ok = true; updateSummary(); setStep(3); });
+  $("toWhen").addEventListener("click", () => { state.ok1 = true; updateSummary(); setStep(2); });
 
-  // ---------- step 3 ----------
-  async function loadAvailability() {
-    const key = state.mode + "|" + [...state.services].sort().join(",");
-    if (state.availKey === key && state.avail) return;
-    state.avail = null; state.availKey = key;
-    const q = new URLSearchParams({ services: state.services.join(","), mode: state.mode });
-    const data = await api("/api/availability?" + q);
-    if (state.availKey === key) state.avail = data.days;
+  // ---------- preferred time ----------
+  const today = new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
+  $("date").min = today;
+  function checkDate() {
+    const d = $("date").value, w = $("dateWarn"); w.textContent = "";
+    if (!d) return true;
+    const day = new Date(d + "T00:00:00Z").getUTCDay();
+    if (d < today) { w.textContent = "Please choose a date from today onwards."; return false; }
+    if (SALON.closedDates.includes(d)) { w.textContent = "The salon is closed on this public holiday. Please choose another day."; return false; }
+    if (!SALON.openDays.includes(day)) { w.textContent = "The salon is open Tuesday to Saturday. Please choose another day."; return false; }
+    return true;
   }
-
-  async function renderCalendar() {
-    const area = $("calArea");
-    area.innerHTML = '<div class="loading"><span class="spin"></span>Checking availability…</div>';
-    try { await loadAvailability(); }
-    catch (e) { area.innerHTML = `<div class="empty-msg">${esc(e.message)}<br><br><a class="btn btn-ghost" href="${wa}" target="_blank" rel="noopener">WhatsApp Us</a></div>`; return; }
-    const days = state.avail;
-    const keys = Object.keys(days);
-    const first = keys.find((d) => days[d].length);
-    if (!first) { area.innerHTML = `<div class="empty-msg">We're fully booked for this combination over the next few weeks. Please <a href="${wa}" target="_blank" rel="noopener" style="color:var(--gold-deep);border-bottom:1px solid var(--gold)">WhatsApp us</a> and we'll do our best to fit you in.</div>`; return; }
-    if (state.date && !(days[state.date] || []).length) { state.date = null; state.time = null; updateSummary(); }
-    state.date ||= first;
-    state.month ||= state.date.slice(0, 7);
-    drawCal();
-  }
-
-  function drawCal() {
-    const days = state.avail, keys = Object.keys(days);
-    const minM = keys[0].slice(0, 7), maxM = keys[keys.length - 1].slice(0, 7);
-    const [y, m] = state.month.split("-").map(Number);
-    const firstDow = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
-    const dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
-    let cells = DOW.map((d) => `<div class="dow">${d}</div>`).join("");
-    for (let i = 0; i < firstDow; i++) cells += '<span class="day empty"></span>';
-    for (let d = 1; d <= dim; d++) {
-      const iso = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-      const n = (days[iso] || []).length;
-      cells += `<button type="button" class="day ${n ? "avail" : ""} ${iso === state.date ? "sel" : ""}" data-d="${iso}" ${n ? "" : "disabled"} aria-label="${fmtDate(iso)}${n ? ", " + n + " times available" : ", unavailable"}">${d}</button>`;
-    }
-    const slots = days[state.date] || [];
-    const groups = [["Morning", (t) => t < "12:00"], ["Afternoon", (t) => t >= "12:00"]];
-    const times = slots.length
-      ? groups.map(([label, f]) => { const g = slots.filter(f); return g.length ? `<div class="tgroup">${label}</div><div class="tgrid">${g.map((t) => `<button type="button" class="time ${t === state.time ? "sel" : ""}" data-t="${t}">${t}</button>`).join("")}</div>` : ""; }).join("")
-      : '<div class="empty-msg">No times left on this day.</div>';
-    $("calArea").innerHTML = `
-      <div class="cal-wrap">
-        <div>
-          <div class="cal-head"><h3>${MONTHS[m - 1]} ${y}</h3>
-            <div class="cal-nav"><button type="button" id="prevM" aria-label="Previous month" ${state.month <= minM ? "disabled" : ""}>&#8249;</button><button type="button" id="nextM" aria-label="Next month" ${state.month >= maxM ? "disabled" : ""}>&#8250;</button></div>
-          </div>
-          <div class="cal">${cells}</div>
-        </div>
-        <div class="times">
-          <h3>${state.date ? fmtDate(state.date) : "Choose a day"}</h3>
-          <p class="sub">${fmtDur(totalMins())} appointment${state.mode === "mobile" ? " · times include travel to you" : ""}</p>
-          ${times}
-        </div>
-      </div>`;
-    const shift = (k) => { const dt = new Date(Date.UTC(y, m - 1 + k, 1)); state.month = dt.toISOString().slice(0, 7); drawCal(); };
-    $("prevM").onclick = () => shift(-1);
-    $("nextM").onclick = () => shift(1);
-  }
-  $("calArea").addEventListener("click", (e) => {
-    const d = e.target.closest(".day:not(:disabled)");
-    if (d && d.dataset.d) { state.date = d.dataset.d; state.time = null; updateSummary(); drawCal(); return; }
-    const t = e.target.closest(".time");
-    if (t) { state.time = t.dataset.t; updateSummary(); setStep(4); $("name").focus({ preventScroll: true }); }
+  ["date", "time"].forEach((id) => $(id).addEventListener("change", () => { state.ok2 = false; checkDate(); updateSummary(); }));
+  $("toDetails").addEventListener("click", () => {
+    if (!$("date").value) { $("dateWarn").textContent = "Please choose your preferred date."; $("date").focus(); return; }
+    if (!checkDate()) { $("date").focus(); return; }
+    state.ok2 = true; updateSummary(); setStep(3); $("name").focus({ preventScroll: true });
   });
 
-  // ---------- step 4 ----------
-  $("form").addEventListener("submit", async (e) => {
+  // ---------- send ----------
+  $("form").addEventListener("submit", (e) => {
     e.preventDefault();
     const err = $("err"); err.classList.remove("show");
-    const v = (id) => $(id).value.trim();
-    const fail = (msg, el) => { err.textContent = msg; err.classList.add("show"); el?.focus(); };
-    if (v("name").length < 2) return fail("Please enter your name.", $("name"));
-    if (v("phone").replace(/\D/g, "").length < 9) return fail("Please enter a valid mobile number.", $("phone"));
-    if (state.mode === "mobile" && v("address").length < 5) return fail("Please enter the address for your home visit.", $("address"));
-    if (!$("consent").checked) return fail("Please tick the privacy consent to confirm your booking.", $("consent"));
-    const btn = $("submit"); btn.disabled = true; btn.textContent = "Confirming…";
-    try {
-      const res = await api("/api/book", {
-        method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          mode: state.mode, services: state.services, date: state.date, time: state.time,
-          name: v("name"), phone: v("phone"), email: v("email"), address: v("address"), notes: v("notes"),
-          website: $("website").value, consent: true,
-        }),
-      });
-      showSuccess(res);
-    } catch (ex) {
-      if (ex.data?.taken) {
-        state.avail = null; state.availKey = ""; state.time = null; updateSummary();
-        alert(ex.message); setStep(3);
-      } else fail(ex.message);
-    } finally { btn.disabled = false; btn.textContent = "Confirm Booking"; }
+    const name = $("name").value.trim(), notes = $("notes").value.trim();
+    if (name.length < 2) { err.textContent = "Please enter your name."; err.classList.add("show"); $("name").focus(); return; }
+    const counts = {}; state.services.forEach((id) => (counts[id] = (counts[id] || 0) + 1));
+    const lines = Object.entries(counts).map(([id, n]) => `• ${n > 1 ? n + " × " : ""}${svc(id).name} (${fmtR(svc(id).price * n)})`);
+    const when = fmtDate($("date").value) + ", " + $("time").value;
+    const alt = $("alt").value.trim();
+    const msg = [
+      "Hello Exquisite Styling, I'd like to book an appointment.",
+      "",
+      "*Name:* " + name,
+      "*Services:*", ...lines,
+      "*Estimated:* " + fmtR(totalPrice()) + " · about " + fmtDur(totalMins()),
+      "*Preferred:* " + when,
+      alt ? "*Alternative:* " + alt : null,
+      notes ? "*Notes:* " + notes : null,
+      "",
+      "Please confirm if this time is available. Thank you!",
+    ].filter((l) => l !== null).join("\n");
+    const url = wa + "?text=" + encodeURIComponent(msg);
+    $("waBtn").href = url;
+    $("okList").innerHTML = [["Preferred", when], ["Services", Object.entries(counts).map(([id, n]) => (n > 1 ? n + " × " : "") + svc(id).name).join(", ")], ["Estimated", fmtR(totalPrice()) + " · about " + fmtDur(totalMins())]]
+      .map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
+    $("layout").style.display = "none"; $("pageHead").style.display = "none"; $("how").style.display = "none";
+    $("success").classList.add("show");
+    window.scrollTo({ top: 0 });
+    window.open(url, "_blank", "noopener");
   });
 
-  function showSuccess(r) {
-    const name = $("name").value.trim();
-    $("layout").style.display = "none"; $("pageHead").style.display = "none";
-    $("okName").textContent = name.split(" ")[0];
-    $("okRef").textContent = "Reference " + r.ref;
-    const where = r.mode === "mobile" ? "Home visit, " + $("address").value.trim() : (SITE.address || "Our salon");
-    $("okList").innerHTML = [["When", fmtDate(r.date) + ", " + r.time], ["Duration", fmtDur(r.minutes)], ["Where", where], ["Services", r.services], ["Estimated price", fmtR(totalPrice()) + " (may vary with hair length & density)"]]
-      .map(([k, val]) => `<dt>${k}</dt><dd>${esc(val)}</dd>`).join("");
-    const msg = `Hello Exquisite Styling, I've just booked online.\nRef: ${r.ref}\n${fmtDate(r.date)} at ${r.time}\n${r.services}\nName: ${name}`;
-    $("waBtn").href = wa + "?text=" + encodeURIComponent(msg);
-    $("icsBtn").onclick = () => downloadIcs(r, where);
-    $("success").classList.add("show");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function downloadIcs(r, where) {
-    const [h, mi] = r.time.split(":").map(Number);
-    const start = new Date(Date.UTC(...r.date.split("-").map((x, i) => (i === 1 ? x - 1 : +x)), h - 2, mi)); // SAST = UTC+2
-    const end = new Date(start.getTime() + r.minutes * 60e3);
-    const f = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-    const escI = (s) => String(s).replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n");
-    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Exquisite Styling//Booking//EN", "BEGIN:VEVENT",
-      "UID:" + r.ref + "@exquisitestyling", "DTSTAMP:" + f(new Date()), "DTSTART:" + f(start), "DTEND:" + f(end),
-      "SUMMARY:" + escI("Hair appointment – Exquisite Styling"), "LOCATION:" + escI(where),
-      "DESCRIPTION:" + escI(r.services + "\nRef: " + r.ref), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
-    a.download = "exquisite-styling-" + r.date + ".ics"; a.click();
-  }
-
-  // ---------- init ----------
-  (async () => {
-    try { state.cfg = await api("/api/config"); }
-    catch {
-      notice(`Online booking is temporarily unavailable. Please <a href="${wa}" target="_blank" rel="noopener">book via WhatsApp</a>${SITE.phone ? " or call " + esc(SITE.phone) : ""}.`);
-      $("layout").style.display = "none"; return;
-    }
-    renderServices(); updateSummary();
-    state.mode = "salon"; // online booking is for salon appointments; home visits are by request
-    updateSummary();
-    setStep(2);
-  })();
+  renderServices(); updateSummary(); setStep(1);
 })();
 </script>
 </body>

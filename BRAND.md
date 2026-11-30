@@ -40,7 +40,7 @@ Personality: refined · warm · natural · trustworthy. Never loud, discount-led
 ### Sage (secondary)
 | Name | Hex | Use |
 |---|---|---|
-| Sage | `#7A8769` | Primary action buttons ("Book Online"), leaf illustrations |
+| Sage | `#7A8769` | Primary action buttons ("Book an Appointment"), leaf illustrations |
 | Sage Deep | `#5E6A4E` | Feature cards, marquee band, selected states, headline accent ("15 years") |
 | Sage Ink | `#2F3628` | Dark sections, footer, booking summary |
 | Sage Light | `#C9D1B9` | Borders and dividers on sage backgrounds |
@@ -84,7 +84,8 @@ Both are free Google Fonts. For Word/Canva use: Cormorant Garamond + Jost (fallb
 - Instagram: **@xquisite_styling**
 - Facebook: **facebook.com/exquisitstyling**
 - Salon hours: Tue – Sat 09:00 – 17:00 · Monday: home visits by request · Sunday: closed
-- Home visits: by special request via WhatsApp (not bookable online)
+- Bookings: all appointments are requested on WhatsApp and confirmed personally (no online booking)
+- Home visits: by special request via WhatsApp
 
 ## 8. Where it lives in the website
 - Colours: CSS variables at the top of `public/index.html` and `public/book.html` (`--sage`, `--gold`, …)

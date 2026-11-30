@@ -1,31 +1,25 @@
 # Exquisite Styling — Website
 
-Website plus online booking, deployed as a Cloudflare Worker (static assets + API).
+Static website hosted on Cloudflare (Workers static assets). All bookings are made via WhatsApp; there is no server code or database.
 
 | Path | What it is |
 |---|---|
-| `public/index.html` | Main website |
-| `public/book.html` | Online booking page (live availability) |
-| `public/admin.html` | Stylist's private diary: see bookings, cancel, block time off |
-| `public/site.js` | **Contact details** shown on the site (phone, WhatsApp, address, hours) |
-| `src/config.js` | **Booking rules**: working hours, services & durations, notice period, travel buffer, closed dates |
-| `src/index.js`, `src/api/*` | Booking API |
-| `wrangler.jsonc` | Cloudflare config (Worker name, D1 database binding) |
+| `public/index.html` | Main website (services menu with prices, gallery, quick WhatsApp request form) |
+| `public/book.html` | Booking request page: choose services (with prices), preferred day/time, details → opens WhatsApp ready to send |
+| `public/site.js` | **Contact details** (phone, WhatsApp number, email, hours) |
+| `public/services.js` | **Services & prices** used by the booking page |
+| `public/images/` | Logo, photos, gallery (`work/`) |
+| `brand/` | Brand assets (logos, mark, sage branch, profile pictures) |
+| `BRAND.md` | Brand guidelines summary |
+| `wrangler.jsonc` | Cloudflare config |
 
-## One-time Cloudflare setup
-1. **Storage & Databases → D1 → Create** a database named `exquisite-bookings`. Copy its **Database ID** into `wrangler.jsonc` (`database_id`).
-2. Make sure `"name"` in `wrangler.jsonc` matches the Worker's name in the dashboard.
-3. **Workers & Pages → the Worker → Settings → Variables and Secrets → Add** → type *Secret*, name `ADMIN_PASSWORD`.
-4. Commit/push; Cloudflare rebuilds automatically. The database table is created on first use.
+## Changing prices
+Update both `public/services.js` (booking page) and the Services menu in `public/index.html`.
 
-Optional email alert per booking: add secrets `RESEND_API_KEY` and `NOTIFY_EMAIL` (resend.com, free tier).
+## Deploying
+Push to `main`; Cloudflare rebuilds automatically.
 
-## Day-to-day
-- Diary: `https://<your-site>/admin.html`
-- Change hours/services/durations: edit `src/config.js` and push.
-
-## Local development
+## Local preview
 ```
-echo "ADMIN_PASSWORD=testpass123" > .dev.vars
 npx wrangler dev
 ```
