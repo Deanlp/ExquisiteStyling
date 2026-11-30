@@ -251,15 +251,25 @@ header.scrolled .logo-mark{height:42px}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
 .field textarea{resize:vertical;min-height:80px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}
-.choice input{position:absolute;opacity:0;pointer-events:none}
-.choice label{border:1px solid var(--line);padding:16px;text-align:center;cursor:pointer;font-size:12px;letter-spacing:.2em;text-transform:uppercase;transition:.3s;background:var(--white)}
-.choice input:checked + label{background:var(--sage-deep);color:#fff;border-color:var(--sage-deep)}
-.choice input:focus-visible + label{outline:2px solid var(--gold);outline-offset:2px}
-#addressField{display:none}
-.mobile-on #addressField{display:block}
 .form .btn{width:100%;margin-top:10px}
 .form-foot{font-size:12px;color:var(--ink-soft);margin-top:16px;text-align:center}
+/* Booking form (shared with book.html) */
+.wa-form .fl{display:block;margin-bottom:20px}
+.wa-form .fl > span{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+.wa-form .fl > span i{font-style:normal;text-transform:none;letter-spacing:0;color:#a39d92}
+.wa-form input,.wa-form select,.wa-form textarea{display:block;width:100%;border:0;border-bottom:1px solid rgba(28,26,23,.25);background:transparent;padding:10px 0;font:300 16px var(--sans);color:var(--ink);outline:none;border-radius:0;-webkit-appearance:none;appearance:none;min-height:44px}
+.wa-form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b08d3c'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;padding-right:24px;text-overflow:ellipsis}
+.wa-form input:focus,.wa-form select:focus,.wa-form textarea:focus{border-color:var(--gold)}
+.wa-form textarea{resize:vertical;min-height:60px}
+.wa-form .fl-row{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.wa-form .err-msg{display:block;font-style:normal;font-size:13px;color:#a3423a;min-height:0}
+.wa-form .fl.bad input,.wa-form .fl.bad select{border-color:#a3423a}
+.wa-form .wa-btn{width:100%;margin-top:6px;gap:12px}
+.wa-form .wa-btn svg{width:18px;height:18px}
+.wa-form .wa-fallback{text-align:center;font-size:14px;margin-top:14px;color:var(--ink-soft)}
+.wa-form .wa-fallback a{color:var(--gold-deep);border-bottom:1px solid var(--gold)}
+@media (max-width:560px){.wa-form .fl-row{grid-template-columns:1fr}}
+
 
 /* ---------- Footer ---------- */
 footer{background:var(--sage-ink);color:rgba(255,255,255,.72);padding:90px 0 36px}
@@ -358,7 +368,7 @@ footer a:hover{color:var(--gold-light)}
       <li><a href="#services">Services</a></li>
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a href="book.html" class="btn btn-gold">Book Now</a></li>
+      <li><a href="#book" class="btn btn-gold">Book Now</a></li>
     </ul>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   </div>
@@ -373,7 +383,7 @@ footer a:hover{color:var(--gold-light)}
       <h1>Hair, crafted<br>with over <em class="sage-em">15 years</em><br>of artistry.</h1>
       <p class="lead">Exquisite Styling brings a lifetime of expertise to every cut, colour and blow-dry, in the calm of our private salon.</p>
       <div class="hero-ctas">
-        <a href="book.html" class="btn btn-sage">Book an Appointment</a>
+        <a href="#book" class="btn btn-sage">Book an Appointment</a>
         <a href="#services" class="btn btn-ghost">View Services</a>
       </div>
     </div>
@@ -450,7 +460,7 @@ footer a:hover{color:var(--gold-light)}
           <li>Restorative treatments &amp; smoothing</li>
           <li>Personal consultation with every visit</li>
         </ul>
-        <a href="book.html" class="btn btn-ghost">Book Your Appointment</a>
+        <a href="#book" class="btn btn-ghost">Book Your Appointment</a>
       </article>
       <article class="way reveal">
         <span class="ribbon ribbon-soft">By Request</span>
@@ -514,7 +524,7 @@ footer a:hover{color:var(--gold-light)}
       <div class="menu-item"><h4>Botox Hair Treatment <small>from R650</small></h4><p>Deep reconstruction that restores softness, body and shine.</p><p class="tiers"><span>Short <b>R650</b></span><span>Medium <b>R850</b></span><span>Long <b>R1,050</b></span></p></div>
     </div>
 
-    <p class="menu-note reveal">Not sure what you need? <a data-site-href="whatsapp" target="_blank" rel="noopener">Ask us on WhatsApp</a>, and we'll advise you honestly. <a href="book.html">Request a booking</a></p>
+    <p class="menu-note reveal">Not sure what you need? <a data-site-href="whatsapp" target="_blank" rel="noopener">Ask us on WhatsApp</a>, and we'll advise you honestly. <a href="#book">Book an appointment</a></p>
   </div>
 </section>
 
@@ -527,7 +537,7 @@ footer a:hover{color:var(--gold-light)}
       <p>From booking to the final mirror check, every step is designed around you.</p>
     </div>
     <div class="steps">
-      <div class="step reveal"><h4>Send a Request</h4><p>Choose your services and preferred time, and send your request on WhatsApp. We confirm personally.</p></div>
+      <div class="step reveal"><h4>Book</h4><p>Fill in your details and book via WhatsApp in under a minute.</p></div>
       <div class="step reveal"><h4>Consultation</h4><p>We start by listening: your hair, your lifestyle and the look you'd love, with honest advice.</p></div>
       <div class="step reveal"><h4>Your Service</h4><p>Relax in a calm, private salon with professional products and expert, unhurried hands.</p></div>
       <div class="step reveal"><h4>Leave Radiant</h4><p>Walk out feeling confident, with simple tips to keep your hair looking its best at home.</p></div>
@@ -582,8 +592,7 @@ footer a:hover{color:var(--gold-light)}
     <div class="book-info reveal">
       <span class="eyebrow">Reservations</span>
       <h2>Reserve your<br><em>moment.</em></h2>
-      <p>Appointments are by booking only, so every client receives our full, unhurried attention. All bookings are made on WhatsApp: send us a request and we'll confirm your time personally.</p>
-      <p><a href="book.html" class="btn btn-gold">Choose Services &amp; Request a Booking</a></p>
+      <p>Appointments are by booking only, so every client receives our full, unhurried attention.</p>
       <ul class="contact-list">
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg>
@@ -606,46 +615,18 @@ footer a:hover{color:var(--gold-light)}
       </ul>
     </div>
 
-    <form class="form reveal" id="bookingForm" novalidate>
-      <h3>Quick Request</h3>
-      <p>In a hurry? Fill in the basics and your request opens in WhatsApp, ready to send.</p>
-
-      <div class="choice" role="radiogroup" aria-label="Where would you like your appointment?">
-        <input type="radio" name="where" id="w-salon" value="In the salon" checked>
-        <label for="w-salon">In Salon</label>
-        <input type="radio" name="where" id="w-mobile" value="Mobile home visit">
-        <label for="w-mobile">Home Visit Request</label>
+    <form class="form wa-form reveal" data-wa-book novalidate>
+      <h3>Book an Appointment</h3>
+      <label class="fl"><span>Full name</span><input name="name" autocomplete="name" maxlength="80" required><em class="err-msg"></em></label>
+      <label class="fl"><span>Service</span><select name="service" required></select><em class="err-msg"></em></label>
+      <label class="fl"><span>Additional service <i>(optional)</i></span><select name="service2"></select></label>
+      <div class="fl-row">
+        <label class="fl"><span>Preferred date</span><input name="date" type="date" required><em class="err-msg"></em></label>
+        <label class="fl"><span>Preferred time</span><select name="time"><option>Morning</option><option>Midday</option><option>Afternoon</option><option>Any time</option></select></label>
       </div>
-
-      <div class="row">
-        <div class="field"><label for="f-name">Full Name</label><input id="f-name" name="name" required autocomplete="name"></div>
-        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></div>
-      </div>
-      <div class="row">
-        <div class="field">
-          <label for="f-for">Appointment For</label>
-          <select id="f-for" name="for">
-            <option>Lady</option><option>Gent</option><option>Boy</option><option>Girl</option><option>Family / Group</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="f-service">Service</label>
-          <select id="f-service" name="service">
-            <option>Ladies Cut</option><option>Ladies Cut &amp; Blow-Dry</option><option>Blow-Dry</option><option>Gents Haircut</option><option>Kiddies Cut</option><option>Root Tint / Full Colour</option><option>Highlights / Balayage</option><option>Toner / T-Panel Foils</option><option>Treatment (Basin, Nanoplastia, Brazilian, Botox)</option><option>Upstyle / Styling (on consultation)</option><option>Not sure — please advise</option>
-          </select>
-        </div>
-      </div>
-      <div class="row">
-        <div class="field"><label for="f-date">Preferred Date</label><input id="f-date" name="date" type="date"></div>
-        <div class="field">
-          <label for="f-time">Preferred Time</label>
-          <select id="f-time" name="time"><option>Morning</option><option>Midday</option><option>Afternoon</option><option>Flexible</option></select>
-        </div>
-      </div>
-      <div class="field" id="addressField"><label for="f-address">Suburb / Address for Home Visit</label><input id="f-address" name="address" autocomplete="street-address"></div>
-      <div class="field"><label for="f-notes">Anything we should know?</label><textarea id="f-notes" name="notes" rows="3"></textarea></div>
-      <button type="submit" class="btn btn-gold">Send via WhatsApp</button>
-      <p class="form-foot">Your details are used only to arrange your appointment.</p>
+      <label class="fl"><span>Notes <i>(optional)</i></span><textarea name="notes" rows="2" maxlength="400"></textarea></label>
+      <button type="submit" class="btn btn-gold wa-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.3a.5.5 0 000-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg>Book via WhatsApp</button>
+      <p class="wa-fallback" hidden>WhatsApp didn't open? <a target="_blank" rel="noopener">Tap here</a></p>
     </form>
   </div>
 </section>
@@ -693,6 +674,8 @@ footer a:hover{color:var(--gold-light)}
 </a>
 
 <script src="site.js"></script>
+<script src="services.js"></script>
+<script src="booking-form.js" defer></script>
 <script>
 const SITE = window.SITE;
 (function(){
@@ -733,45 +716,6 @@ const SITE = window.SITE;
     t.classList.add("active"); t.setAttribute("aria-selected","true");
     document.getElementById("tab-" + t.dataset.tab).classList.add("active");
   }));
-
-  // Salon / mobile toggle
-  const form = document.getElementById("bookingForm");
-  const setMode = mode => {
-    document.getElementById(mode === "mobile" ? "w-mobile" : "w-salon").checked = true;
-    form.classList.toggle("mobile-on", mode === "mobile");
-  };
-  form.querySelectorAll("input[name=where]").forEach(r => r.addEventListener("change", () => setMode(r.id === "w-mobile" ? "mobile" : "salon")));
-  document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
-
-  // Min date = today
-  const d = document.getElementById("f-date");
-  d.min = new Date().toISOString().split("T")[0];
-
-  // Booking → WhatsApp
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    const f = new FormData(form);
-    const name = (f.get("name")||"").trim(), phone = (f.get("phone")||"").trim();
-    if (!name || !phone) {
-      (name ? form.querySelector("#f-phone") : form.querySelector("#f-name")).focus();
-      alert("Please add your name and phone number so we can confirm your booking.");
-      return;
-    }
-    const lines = [
-      "Hello Exquisite Styling, I'd like to request an appointment.",
-      "",
-      "Name: " + name,
-      "Phone: " + phone,
-      "Where: " + f.get("where"),
-      "For: " + f.get("for"),
-      "Service: " + f.get("service"),
-      "Preferred date: " + (f.get("date") || "Flexible"),
-      "Preferred time: " + f.get("time")
-    ];
-    if (f.get("where") === "Mobile home visit" && f.get("address")) lines.push("Address: " + f.get("address"));
-    if (f.get("notes")) lines.push("Notes: " + f.get("notes"));
-    window.open("https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
-  });
 
   // Gallery reel: play only while visible (saves data on phones)
   const reel = document.querySelector(".g-video video");

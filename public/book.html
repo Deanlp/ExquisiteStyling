@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Request a Booking | Exquisite Styling</title>
-<meta name="description" content="Request your hair appointment with Exquisite Styling. Choose your services and preferred time, and send your request on WhatsApp.">
+<title>Book an Appointment | Exquisite Styling</title>
+<meta name="description" content="Book your hair appointment with Exquisite Styling, Cape Town. Choose your service and preferred time, and book via WhatsApp.">
 <meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <style>
 :root{
-  --white:#fff;--ivory:#fbf8f2;--cream:#f4eee2;--ink:#1c1a17;--ink-soft:#5a544b;--muted:#a39d92;
+  --white:#fff;--ivory:#fbf8f2;--ink:#1c1a17;--ink-soft:#5a544b;
   --gold:#b08d3c;--gold-deep:#8a6a22;--gold-light:#e3cc8f;
   --gold-grad:linear-gradient(135deg,#8a6a22 0%,#c9a54e 28%,#f1e0a6 50%,#c9a54e 72%,#8a6a22 100%);
   --sage:#7a8769;--sage-deep:#5e6a4e;--sage-ink:#2f3628;--sage-light:#c9d1b9;--sage-mist:#eef1e7;
@@ -21,414 +21,77 @@
   --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost','Helvetica Neue',Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:linear-gradient(180deg,var(--ivory) 0,var(--ivory) 420px,var(--sage-mist) 100%);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:linear-gradient(180deg,var(--ivory),var(--sage-mist));color:var(--ink);font:300 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button{font-family:inherit;color:inherit}
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.gold-text{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.eyebrow{font-size:12px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold-deep);font-weight:500}
-
-/* header */
-header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:18px 0;position:sticky;top:0;z-index:30}
+h1,h3{font-family:var(--serif);font-weight:400;line-height:1.1}
+header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:14px 0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .nav{display:flex;justify-content:space-between;align-items:center}
-.logo{display:flex;align-items:center;gap:12px;line-height:1}
-.logo-mark{height:46px;width:auto}
+.logo{display:flex;align-items:center;gap:10px;line-height:1}
+.logo-mark{height:44px;width:auto}
 .logo-text{display:flex;flex-direction:column}
-.logo-main{font-family:var(--serif);font-size:28px;letter-spacing:.06em;font-weight:500}
-.logo-sub{font-size:10px;letter-spacing:.55em;text-transform:uppercase;color:var(--gold-deep);margin-top:5px}
-.back{font-size:12px;letter-spacing:.22em;text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.logo-main{font-family:var(--serif);font-size:26px;letter-spacing:.06em;font-weight:500}
+.logo-sub{font-size:9px;letter-spacing:.55em;text-transform:uppercase;color:var(--gold-deep);margin-top:5px}
+.back{font-size:12px;letter-spacing:.2em;text-transform:uppercase}
 .back:hover{color:var(--gold-deep)}
-
-/* hero */
-.page-head{text-align:center;padding:64px 0 48px}
-.page-head h1{font-size:clamp(40px,6vw,68px);font-weight:300;margin:14px 0 12px}
-.page-head h1 em{font-style:italic}
-.page-head p{color:var(--ink-soft);max-width:560px;margin:0 auto}
-.page-head .hv-note{margin-top:18px;font-size:14px;display:inline-block;padding:10px 18px;border:1px solid var(--sage-light);background:var(--sage-mist);max-width:none}
-.hv-note a{color:var(--sage-deep);border-bottom:1px solid var(--sage);font-weight:400}
-
-/* layout */
-.layout{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:start;padding-bottom:100px}
-.step{background:var(--white);margin-bottom:20px;position:relative;border:1px solid var(--line-soft)}
-.step-h{display:flex;align-items:center;gap:18px;padding:26px 34px;cursor:default}
-.num{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:19px;flex-shrink:0;color:var(--gold-deep)}
-.step.done .num{background:var(--gold-grad);border-color:transparent;color:#fff}
-.step-h h2{font-size:28px;flex:1}
-.step-h .val{font-size:14px;color:var(--ink-soft);text-align:right}
-.edit{background:none;border:0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);cursor:pointer;border-bottom:1px solid var(--gold);padding:2px 0;margin-left:14px}
-.step-b{padding:0 34px 34px}
-.step.collapsed .step-b{display:none}
-.step.locked{opacity:.5}
-.step.locked .step-b{display:none}
-
-/* where */
-.where{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.opt{border:1px solid var(--line);background:var(--white);padding:26px 22px;text-align:left;cursor:pointer;transition:.3s;position:relative}
-.opt:hover{border-color:var(--gold)}
-.opt.sel{background:var(--sage-deep);color:#fff;border-color:var(--sage-deep)}
-.opt svg{width:38px;height:38px;margin-bottom:14px}
-.opt strong{display:block;font-family:var(--serif);font-size:24px;font-weight:400}
-.opt span{font-size:14px;color:var(--ink-soft)}
-.opt.sel span{color:rgba(255,255,255,.7)}
-
-/* services */
-.cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
-.cat{background:none;border:1px solid var(--line);padding:10px 18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;color:var(--ink-soft);transition:.25s}
-.cat.active{background:var(--sage-deep);color:#fff;border-color:var(--sage-deep)}
-.cat .badge{display:inline-block;min-width:18px;height:18px;border-radius:9px;background:var(--gold-grad);color:#fff;font-size:10px;line-height:18px;letter-spacing:0;margin-left:6px;text-align:center}
-.svc-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.svc{display:flex;align-items:center;gap:14px;border:1px solid var(--line-soft);padding:16px 18px;cursor:pointer;transition:.25s;background:var(--white);text-align:left;width:100%}
-.svc:hover{border-color:var(--gold)}
-.svc .box{width:20px;height:20px;border:1px solid var(--gold);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:.25s}
-.svc.sel{border-color:var(--sage);background:var(--sage-mist)}
-.svc.sel .box{background:var(--gold-grad);border-color:transparent}
-.svc.sel .box::after{content:"";width:6px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.svc .nm{flex:1;font-size:15px}
-.svc .plus{font-size:11px;font-weight:500;border:1px solid var(--gold);color:var(--gold-deep);padding:2px 8px;margin-left:4px}
-.svc .plus:hover{background:var(--gold-grad);color:#fff;border-color:transparent}
-.svc .dur{font-size:12px;color:var(--muted);white-space:nowrap}
-.hint{font-size:13px;color:var(--ink-soft);margin-top:16px}
-
-/* calendar */
-.cal-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:34px}
-.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.cal-head h3{font-size:24px}
-.cal-nav{display:flex;gap:6px}
-.cal-nav button{width:36px;height:36px;border:1px solid var(--line);background:var(--white);cursor:pointer;font-size:16px}
-.cal-nav button:disabled{opacity:.3;cursor:default}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
-.cal .dow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:6px 0}
-.day{aspect-ratio:1;border:1px solid transparent;background:none;cursor:pointer;font-size:15px;position:relative;transition:.2s}
-.day.avail{border-color:var(--line-soft);background:var(--white)}
-.day.avail::after{content:"";position:absolute;bottom:6px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold)}
-.day.avail:hover{border-color:var(--gold)}
-.day.sel{background:var(--sage-deep)!important;color:#fff;border-color:var(--sage-deep)}
-.day.sel::after{background:var(--gold-light)}
-.day:disabled{color:#cfc9bd;cursor:default}
-.day.empty{visibility:hidden}
-.times h3{font-size:24px;margin-bottom:6px}
-.times .sub{font-size:13px;color:var(--ink-soft);margin-bottom:16px}
-.tgroup{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}
-.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.time{border:1px solid var(--line);background:var(--white);padding:11px 0;cursor:pointer;font-size:15px;transition:.2s}
-.time:hover{border-color:var(--gold);color:var(--gold-deep)}
-.time.sel{background:var(--gold-grad);color:#fff;border-color:transparent}
-.empty-msg{padding:30px 20px;text-align:center;color:var(--ink-soft);font-size:14px;border:1px dashed var(--line)}
-.loading{display:flex;align-items:center;gap:12px;color:var(--ink-soft);font-size:14px;padding:20px 0}
-.spin{width:18px;height:18px;border:1.5px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:sp 0.8s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-
-/* form */
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
-.field{margin-bottom:22px}
-.field label{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
-.field label i{font-style:normal;text-transform:none;letter-spacing:0;color:var(--muted)}
-.field input,.field textarea{width:100%;border:0;border-bottom:1px solid rgba(28,26,23,.25);background:transparent;padding:10px 0;font:300 16px var(--sans);color:var(--ink);outline:none;border-radius:0}
-.field input:focus,.field textarea:focus{border-color:var(--gold)}
-.field textarea{resize:vertical;min-height:70px}
-.consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--ink-soft);margin:6px 0 24px;cursor:pointer}
-.consent input{margin-top:4px;accent-color:var(--gold-deep);width:16px;height:16px;flex-shrink:0}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.err{background:#fbeeee;color:#8a2b2b;border-left:2px solid #b54848;padding:12px 16px;font-size:14px;margin-bottom:18px;display:none}
-.err.show{display:block}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 34px;font:500 12px var(--sans);letter-spacing:.26em;text-transform:uppercase;border:1px solid var(--gold);cursor:pointer;transition:.3s;background:transparent}
-.btn-gold{background:var(--gold-grad);background-size:200% 200%;color:#fff;border-color:transparent;text-shadow:0 1px 1px rgba(90,65,10,.35)}
+.page{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:1000px;margin:48px auto 70px;background:var(--white);box-shadow:0 40px 80px -50px rgba(47,54,40,.45)}
+.photo{position:relative;min-height:100%;overflow:hidden;background:var(--sage-mist)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 40%}
+.form{padding:44px 44px 40px;position:relative}
+.form h3{font-size:36px;margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:17px 28px;font:500 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;border:0;cursor:pointer;transition:.3s}
+.btn-gold{background:var(--gold-grad);background-size:200% 200%;color:#fff;text-shadow:0 1px 1px rgba(90,65,10,.35)}
 .btn-gold:hover{background-position:100% 0;box-shadow:0 12px 30px -10px rgba(138,106,34,.6)}
-.btn-gold:disabled{opacity:.45;cursor:default;box-shadow:none}
-.btn-ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn.full{width:100%}
-
-/* summary */
-.summary{background:var(--sage-ink);color:#fff;padding:34px 30px;position:sticky;top:96px}
-.summary::before{content:"";position:absolute;inset:10px;border:1px solid rgba(227,204,143,.25);pointer-events:none}
-.summary h3{font-size:28px;margin-bottom:4px}
-.summary .eyebrow{color:var(--gold-light)}
-.sum-row{padding:14px 0;border-bottom:1px solid rgba(227,204,143,.15);font-size:14px}
-.sum-row small{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-light);margin-bottom:3px}
-.sum-row .ph{color:rgba(255,255,255,.4)}
-.sum-row ul{list-style:none}
-.sum-total{display:flex;justify-content:space-between;padding-top:16px;font-size:14px}
-.sum-total strong{font-family:var(--serif);font-size:22px;font-weight:400}
-.sum-note{font-size:12px;color:rgba(255,255,255,.55);margin-top:16px}
-.sum-help{margin-top:22px;font-size:13px;color:rgba(255,255,255,.7)}
-.sum-help a{color:var(--gold-light);border-bottom:1px solid rgba(227,204,143,.5)}
-
-/* success */
-.success{display:none;max-width:680px;margin:60px auto 110px;background:var(--white);padding:60px 54px;text-align:center;position:relative}
-.success::before{content:"";position:absolute;inset:12px;border:1px solid var(--line);pointer-events:none}
-.success.show{display:block}
-.tick{width:74px;height:74px;border-radius:50%;background:var(--gold-grad);margin:0 auto 26px;display:flex;align-items:center;justify-content:center}
-.tick::after{content:"";width:16px;height:30px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px)}
-.success h2{font-size:46px;font-weight:300;margin-bottom:10px}
-.success h2 em{font-style:italic}
-.success .ref{display:inline-block;margin:10px 0 28px;padding:8px 18px;border:1px solid var(--line);font-size:13px;letter-spacing:.2em}
-.success dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;text-align:left;max-width:440px;margin:0 auto 34px;font-size:15px}
-.success dt{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);padding-top:3px}
-.success .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.success .small{font-size:13px;color:var(--ink-soft);margin-top:26px}
-
-.notice{max-width:760px;margin:0 auto 30px;background:#fff8e8;border:1px solid var(--line);padding:18px 24px;font-size:14px;display:none;text-align:center}
-.notice.show{display:block}
-.notice a{color:var(--gold-deep);border-bottom:1px solid var(--gold)}
-
-@media (max-width:980px){
-  .layout{grid-template-columns:1fr}
-  .summary{position:static;order:-1}
-  .summary .sum-help,.summary .sum-note{display:none}
-  .cal-wrap{grid-template-columns:1fr}
-}
-@media (max-width:620px){
-  .logo-mark{height:40px}
-  .wrap{padding:0 16px}
-  .step-h{padding:22px 20px;flex-wrap:wrap}
-  .step-h h2{font-size:24px}
-  .step-h .val{width:100%;text-align:left;padding-left:56px;margin-top:-6px}
-  .step-b{padding:0 20px 26px}
-  .where,.svc-list,.grid2{grid-template-columns:1fr}
-  .summary{padding:28px 22px}
-  .success{padding:44px 24px}
-  .success h2{font-size:36px}
+/* Booking form (shared with book.html) */
+.wa-form .fl{display:block;margin-bottom:20px}
+.wa-form .fl > span{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+.wa-form .fl > span i{font-style:normal;text-transform:none;letter-spacing:0;color:#a39d92}
+.wa-form input,.wa-form select,.wa-form textarea{display:block;width:100%;border:0;border-bottom:1px solid rgba(28,26,23,.25);background:transparent;padding:10px 0;font:300 16px var(--sans);color:var(--ink);outline:none;border-radius:0;-webkit-appearance:none;appearance:none;min-height:44px}
+.wa-form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b08d3c'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;padding-right:24px;text-overflow:ellipsis}
+.wa-form input:focus,.wa-form select:focus,.wa-form textarea:focus{border-color:var(--gold)}
+.wa-form textarea{resize:vertical;min-height:60px}
+.wa-form .fl-row{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.wa-form .err-msg{display:block;font-style:normal;font-size:13px;color:#a3423a;min-height:0}
+.wa-form .fl.bad input,.wa-form .fl.bad select{border-color:#a3423a}
+.wa-form .wa-btn{width:100%;margin-top:6px;gap:12px}
+.wa-form .wa-btn svg{width:18px;height:18px}
+.wa-form .wa-fallback{text-align:center;font-size:14px;margin-top:14px;color:var(--ink-soft)}
+.wa-form .wa-fallback a{color:var(--gold-deep);border-bottom:1px solid var(--gold)}
+@media (max-width:560px){.wa-form .fl-row{grid-template-columns:1fr}}
+@media (max-width:820px){
+  .page{grid-template-columns:1fr;margin:0 auto 40px;box-shadow:none}
+  .photo{display:none}
+  .form{padding:30px 20px 36px}
+  .form h3{font-size:32px;margin-bottom:20px}
   .back span{display:none}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
-/* WhatsApp request flow */
-.when{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
-.field select{width:100%;border:0;border-bottom:1px solid rgba(28,26,23,.25);background:transparent;padding:10px 0;font:300 16px var(--sans);color:var(--ink);outline:none;border-radius:0;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b08d3c'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center}
-.field select:focus{border-color:var(--gold)}
-.warn{font-size:13px;color:#8a2b2b;margin-top:6px;min-height:0}
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 auto;max-width:760px;padding:0 24px 34px}
-.how div{background:var(--white);border:1px solid var(--line-soft);padding:16px 18px;font-size:14px;color:var(--ink-soft)}
-.how b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;color:var(--ink);margin-bottom:2px}
-.wa-ico{width:18px;height:18px;flex-shrink:0}
-.success .note{max-width:460px;margin:0 auto 26px;font-size:14px;color:var(--ink-soft)}
-@media (max-width:620px){.when{grid-template-columns:1fr}.how{grid-template-columns:1fr;padding:0 16px 26px}}
 </style>
 </head>
 <body>
-
 <header>
   <div class="wrap nav">
     <a href="index.html" class="logo" aria-label="Exquisite Styling home"><img class="logo-mark" src="images/logo-mark-sm.webp" alt="" width="120" height="162"><span class="logo-text"><span class="logo-main">Exquisite</span><span class="logo-sub">Styling</span></span></a>
     <a href="index.html" class="back">&larr; <span>Back to site</span></a>
   </div>
 </header>
-
-<main>
-  <div class="wrap page-head" id="pageHead">
-    <span class="eyebrow">Bookings via WhatsApp</span>
-    <h1>Request your <em class="gold-text">appointment</em></h1>
-    <p>Choose your services and a preferred day and time. Your request opens in WhatsApp, ready to send, and we'll confirm your appointment personally.</p>
-    <p class="hv-note">Need a home visit? Home visits are by special request. <a id="hvLink" target="_blank" rel="noopener">Request one on WhatsApp</a></p>
-  </div>
-  <div class="how" id="how">
-    <div><b>1. Choose</b>Your services and preferred time.</div>
-    <div><b>2. Send</b>Your request opens in WhatsApp. Tap send.</div>
-    <div><b>3. Confirmed</b>We reply to confirm your appointment.</div>
-  </div>
-
-  <div class="wrap layout" id="layout">
-    <div>
-      <!-- STEP 1 -->
-      <section class="step" id="s1">
-        <div class="step-h"><span class="num">1</span><h2>Services</h2><span class="val" id="v1"></span></div>
-        <div class="step-b">
-          <div class="cats" id="cats"></div>
-          <div class="svc-list" id="svcList"></div>
-          <p class="hint">Booking for the family? Select a service for each person. Tap <b style="color:var(--gold-deep)">+1</b> to add the same service again, e.g. two Kiddies Cuts. Not sure of your hair length for a treatment? Choose the closest, and we'll confirm. Upstyles and occasion styling are priced on consultation: just mention it in your notes.</p>
-          <div style="margin-top:24px"><button class="btn btn-gold" id="toWhen" type="button" disabled>Next: Preferred Time</button></div>
-        </div>
-      </section>
-
-      <!-- STEP 2 -->
-      <section class="step locked" id="s2">
-        <div class="step-h"><span class="num">2</span><h2>Preferred Time</h2><span class="val" id="v2"></span></div>
-        <div class="step-b">
-          <p class="hint" style="margin:0 0 20px">The salon is open Tuesday to Saturday, 09:00 to 17:00. Pick your preferred day; if it's taken, we'll suggest the closest available time.</p>
-          <div class="when">
-            <div class="field"><label for="date">Preferred date</label><input id="date" type="date"><div class="warn" id="dateWarn"></div></div>
-            <div class="field"><label for="time">Preferred time</label>
-              <select id="time"><option>Morning (09:00 – 12:00)</option><option>Midday (12:00 – 14:00)</option><option>Afternoon (14:00 – 17:00)</option><option>Any time</option></select></div>
-          </div>
-          <div class="field"><label for="alt">Alternative date or time <i>(optional)</i></label><input id="alt" maxlength="80" placeholder="e.g. any Saturday morning"></div>
-          <div style="margin-top:8px"><button class="btn btn-gold" id="toDetails" type="button">Next: Your Details</button></div>
-        </div>
-      </section>
-
-      <!-- STEP 3 -->
-      <section class="step locked" id="s3">
-        <div class="step-h"><span class="num">3</span><h2>Your Details</h2></div>
-        <div class="step-b">
-          <form id="form" novalidate>
-            <div class="err" id="err" role="alert"></div>
-            <div class="field"><label for="name">Full name</label><input id="name" autocomplete="name" required maxlength="80"></div>
-            <div class="field"><label for="notes">Notes <i>(optional: hair length, colour history, who it's for, occasion)</i></label><textarea id="notes" maxlength="500" rows="3"></textarea></div>
-            <button class="btn btn-gold full" id="submit" type="submit"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.3a.5.5 0 000-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg> Send Request on WhatsApp</button>
-            <p class="hint" style="text-align:center">Nothing is booked until we confirm. Your details go only to Exquisite Styling, in your WhatsApp chat.</p>
-          </form>
-        </div>
-      </section>
-    </div>
-
-    <!-- SUMMARY -->
-    <aside class="summary" aria-live="polite">
-      <span class="eyebrow">Your Request</span>
-      <h3>Summary</h3>
-      <div class="sum-row"><small>Where</small><span>In the salon</span></div>
-      <div class="sum-row"><small>Services</small><div id="sumSvc" class="ph">No services yet</div></div>
-      <div class="sum-row"><small>Preferred time</small><span id="sumWhen" class="ph">Choose a day &amp; time</span></div>
-      <div class="sum-total"><span>Estimated time</span><strong id="sumDur">—</strong></div>
-      <div class="sum-total" style="padding-top:6px"><span>Estimated price</span><strong id="sumPrice">—</strong></div>
-      <p class="sum-note">Prices may vary depending on hair length, density and product usage, and are confirmed at your consultation.</p>
-      <p class="sum-help">Questions first? <a data-site-href="whatsapp" target="_blank" rel="noopener">WhatsApp us</a> or call 071 499 4433.</p>
-    </aside>
-  </div>
-
-  <!-- SENT -->
-  <section class="success" id="success" aria-live="polite">
-    <div class="tick"></div>
-    <span class="eyebrow">Almost done</span>
-    <h2>Tap <em>send</em> in WhatsApp</h2>
-    <p class="note">Your request has opened in WhatsApp. Please press <b>send</b> there, and we'll reply to confirm your appointment. If WhatsApp didn't open, use the button below.</p>
-    <dl id="okList"></dl>
-    <div class="acts">
-      <a class="btn btn-gold" id="waBtn" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.3a.5.5 0 000-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg> Open WhatsApp Again</a>
-      <a class="btn btn-ghost" href="index.html">Back to the Website</a>
-    </div>
-    <p class="small">Prefer to call? 071 499 4433</p>
-  </section>
+<main class="page">
+  <div class="photo"><img src="images/stylist.jpg" alt="Our stylist at work" width="1600" height="1066"></div>
+    <form class="form wa-form" data-wa-book novalidate>
+      <h3>Book an Appointment</h3>
+      <label class="fl"><span>Full name</span><input name="name" autocomplete="name" maxlength="80" required><em class="err-msg"></em></label>
+      <label class="fl"><span>Service</span><select name="service" required></select><em class="err-msg"></em></label>
+      <label class="fl"><span>Additional service <i>(optional)</i></span><select name="service2"></select></label>
+      <div class="fl-row">
+        <label class="fl"><span>Preferred date</span><input name="date" type="date" required><em class="err-msg"></em></label>
+        <label class="fl"><span>Preferred time</span><select name="time"><option>Morning</option><option>Midday</option><option>Afternoon</option><option>Any time</option></select></label>
+      </div>
+      <label class="fl"><span>Notes <i>(optional)</i></span><textarea name="notes" rows="2" maxlength="400"></textarea></label>
+      <button type="submit" class="btn btn-gold wa-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.3a.5.5 0 000-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg>Book via WhatsApp</button>
+      <p class="wa-fallback" hidden>WhatsApp didn't open? <a target="_blank" rel="noopener">Tap here</a></p>
+    </form>
 </main>
-
 <script src="site.js"></script>
 <script src="services.js"></script>
-<script>
-(() => {
-  const SITE = window.SITE || {}, SERVICES = window.SERVICES || [], SALON = window.SALON || { openDays: [2,3,4,5,6], closedDates: [] };
-  const $ = (id) => document.getElementById(id);
-  const wa = "https://wa.me/" + (SITE.whatsapp || "");
-  document.querySelectorAll('[data-site-href="whatsapp"]').forEach((a) => (a.href = wa));
-  $("hvLink").href = wa + "?text=" + encodeURIComponent("Hello Exquisite Styling, I'd like to request a home visit.\n\nName:\nSuburb:\nService(s):\nPreferred date(s):\nOccasion (if any):");
-
-  const state = { services: [], started: false };
-  const svc = (id) => SERVICES.find((s) => s.id === id);
-  const fmtR = (n) => "R" + Number(n).toLocaleString("en-US");
-  const fmtDur = (m) => (m >= 60 ? Math.floor(m / 60) + "h" + (m % 60 ? " " + (m % 60) + "m" : "") : m + " min");
-  const fmtDate = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const totalMins = () => state.services.reduce((a, id) => a + (svc(id)?.mins || 0), 0);
-  const totalPrice = () => state.services.reduce((a, id) => a + (svc(id)?.price || 0), 0);
-  const MAX = 6;
-
-  // ---------- steps ----------
-  const done = { 1: () => state.services.length > 0 && state.ok1, 2: () => !!$("date").value && state.ok2 };
-  function setStep(n) {
-    const first = !state.started; state.started = true;
-    [1, 2, 3].forEach((i) => {
-      const el = $("s" + i), isDone = done[i] ? done[i]() : false;
-      el.classList.toggle("locked", i > n && !isDone);
-      el.classList.toggle("collapsed", i !== n && isDone);
-      el.classList.toggle("done", isDone && i !== n);
-      const h = el.querySelector(".step-h"); h.querySelector(".edit")?.remove();
-      if (i !== n && isDone) { const b = document.createElement("button"); b.className = "edit"; b.type = "button"; b.textContent = "Change"; b.onclick = () => setStep(i); h.appendChild(b); }
-    });
-    if (!first) setTimeout(() => $("s" + n).scrollIntoView({ behavior: "smooth", block: "start" }), 60);
-  }
-
-  function updateSummary() {
-    const list = state.services.map(svc);
-    $("sumSvc").className = list.length ? "" : "ph";
-    $("sumSvc").innerHTML = list.length ? "<ul>" + list.map((s) => `<li>${esc(s.name)} <span style="opacity:.55">· ${fmtR(s.price)}</span></li>`).join("") + "</ul>" : "No services yet";
-    $("v1").textContent = list.length ? list.length + (list.length > 1 ? " services" : " service") + " · " + fmtR(totalPrice()) : "";
-    $("sumDur").textContent = list.length ? fmtDur(totalMins()) : "—";
-    $("sumPrice").textContent = list.length ? fmtR(totalPrice()) : "—";
-    const d = $("date").value, when = d ? fmtDate(d) + ", " + $("time").value.split(" (")[0].toLowerCase() : "";
-    $("sumWhen").textContent = when || "Choose a day & time"; $("sumWhen").className = when ? "" : "ph";
-    $("v2").textContent = when;
-    $("toWhen").disabled = !list.length;
-  }
-
-  // ---------- services ----------
-  let activeCat = null;
-  function renderServices() {
-    const cats = [...new Set(SERVICES.map((s) => s.cat))];
-    activeCat ||= cats[0];
-    $("cats").innerHTML = cats.map((c) => {
-      const n = state.services.filter((id) => svc(id).cat === c).length;
-      return `<button type="button" class="cat ${c === activeCat ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}${n ? `<span class="badge">${n}</span>` : ""}</button>`;
-    }).join("");
-    $("svcList").innerHTML = SERVICES.filter((s) => s.cat === activeCat).map((s) => {
-      const count = state.services.filter((id) => id === s.id).length;
-      return `<button type="button" class="svc ${count ? "sel" : ""}" data-id="${s.id}" aria-pressed="${!!count}">
-        <span class="box"></span><span class="nm">${esc(s.name)}${count > 1 ? ` <b style="color:var(--gold-deep)">×${count}</b>` : ""}</span><span class="dur">${fmtR(s.price)}</span>${count ? `<span class="plus" data-add="${s.id}" title="Add another (for another person)" role="button" aria-label="Add another ${esc(s.name)}">+1</span>` : ""}</button>`;
-    }).join("");
-  }
-  $("cats").addEventListener("click", (e) => { const b = e.target.closest(".cat"); if (b) { activeCat = b.dataset.cat; renderServices(); } });
-  $("svcList").addEventListener("click", (e) => {
-    const b = e.target.closest(".svc"); if (!b) return;
-    const id = b.dataset.id, i = state.services.indexOf(id), full = state.services.length >= MAX;
-    if (e.target.closest("[data-add]")) { if (full) return; state.services.push(id); }
-    else if (i >= 0) state.services.splice(i, 1);
-    else if (full) return;
-    else state.services.push(id);
-    state.ok1 = false; renderServices(); updateSummary();
-  });
-  $("toWhen").addEventListener("click", () => { state.ok1 = true; updateSummary(); setStep(2); });
-
-  // ---------- preferred time ----------
-  const today = new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
-  $("date").min = today;
-  function checkDate() {
-    const d = $("date").value, w = $("dateWarn"); w.textContent = "";
-    if (!d) return true;
-    const day = new Date(d + "T00:00:00Z").getUTCDay();
-    if (d < today) { w.textContent = "Please choose a date from today onwards."; return false; }
-    if (SALON.closedDates.includes(d)) { w.textContent = "The salon is closed on this public holiday. Please choose another day."; return false; }
-    if (!SALON.openDays.includes(day)) { w.textContent = "The salon is open Tuesday to Saturday. Please choose another day."; return false; }
-    return true;
-  }
-  ["date", "time"].forEach((id) => $(id).addEventListener("change", () => { state.ok2 = false; checkDate(); updateSummary(); }));
-  $("toDetails").addEventListener("click", () => {
-    if (!$("date").value) { $("dateWarn").textContent = "Please choose your preferred date."; $("date").focus(); return; }
-    if (!checkDate()) { $("date").focus(); return; }
-    state.ok2 = true; updateSummary(); setStep(3); $("name").focus({ preventScroll: true });
-  });
-
-  // ---------- send ----------
-  $("form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const err = $("err"); err.classList.remove("show");
-    const name = $("name").value.trim(), notes = $("notes").value.trim();
-    if (name.length < 2) { err.textContent = "Please enter your name."; err.classList.add("show"); $("name").focus(); return; }
-    const counts = {}; state.services.forEach((id) => (counts[id] = (counts[id] || 0) + 1));
-    const lines = Object.entries(counts).map(([id, n]) => `• ${n > 1 ? n + " × " : ""}${svc(id).name} (${fmtR(svc(id).price * n)})`);
-    const when = fmtDate($("date").value) + ", " + $("time").value;
-    const alt = $("alt").value.trim();
-    const msg = [
-      "Hello Exquisite Styling, I'd like to book an appointment.",
-      "",
-      "*Name:* " + name,
-      "*Services:*", ...lines,
-      "*Estimated:* " + fmtR(totalPrice()) + " · about " + fmtDur(totalMins()),
-      "*Preferred:* " + when,
-      alt ? "*Alternative:* " + alt : null,
-      notes ? "*Notes:* " + notes : null,
-      "",
-      "Please confirm if this time is available. Thank you!",
-    ].filter((l) => l !== null).join("\n");
-    const url = wa + "?text=" + encodeURIComponent(msg);
-    $("waBtn").href = url;
-    $("okList").innerHTML = [["Preferred", when], ["Services", Object.entries(counts).map(([id, n]) => (n > 1 ? n + " × " : "") + svc(id).name).join(", ")], ["Estimated", fmtR(totalPrice()) + " · about " + fmtDur(totalMins())]]
-      .map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
-    $("layout").style.display = "none"; $("pageHead").style.display = "none"; $("how").style.display = "none";
-    $("success").classList.add("show");
-    window.scrollTo({ top: 0 });
-    window.open(url, "_blank", "noopener");
-  });
-
-  renderServices(); updateSummary(); setStep(1);
-})();
-</script>
+<script src="booking-form.js"></script>
 </body>
 </html>
