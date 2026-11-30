@@ -45,6 +45,8 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
 .page-head h1{font-size:clamp(40px,6vw,68px);font-weight:300;margin:14px 0 12px}
 .page-head h1 em{font-style:italic}
 .page-head p{color:var(--ink-soft);max-width:560px;margin:0 auto}
+.page-head .hv-note{margin-top:18px;font-size:14px;display:inline-block;padding:10px 18px;border:1px solid var(--sage-light);background:var(--sage-mist);max-width:none}
+.hv-note a{color:var(--sage-deep);border-bottom:1px solid var(--sage);font-weight:400}
 
 /* layout */
 .layout{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:start;padding-bottom:100px}
@@ -206,7 +208,8 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
   <div class="wrap page-head" id="pageHead">
     <span class="eyebrow">Online Reservations</span>
     <h1>Book your <em class="gold-text">appointment</em></h1>
-    <p>Choose where, what and when. Every time you see is genuinely available, and your booking is confirmed instantly.</p>
+    <p>Choose your service and time at our private salon, Tuesday to Saturday. Every time you see is genuinely available, and your booking is confirmed instantly.</p>
+    <p class="hv-note">Need a home visit? Home visits are by special request. <a id="hvLink" target="_blank" rel="noopener">Request one on WhatsApp</a></p>
   </div>
 
   <div class="notice" id="notice"></div>
@@ -214,7 +217,7 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
   <div class="wrap layout" id="layout">
     <div>
       <!-- STEP 1 -->
-      <section class="step" id="s1">
+      <section class="step" id="s1" hidden>
         <div class="step-h"><span class="num">1</span><h2>Where</h2><span class="val" id="v1"></span></div>
         <div class="step-b">
           <div class="where">
@@ -232,7 +235,7 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
 
       <!-- STEP 2 -->
       <section class="step locked" id="s2">
-        <div class="step-h"><span class="num">2</span><h2>Services</h2><span class="val" id="v2"></span></div>
+        <div class="step-h"><span class="num">1</span><h2>Services</h2><span class="val" id="v2"></span></div>
         <div class="step-b">
           <div class="cats" id="cats"></div>
           <div class="svc-list" id="svcList"></div>
@@ -243,7 +246,7 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
 
       <!-- STEP 3 -->
       <section class="step locked" id="s3">
-        <div class="step-h"><span class="num">3</span><h2>Date &amp; Time</h2><span class="val" id="v3"></span></div>
+        <div class="step-h"><span class="num">2</span><h2>Date &amp; Time</h2><span class="val" id="v3"></span></div>
         <div class="step-b">
           <div id="calArea"></div>
         </div>
@@ -251,7 +254,7 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
 
       <!-- STEP 4 -->
       <section class="step locked" id="s4">
-        <div class="step-h"><span class="num">4</span><h2>Your Details</h2></div>
+        <div class="step-h"><span class="num">3</span><h2>Your Details</h2></div>
         <div class="step-b">
           <form id="form" novalidate>
             <div class="err" id="err" role="alert"></div>
@@ -306,6 +309,7 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
   const $ = (id) => document.getElementById(id);
   const wa = "https://wa.me/" + (SITE.whatsapp || "");
   document.querySelectorAll('[data-site-href="whatsapp"]').forEach((a) => (a.href = wa));
+  $("hvLink").href = wa + "?text=" + encodeURIComponent("Hello Exquisite Styling, I'd like to request a home visit.\n\nName:\nSuburb:\nService(s):\nPreferred date(s):\nOccasion (if any):");
 
   const state = { mode: null, services: [], date: null, time: null, cfg: null, avail: null, availKey: "", month: null };
   const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -327,6 +331,7 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
 
   // ---------- step states ----------
   function setStep(n) {
+    const first = !state.started; state.started = true; // don't auto-scroll on first load
     [1, 2, 3, 4].forEach((i) => {
       const el = $("s" + i);
       el.classList.toggle("locked", i > n && !isDone(i));
@@ -343,7 +348,7 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
     });
     if (n === 3) renderCalendar();
     const target = $("s" + n);
-    if (window.innerWidth < 980 || n > 1) setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+    if (!first) setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
   }
   const isDone = (i) => (i === 1 ? !!state.mode : i === 2 ? state.services.length > 0 && state.step2ok : i === 3 ? !!state.time : false);
 
@@ -541,9 +546,9 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
       $("layout").style.display = "none"; return;
     }
     renderServices(); updateSummary();
-    const m = new URLSearchParams(location.search).get("mode");
-    const pre = document.querySelector(`.opt[data-mode="${m}"]`);
-    if (pre) pre.click(); else setStep(1);
+    state.mode = "salon"; // online booking is for salon appointments; home visits are by request
+    updateSummary();
+    setStep(2);
   })();
 })();
 </script>

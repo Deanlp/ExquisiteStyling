@@ -14,7 +14,7 @@ window.SITE = {
   instagram: "https://www.instagram.com/xquisite_styling/",
   hours: [
     ["Tue – Sat", "09:00 – 17:00"],
-    ["Monday",    "Home visits only"],
+    ["Monday",    "Home visits by request"],
     ["Sunday",    "Closed"]
   ]
 };

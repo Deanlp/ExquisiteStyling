@@ -1,5 +1,5 @@
 import {
-  json, db, busyByDate, freeSlots, resolveServices, occupied, toMin, makeRef, withErrors,
+  json, db, BOOKING, busyByDate, freeSlots, resolveServices, occupied, toMin, makeRef, withErrors,
 } from "../booking.js";
 
 const clean = (v, max) => (typeof v === "string" ? v.trim().replace(/\s+/g, " ").slice(0, max) : "");
@@ -10,6 +10,7 @@ export const onRequestPost = ({ request, env, waitUntil }) => withErrors(async (
   if (b.website) return json({ ok: true, ref: "ES-000000" }); // honeypot: silently ignore bots
 
   const mode = b.mode === "mobile" ? "mobile" : "salon";
+  if (!BOOKING.onlineModes.includes(mode)) return json({ error: "Home visits are by special request. Please contact us on WhatsApp." }, 400);
   const svc = resolveServices(b.services);
   const name = clean(b.name, 80), phone = clean(b.phone, 30), email = clean(b.email, 120);
   const address = clean(b.address, 200), notes = clean(b.notes, 500);

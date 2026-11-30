@@ -10,6 +10,9 @@ export const BOOKING = {
   horizonDays: 42,            // how far ahead the calendar opens (6 weeks)
   mobileTravelMinutes: 30,    // blocked before AND after every home visit
   maxServicesPerBooking: 6,
+  // Which appointment types clients can book online. Home visits ("mobile") are by special request
+  // via WhatsApp; add "mobile" here to open them for online booking again.
+  onlineModes: ["salon"],
 
   // Working hours per weekday (0 = Sunday, 1 = Monday ... 6 = Saturday). null = not offered that day.
   // "salon" = appointments at the salon, "mobile" = home visits.

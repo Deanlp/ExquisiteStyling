@@ -8,7 +8,7 @@ updated: 2026-11-30
 # Exquisite Styling — Brand Guidelines
 
 ## 1. Brand essence
-**Luxury hair, in salon & at home.** Over 15 years of expertise, delivered with calm, personal, unhurried care for ladies, gents, boys and girls.
+**A luxury private hair salon.** Over 15 years of expertise, delivered with calm, personal, unhurried care for ladies, gents, boys and girls. Home visits are a special-request service, not the headline offer.
 
 Personality: refined · warm · natural · trustworthy. Never loud, discount-led or trendy-for-the-sake-of-it.
 
@@ -74,16 +74,17 @@ Both are free Google Fonts. For Word/Canva use: Cormorant Garamond + Jost (fallb
 
 ## 6. Voice
 - Calm, warm, confident; South African English (colour, centre, organise).
-- Speak to the client: "your hair", "in the comfort of your home".
+- Speak to the client: "your hair", "your appointment", "our private salon".
 - Short sentences. No slang, no exclamation marks in headlines, no "cheap/discount".
-- Key phrases: *Luxury hair, in salon & at home* · *Over 15 years of artistry* · *Reserve your moment*.
+- Key phrases: *Luxury Hair Salon* · *Over 15 years of artistry* · *Your private salon sanctuary* · *Home visits by special request*.
 
 ## 7. Contact block (standard)
 - WhatsApp / call: **071 499 4433**
 - Email: **Xquisitestyling@gmail.com**
 - Instagram: **@xquisite_styling**
 - Facebook: **facebook.com/exquisitstyling**
-- Salon hours: Tue – Sat 09:00 – 17:00 · Monday: home visits only · Sunday: closed
+- Salon hours: Tue – Sat 09:00 – 17:00 · Monday: home visits by request · Sunday: closed
+- Home visits: by special request via WhatsApp (not bookable online)
 
 ## 8. Where it lives in the website
 - Colours: CSS variables at the top of `public/index.html` and `public/book.html` (`--sage`, `--gold`, …)
