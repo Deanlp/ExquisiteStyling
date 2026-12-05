@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book an Appointment | Exquisite Styling</title>
 <meta name="description" content="Book your hair appointment with Exquisite Styling, Cape Town. Choose your service and preferred time, and book via WhatsApp.">
+<link rel="canonical" href="https://exquisitestyling.dean-lepere.workers.dev/book">
+<meta property="og:site_name" content="Exquisite Styling">
+<meta property="og:locale" content="en_ZA">
+<meta property="og:title" content="Book an Appointment | Exquisite Styling">
+<meta property="og:description" content="Choose your service and preferred time, then book via WhatsApp. Tue–Sat, 09:00–17:00.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://exquisitestyling.dean-lepere.workers.dev/book">
+<meta property="og:image" content="https://exquisitestyling.dean-lepere.workers.dev/images/stylist.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -38,7 +47,7 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
 .photo{position:relative;min-height:100%;overflow:hidden;background:var(--sage-mist)}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 40%}
 .form{padding:44px 44px 40px;position:relative}
-.form h3{font-size:36px;margin-bottom:26px}
+.form h1{font-size:36px;margin-bottom:26px}
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:17px 28px;font:500 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;border:0;cursor:pointer;transition:.3s}
 .btn-gold{background:var(--gold-grad);background-size:200% 200%;color:#fff;text-shadow:0 1px 1px rgba(90,65,10,.35)}
 .btn-gold:hover{background-position:100% 0;box-shadow:0 12px 30px -10px rgba(138,106,34,.6)}
@@ -62,7 +71,7 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
   .page{grid-template-columns:1fr;margin:0 auto 40px;box-shadow:none}
   .photo{display:none}
   .form{padding:30px 20px 36px}
-  .form h3{font-size:32px;margin-bottom:20px}
+  .form h1{font-size:32px;margin-bottom:20px}
   .back span{display:none}
 }
 </style>
@@ -75,9 +84,9 @@ header{background:var(--white);border-bottom:1px solid var(--line-soft);padding:
   </div>
 </header>
 <main class="page">
-  <div class="photo"><img src="images/stylist.jpg" alt="Our stylist at work" width="1600" height="1066"></div>
+  <div class="photo"><img src="images/stylist.jpg" alt="The Exquisite Styling stylist at work in the salon" width="1600" height="1066"></div>
     <form class="form wa-form" data-wa-book novalidate>
-      <h3>Book an Appointment</h3>
+      <h1>Book an Appointment</h1>
       <label class="fl"><span>Full name</span><input name="name" autocomplete="name" maxlength="80" required><em class="err-msg"></em></label>
       <label class="fl"><span>Service</span><select name="service" required></select><em class="err-msg"></em></label>
       <label class="fl"><span>Additional service <i>(optional)</i></span><select name="service2"></select></label>

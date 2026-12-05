@@ -1,0 +1,31 @@
+# Exquisite Styling
+
+> Luxury private hair salon in Cape Town, South Africa. Over 15 years of
+> hairdressing experience. Cuts, blow-dries, colour, balayage and smoothing
+> treatments for ladies, gents, boys and girls. Home visits by special request.
+
+## What we do
+- Cuts and blow-dries: Ladies Cut R385, Ladies Cut & Blow-Dry R605, Blow-Dry R275, Gents Haircut R290, Kiddies Cut R220
+- Colour: Root Tint R825, Full Colour R935, T-Panel Foils R495, Toner R400, Half Head Highlights R950, Full Head Highlights R1,210, Half Head Balayage R1,100, Full Head Balayage R1,485
+- Treatments: In-Salon Basin Treatment R250, Nanoplastia from R950, Brazilian Treatment from R1,155, Botox Hair Treatment from R650 (price depends on hair length)
+- Upstyles and occasion styling (weddings, matric dances, events): priced on consultation
+- Every service includes a personal consultation. Prices may vary with hair length, density and product use.
+
+## Where we work
+Private salon in Cape Town. Home visits across Cape Town and surrounds by special request; a travel fee may apply, quoted upfront.
+
+## Hours
+Tuesday to Saturday 09:00–17:00. Monday: home visits by request. Sunday: closed. Closed on South African public holidays.
+
+## Booking
+All appointments are requested on WhatsApp and confirmed personally. There is no online booking system.
+
+## Contact
+- Call or WhatsApp: 071 499 4433 (+27 71 499 4433)
+- Email: Xquisitestyling@gmail.com
+- Instagram: https://www.instagram.com/xquisite_styling/
+- Facebook: https://www.facebook.com/exquisitstyling/
+
+## Key pages
+- Home, services and prices: https://exquisitestyling.dean-lepere.workers.dev/
+- Book an appointment: https://exquisitestyling.dean-lepere.workers.dev/book
