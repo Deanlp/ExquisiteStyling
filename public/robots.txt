@@ -21,5 +21,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-# Update this URL (and sitemap.xml, llms.txt, canonical tags and JSON-LD in index.html/book.html) when the custom domain is connected
-Sitemap: https://exquisitestyling.dean-lepere.workers.dev/sitemap.xml
+Sitemap: https://exquisitestylings.co.za/sitemap.xml

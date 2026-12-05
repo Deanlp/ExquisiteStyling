@@ -1,6 +1,6 @@
 # Exquisite Styling
 
-> Luxury private hair salon in Cape Town, South Africa. Over 15 years of
+> Luxury private hair salon in Claremont, Cape Town, South Africa. Over 15 years of
 > hairdressing experience. Cuts, blow-dries, colour, balayage and smoothing
 > treatments for ladies, gents, boys and girls. Home visits by special request.
 
@@ -12,7 +12,7 @@
 - Every service includes a personal consultation. Prices may vary with hair length, density and product use.
 
 ## Where we work
-Private salon in Cape Town. Home visits across Cape Town and surrounds by special request; a travel fee may apply, quoted upfront.
+Private salon at 154 Belvedere Road, Claremont, Cape Town 7708 (Southern Suburbs). Home visits across Cape Town and surrounds by special request; a travel fee may apply, quoted upfront.
 
 ## Hours
 Tuesday to Saturday 09:00–17:00. Monday: home visits by request. Sunday: closed. Closed on South African public holidays.
@@ -23,9 +23,11 @@ All appointments are requested on WhatsApp and confirmed personally. There is no
 ## Contact
 - Call or WhatsApp: 071 499 4433 (+27 71 499 4433)
 - Email: Xquisitestyling@gmail.com
+- Address: 154 Belvedere Road, Claremont, Cape Town 7708
+- Website: https://exquisitestylings.co.za/
 - Instagram: https://www.instagram.com/xquisite_styling/
 - Facebook: https://www.facebook.com/exquisitstyling/
 
 ## Key pages
-- Home, services and prices: https://exquisitestyling.dean-lepere.workers.dev/
-- Book an appointment: https://exquisitestyling.dean-lepere.workers.dev/book
+- Home, services and prices: https://exquisitestylings.co.za/
+- Book an appointment: https://exquisitestylings.co.za/book

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Exquisite Styling</title>
+<meta name="description" content="This page could not be found. Return to Exquisite Styling, luxury hair salon in Cape Town.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf8f2">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preload" href="/fonts/cormorant-garamond-300_500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Cormorant Garamond';src:url('/fonts/cormorant-garamond-300_500-normal.woff2') format('woff2');font-weight:300 500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';src:url('/fonts/cormorant-garamond-300_500-italic.woff2') format('woff2');font-weight:300 500;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Jost';src:url('/fonts/jost-300_500-normal.woff2') format('woff2');font-weight:300 500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--ivory:#fbf8f2;--ink:#1c1a17;--ink-soft:#5a544b;--gold:#b08d3c;--gold-deep:#8a6a22;--sage-deep:#5e6a4e;--sage-ink:#2f3628;--sage-mist:#eef1e7;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse 60% 50% at 85% 15%,rgba(227,204,143,.3),transparent 70%),linear-gradient(180deg,var(--ivory),var(--sage-mist));color:var(--ink);font:300 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;padding:40px 16px;text-align:center;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
+main{max-width:560px}
+.mark{display:block;width:96px;height:auto;margin:0 auto 34px;animation:drift 9s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:none}50%{transform:translateY(-6px) rotate(-1.5deg)}}
+.eyebrow{display:block;font-size:12px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold-deep);font-weight:500}
+h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,8vw,64px);line-height:1.05;margin:18px 0 20px}
+h1 em{font-style:italic;color:var(--sage-deep)}
+p{color:var(--ink-soft);margin-bottom:38px}
+.ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:16px 30px;font:500 12px var(--sans);letter-spacing:.26em;text-transform:uppercase;border:1px solid var(--gold);transition:transform .35s ease,background .35s,color .35s}
+.btn:hover{transform:translateY(-2px)}
+.btn-sage{background:var(--sage-deep);border-color:var(--sage-deep);color:#fff}
+.btn-sage:hover{background:var(--sage-ink)}
+.btn-ghost:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+@media (prefers-reduced-motion:reduce){.mark{animation:none}.btn:hover{transform:none}}
+@media (max-width:480px){.btn{width:100%}}
+</style>
+</head>
+<body>
+<main>
+  <img class="mark" src="/images/logo-mark-sm.webp" alt="" width="120" height="162">
+  <span class="eyebrow">Page not found</span>
+  <h1>This strand has <em>wandered off.</em></h1>
+  <p>The page you were looking for has moved or no longer exists. Everything you need is a step away.</p>
+  <div class="ctas">
+    <a class="btn btn-sage" href="/">Back to the salon</a>
+    <a class="btn btn-ghost" href="/book">Book an appointment</a>
+  </div>
+</main>
+</body>
+</html>
