@@ -7,22 +7,22 @@ window.SERVICES = [
   {"id":"cut-kids","cat":"Cuts & Blow-Dry","name":"Kiddies Cut","mins":30,"price":220},
   {"id":"col-roots","cat":"Colour","name":"Root Tint","mins":90,"price":825},
   {"id":"col-full","cat":"Colour","name":"Full Colour (roots to ends)","mins":120,"price":935},
-  {"id":"col-tpanel","cat":"Colour","name":"T-Panel Foils (10–15)","mins":75,"price":495},
+  {"id":"col-tpanel","cat":"Colour","name":"T-Panel Foils (10 to 15)","mins":75,"price":495},
   {"id":"col-toner","cat":"Colour","name":"Toner","mins":30,"price":400},
   {"id":"col-half-hl","cat":"Colour","name":"Half Head Highlights","mins":120,"price":950},
   {"id":"col-full-hl","cat":"Colour","name":"Full Head Highlights","mins":150,"price":1210},
   {"id":"col-half-bal","cat":"Colour","name":"Half Head Balayage","mins":150,"price":1100},
   {"id":"col-full-bal","cat":"Colour","name":"Full Head Balayage","mins":180,"price":1485},
   {"id":"tr-basin","cat":"Treatments","name":"In-Salon Basin Treatment","mins":30,"price":250},
-  {"id":"tr-nano-s","cat":"Treatments","name":"Nanoplastia – Short hair","mins":150,"price":950},
-  {"id":"tr-nano-m","cat":"Treatments","name":"Nanoplastia – Medium hair","mins":180,"price":1155},
-  {"id":"tr-nano-l","cat":"Treatments","name":"Nanoplastia – Long hair","mins":210,"price":1375},
-  {"id":"tr-braz-s","cat":"Treatments","name":"Brazilian Treatment – Short hair","mins":150,"price":1155},
-  {"id":"tr-braz-m","cat":"Treatments","name":"Brazilian Treatment – Medium hair","mins":180,"price":1375},
-  {"id":"tr-braz-l","cat":"Treatments","name":"Brazilian Treatment – Long hair","mins":210,"price":1595},
-  {"id":"tr-botox-s","cat":"Treatments","name":"Botox Treatment – Short hair","mins":120,"price":650},
-  {"id":"tr-botox-m","cat":"Treatments","name":"Botox Treatment – Medium hair","mins":150,"price":850},
-  {"id":"tr-botox-l","cat":"Treatments","name":"Botox Treatment – Long hair","mins":180,"price":1050}
+  {"id":"tr-nano-s","cat":"Treatments","name":"Nanoplastia, short hair","mins":150,"price":950},
+  {"id":"tr-nano-m","cat":"Treatments","name":"Nanoplastia, medium hair","mins":180,"price":1155},
+  {"id":"tr-nano-l","cat":"Treatments","name":"Nanoplastia, long hair","mins":210,"price":1375},
+  {"id":"tr-braz-s","cat":"Treatments","name":"Brazilian Treatment, short hair","mins":150,"price":1155},
+  {"id":"tr-braz-m","cat":"Treatments","name":"Brazilian Treatment, medium hair","mins":180,"price":1375},
+  {"id":"tr-braz-l","cat":"Treatments","name":"Brazilian Treatment, long hair","mins":210,"price":1595},
+  {"id":"tr-botox-s","cat":"Treatments","name":"Botox Treatment, short hair","mins":120,"price":650},
+  {"id":"tr-botox-m","cat":"Treatments","name":"Botox Treatment, medium hair","mins":150,"price":850},
+  {"id":"tr-botox-l","cat":"Treatments","name":"Botox Treatment, long hair","mins":180,"price":1050}
 ];
 
 /* Salon days: 0 = Sunday ... 6 = Saturday */

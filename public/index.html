@@ -18,6 +18,7 @@
 <meta property="og:image:alt" content="Exquisite Styling, luxury hair salon in Cape Town">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fbf8f2">
+<link rel="preload" as="image" fetchpriority="high" imagesrcset="/images/work/bridal-up-style-560.webp 560w, /images/work/bridal-up-style.webp 900w" imagesizes="(max-width: 900px) 92vw, 40vw">
 <!-- Content is only hidden for the scroll-reveal effect once JavaScript is confirmed to be running. -->
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="/fonts/cormorant-garamond-300_500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +34,7 @@
   "image": "https://exquisitestylings.co.za/images/og.jpg",
   "logo": "https://exquisitestylings.co.za/images/apple-touch-icon.png",
   "telephone": "+27714994433",
-  "email": "Xquisitestyling@gmail.com",
+  "email": "xquisitestyling@gmail.com",
   "priceRange": "R220 to R1,595",
   "currenciesAccepted": "ZAR",
   "address": {
@@ -161,7 +162,7 @@
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "T-Panel Foils (10–15)"
+          "name": "T-Panel Foils (10 to 15)"
         },
         "priceSpecification": {
           "@type": "PriceSpecification",
@@ -289,617 +290,642 @@
 @font-face{font-family:'Cormorant Garamond';src:url('/fonts/cormorant-garamond-300_500-italic.woff2') format('woff2');font-weight:300 500;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Jost';src:url('/fonts/jost-300_500-normal.woff2') format('woff2');font-weight:300 500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
-  --white:#ffffff;
-  --ivory:#fbf8f2;
-  --cream:#f4eee2;
-  --ink:#1c1a17;
-  --ink-soft:#5a544b;
-  --gold:#b08d3c;
-  --gold-deep:#8a6a22;
-  --gold-light:#e3cc8f;
-  --gold-grad:linear-gradient(135deg,#8a6a22 0%,#c9a54e 28%,#f1e0a6 50%,#c9a54e 72%,#8a6a22 100%);
-  --line:rgba(176,141,60,.35);
-  --sage:#7a8769;
-  --sage-deep:#5e6a4e;
-  --sage-ink:#2f3628;
-  --sage-light:#c9d1b9;
-  --sage-mist:#eef1e7;
+  --white:#fff;--ivory:#fbf8f2;--cream:#f4eee2;--ink:#1c1a17;--ink-soft:#5a544b;
+  --gold:#b08d3c;--gold-deep:#8a6a22;--gold-light:#e3cc8f;
+  --sage:#7a8769;--sage-deep:#5e6a4e;--sage-ink:#2f3628;--sage-light:#c9d1b9;--sage-mist:#eef1e7;
+  --line:rgba(176,141,60,.38);--line-soft:rgba(176,141,60,.2);
   --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
   --sans:'Jost','Helvetica Neue',Arial,sans-serif;
-  --max:1200px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --max:1240px;--pad:24px;--gut:24px;
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='6' viewBox='0 0 24 6'%3E%3Cpath d='M0 3c3-3 6-3 9 0s6 3 9 0 4.5-2.2 6-1.5' fill='none' stroke='%23b08d3c' stroke-width='1.2'/%3E%3C/svg%3E");
 }
+@view-transition{navigation:auto}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--white);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{max-width:100%;display:block}
+html{-webkit-text-size-adjust:100%;background:var(--ivory)}
+@media (prefers-reduced-motion:no-preference){html:not(.lenis){scroll-behavior:smooth}}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:clip}
+body{background:var(--white);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
-.process :focus-visible,footer :focus-visible,.way.featured :focus-visible{outline-color:var(--gold-light)}
-.skip{position:fixed;left:16px;top:-80px;z-index:100;background:var(--sage-ink);color:#fff;padding:12px 20px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;transition:top .3s}
+.dark :focus-visible,footer :focus-visible{outline-color:var(--gold-light)}
+main:focus,section:focus{outline:none}
+[id]{scroll-margin-top:84px}
+.skip{position:fixed;left:16px;top:-80px;z-index:100;background:var(--sage-ink);color:#fff;padding:12px 20px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;transition:top .3s var(--ease)}
 .skip:focus{top:16px}
-.link{color:var(--gold-deep);border-bottom:1px solid var(--gold);padding:4px 0;transition:border-color .3s,color .3s}
-.link:hover{color:var(--sage-deep);border-color:var(--sage-deep)}
-.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad);position:relative;z-index:2}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
 
-/* ---------- Typography ---------- */
-h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:.01em}
-.eyebrow{font-family:var(--sans);font-size:12px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold-deep);font-weight:500;display:inline-flex;align-items:center;gap:14px}
-.eyebrow::before,.eyebrow.both::after{content:"";width:34px;height:1px;background:var(--gold)}
-.gold-text{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.section{padding:120px 0}
-.section-head{text-align:center;max-width:720px;margin:0 auto 70px}
-.section-head h2{font-size:clamp(38px,5vw,60px);margin:18px 0 18px}
-.section-head h2 em{font-style:italic;font-weight:300}
-.section-head p{color:var(--ink-soft)}
-.ornament{display:block;margin:0 auto;width:120px;height:18px}
+/* ---------- Type ---------- */
+h1,h2,h3{font-family:var(--serif);font-weight:300}
+h2{font-size:clamp(40px,5.6vw,84px);line-height:.98;letter-spacing:-.015em;margin-left:-.04em}
+h2 em,h1 em{font-style:italic}
+h3{font-weight:400;letter-spacing:-.005em;line-height:1.1}
+.label{display:block;font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;color:var(--gold-deep);line-height:1.3}
+.dark .label{color:var(--gold-light)}
+.soft{color:var(--ink-soft)}
+.link{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px;color:var(--gold-deep);transition:background-size .35s var(--ease),color .35s var(--ease)}
+.link:hover{background:var(--wave) 0 100%/18px 5px repeat-x;padding-bottom:5px;margin-bottom:-3px;color:var(--ink)}
 
-/* ---------- Buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 36px;font-family:var(--sans);font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;border:1px solid var(--gold);transition:all .35s ease;cursor:pointer;position:relative;overflow:hidden}
-.btn-gold{background:var(--gold-grad);background-size:200% 200%;color:#fff;border-color:transparent;text-shadow:0 1px 1px rgba(90,65,10,.35)}
-.btn-gold:hover{background-position:100% 0;box-shadow:0 12px 30px -10px rgba(138,106,34,.6)}
-.btn-sage{background:var(--sage-deep);color:#fff;border-color:var(--sage-deep)}
-.btn-sage:hover{background:var(--sage-ink);border-color:var(--sage-ink);box-shadow:0 12px 30px -12px rgba(62,74,48,.6)}
-.btn:hover{transform:translateY(-2px)}
-.btn:active{transform:translateY(0);transition-duration:.1s}
-.btn-ghost{background:transparent;color:var(--ink)}
-.btn-ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* ---------- Buttons (fill floods in from the pointer's side) ---------- */
+.btn{--bg:var(--sage-ink);--fg:#fff;--fill:var(--gold-light);--fill-fg:var(--sage-ink);display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:16px 30px;font:500 12px/1.2 var(--sans);letter-spacing:.26em;text-transform:uppercase;background:var(--bg);color:var(--fg);border:1px solid var(--bg);cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:color .45s var(--ease),border-color .45s var(--ease),scale .2s var(--ease)}
+.btn::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--fill);transform:scaleX(0);transform-origin:var(--ox,left center);transition:transform .55s var(--ease)}
+.btn:hover,.btn:focus-visible{color:var(--fill-fg);border-color:var(--fill)}
+.btn:hover::before,.btn:focus-visible::before{transform:scaleX(1)}
+.btn:active{scale:.98}
+.btn svg{width:18px;height:18px;flex-shrink:0}
+.btn-line{--bg:transparent;--fg:var(--ink);--fill:var(--sage-ink);--fill-fg:#fff;border-color:var(--ink)}
+.dark .btn-line{--fg:#fff;--fill:var(--gold-light);--fill-fg:var(--sage-ink);border-color:var(--gold-light)}
+.btn-sage{--bg:var(--sage-deep)}
 
 /* ---------- Header ---------- */
-header{position:fixed;top:0;left:0;right:0;z-index:50;transition:all .4s ease;padding:26px 0}
-header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);opacity:0;transition:opacity .4s ease}
-header.scrolled{padding:14px 0}
+.sentinel{position:absolute;top:0;left:0;width:1px;height:64px;pointer-events:none}
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding:22px 0;transition:padding .45s var(--ease)}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(251,248,242,.985);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line-soft);opacity:0;transition:opacity .45s var(--ease)}
+header.scrolled{padding:10px 0}
 header.scrolled::before{opacity:1}
-/* (blur lives on ::before so the fixed mobile menu isn't trapped inside the header) */
 .nav{display:flex;align-items:center;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:12px;line-height:1}
-.logo-mark{height:52px;width:auto;flex-shrink:0}
+.logo-mark{height:50px;width:auto;flex-shrink:0;transition:height .45s var(--ease),rotate .6s var(--ease)}
+header.scrolled .logo-mark{height:40px}
+.logo-mark{transition:height .45s var(--ease),rotate .6s var(--ease),scale .6s var(--ease)}
+.logo:hover .logo-mark{rotate:-14deg;scale:1.08}
 .logo-text{display:flex;flex-direction:column}
-header.scrolled .logo-mark{height:42px}
-.logo-mark{transition:height .4s ease,transform .6s ease}
-.logo:hover .logo-mark{transform:rotate(-8deg)}
-.logo-main{font-family:var(--serif);font-size:30px;letter-spacing:.06em;font-weight:500}
-.logo-sub{font-size:10px;letter-spacing:.55em;text-transform:uppercase;color:var(--gold-deep);margin-top:6px;padding-left:2px}
-.nav-links{display:flex;gap:38px;list-style:none;align-items:center}
-.nav-links a{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:400;position:relative;padding:12px 0;display:inline-block}
-.nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:6px;width:0;height:1px;background:var(--gold);transition:width .35s}
-.nav-links a:not(.btn):hover::after,.nav-links a:not(.btn):focus-visible::after,.nav-links a.current::after{width:100%}
-.nav-links .btn{padding:12px 24px}
-.burger{display:none;background:none;border:0;width:44px;height:44px;position:relative;cursor:pointer;margin-right:-5px}
-.burger span{left:5px!important;right:5px!important}
-.burger span{position:absolute;left:0;right:0;height:1px;background:var(--ink);transition:.3s}
-.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:30px}
+.logo-main{font-family:var(--serif);font-size:28px;letter-spacing:.06em;font-weight:500}
+.logo-sub{font-size:10px;letter-spacing:.55em;text-transform:uppercase;color:var(--gold-deep);margin-top:6px;padding-left:2px;font-weight:400}
+.nav-links{display:flex;gap:34px;list-style:none;align-items:center}
+.nav-links a:not(.btn){font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:400;position:relative;padding:12px 0;display:inline-block}
+.nav-links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:6px;background:var(--wave) 0 0/24px 6px repeat-x;clip-path:inset(0 100% 0 0);transition:clip-path .6s var(--ease)}
+.nav-links a:not(.btn):hover::after,.nav-links a:not(.btn):focus-visible::after,.nav-links a.current::after{clip-path:inset(0 0 0 0)}
+.nav-links .btn{min-height:44px;padding:12px 22px}
+.burger{display:none;background:none;border:0;width:44px;height:44px;position:relative;cursor:pointer;margin-right:-6px}
+.burger span{position:absolute;left:8px;right:8px;height:1px;background:var(--ink);transition:transform .4s var(--ease),opacity .3s,top .4s var(--ease)}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:29px}
+.burger:hover span:nth-child(2){transform:scaleX(.6);transform-origin:right}
 .nav-open .burger span:nth-child(1){top:22px;transform:rotate(45deg)}
 .nav-open .burger span:nth-child(2){opacity:0}
 .nav-open .burger span:nth-child(3){top:22px;transform:rotate(-45deg)}
 
 /* ---------- Hero ---------- */
-.hero{min-height:100vh;display:flex;align-items:center;position:relative;background:
-  radial-gradient(ellipse 60% 50% at 85% 20%,rgba(227,204,143,.28),transparent 70%),
-  radial-gradient(ellipse 50% 60% at 10% 90%,rgba(201,209,185,.45),transparent 70%),
-  var(--ivory);overflow:hidden;padding:140px 0 90px}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
-.hero h1{font-size:clamp(46px,6vw,86px);font-weight:300;margin:26px 0 28px;letter-spacing:-.005em}
-.hero h1 em{font-style:italic}
-.sage-em{color:var(--sage-deep);position:relative;white-space:nowrap}
-.sage-em::after{content:"";position:absolute;left:8%;right:2%;bottom:-.06em;height:2px;background:linear-gradient(90deg,transparent,var(--sage) 20%,var(--sage) 80%,transparent);border-radius:2px}
-.hero p.lead{font-size:19px;line-height:1.6;color:var(--ink-soft);max-width:520px;margin-bottom:44px}
-.hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
-.hero-art{position:relative;aspect-ratio:4/5;max-width:470px;margin-left:auto;width:100%}
-.arch{position:absolute;inset:0;border-radius:240px 240px 0 0;overflow:hidden;background:
-  linear-gradient(160deg,#fff 0%,#f6eedb 45%,#e8d7a8 100%);box-shadow:0 40px 80px -40px rgba(138,106,34,.45)}
-.arch-frame{position:absolute;inset:-16px;border:1px solid var(--gold);border-radius:256px 256px 0 0;pointer-events:none}
-.arch-mark{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:62%;height:auto;filter:drop-shadow(0 18px 28px rgba(138,106,34,.28));animation:drift 9s ease-in-out infinite}
-@keyframes drift{0%,100%{transform:translate(-50%,-50%) rotate(0)}50%{transform:translate(-50%,-52.5%) rotate(-1.2deg)}}
-.hero-badge{position:absolute;left:-46px;bottom:60px;width:150px;height:150px;border-radius:50%;background:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 20px 50px -20px rgba(0,0,0,.25);border:1px solid var(--line)}
-.hero-badge strong{font-family:var(--serif);font-size:46px;font-weight:400;line-height:1}
-.hero-badge span{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-soft);margin-top:6px;line-height:1.5}
-.scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-deep);display:flex;flex-direction:column;align-items:center;gap:12px}
-.scroll-cue::after{content:"";width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s infinite}
-@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;background:var(--ivory);padding:132px 0 0;overflow:hidden}
+.hero-grid{align-items:end;row-gap:40px}
+.hero-copy{grid-column:1/9;padding-bottom:64px}
+.kicker{font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;color:var(--gold-deep);margin-bottom:28px}
+.hero h1{font-size:clamp(44px,6.3vw,104px);line-height:.92;letter-spacing:-.02em;margin-left:-.05em}
+.hero h1 em{color:var(--sage-deep)}
+.ln{display:block;overflow:hidden;padding:.02em .06em .2em;margin:0 -.06em -.12em}
+.ln>span{display:block}
+.lead{font-size:19px;line-height:1.55;max-width:31ch;margin:34px 0 40px;color:var(--ink-soft)}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-art{grid-column:9/13;position:relative;align-self:stretch;display:flex;align-items:flex-end;justify-content:flex-end;padding-bottom:48px}
+.arch{position:relative;width:min(100%,430px);aspect-ratio:3/4.3;margin-left:auto}
+.arch::before{content:"";position:absolute;inset:-14px -14px 0;border:1px solid var(--gold);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:999px 999px 0 0}
+.arch figcaption{position:absolute;left:-14px;bottom:-30px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.hero-meta{border-top:1px solid var(--line);position:relative;z-index:2;background:var(--ivory)}
+.hero-meta dl{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gut)}
+.hero-meta dl>div{padding:22px 0 26px}
+.hero-meta dt{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);font-weight:500}
+.hero-meta dd{font-size:15px;margin-top:4px}
+/* hero intro: pure CSS, so it always ends visible even if a script fails */
+@media (prefers-reduced-motion:no-preference){
+  .ln>span{animation:rise .95s var(--ease) both;animation-delay:calc(var(--i,0)*80ms + 80ms)}
+  .hero .kicker,.hero .lead,.hero .ctas,.hero-meta{animation:settle 1s var(--ease) both}
+  .hero .kicker{animation-delay:.05s}.hero .lead{animation-delay:.34s}.hero .ctas{animation-delay:.42s}.hero-meta{animation-delay:.55s}
+  .arch img{animation:unveil 1s var(--ease) .1s both}
+  .arch::before{animation:settle 1s var(--ease) .3s both}
+}
+@keyframes rise{from{transform:translateY(108%)}}
+@keyframes settle{from{opacity:0;transform:translateY(18px)}}
+@keyframes unveil{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 
-.hero-sprig{position:absolute;left:-46px;bottom:-30px;width:270px;height:auto;opacity:.9;pointer-events:none;z-index:1;transform:rotate(-6deg)}
-.hero-wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:110px;pointer-events:none}
-.hero .wrap{position:relative;z-index:2}
-/* ---------- Marquee ---------- */
-.marquee{background:var(--sage-deep);color:#fff;padding:22px 0;overflow:hidden;white-space:nowrap}
-.marquee-track{display:inline-flex;gap:56px;animation:marq 38s linear infinite;font-family:var(--serif);font-size:24px;font-style:italic;font-weight:300}
-.marquee-track span{display:inline-flex;align-items:center;gap:56px}
-.marquee-track span::after{content:"✦";font-style:normal;font-size:12px;color:var(--gold-light)}
-@keyframes marq{to{transform:translateX(-50%)}}
+/* ---------- Sections ---------- */
+section{position:relative}
+.about{padding:170px 0 110px}
+.about-photo{grid-column:1/8;grid-row:1/3;position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--sage-mist)}
+.about-photo img{width:100%;height:100%;object-fit:cover;object-position:30% 30%}
+.about-quote{grid-column:5/9;grid-row:2/4;align-self:end;background:var(--white);border:1px solid var(--line);padding:34px 36px;margin-top:-90px;position:relative;z-index:1}
+.about-quote blockquote{font-family:var(--serif);font-style:italic;font-size:27px;line-height:1.25}
+.about-quote cite{display:block;margin-top:14px;font-style:normal}
+.about-copy{grid-column:9/13;grid-row:1/4;align-self:start;padding-top:40px}
+.about-copy h2{font-size:clamp(38px,4.2vw,62px);margin-bottom:28px}
+.about-copy p{color:var(--ink-soft);margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:28px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.stat strong{display:block;font-family:var(--serif);font-size:44px;font-weight:300;line-height:1;color:var(--gold-deep)}
+.stat span{display:block;margin-top:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);line-height:1.5}
 
-/* ---------- About ---------- */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
-.about-visual{position:relative;aspect-ratio:1;max-width:500px}
-.about-visual .panel{position:absolute;background:var(--cream)}
-.about-visual .p1{inset:0 0 14% 0;background:linear-gradient(150deg,var(--sage-mist),#d9dfcb)}
-.about-visual .p2{inset:56% 0 0 40%;background:var(--white);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;padding:40px}
-.about-visual .p2 blockquote{font-family:var(--serif);font-size:23px;font-style:italic;line-height:1.3;font-weight:300}
-.about-visual .p2 cite{display:block;margin-top:18px;font-style:normal;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-deep)}
-.stylist-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 30%}
-.about-copy h2{font-size:clamp(38px,4.6vw,56px);margin:20px 0 28px}
-.about-copy h2 em{font-style:italic;font-weight:300}
-.about-copy p{color:var(--ink-soft);margin-bottom:20px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;padding-top:36px;border-top:1px solid var(--line)}
-.stat strong{display:block;font-family:var(--serif);font-size:46px;font-weight:400;line-height:1}
-.stat span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft)}
-
-/* ---------- Two ways ---------- */
-.ways{background:linear-gradient(180deg,var(--ivory),var(--sage-mist));position:relative;overflow:hidden}
-.ways .wrap{position:relative;z-index:1}
-.ways-sprig{position:absolute;right:-70px;top:40px;width:240px;height:auto;opacity:.35;transform:scaleX(-1) rotate(-8deg);pointer-events:none}
-@media (max-width:880px){.ways-sprig{width:150px;right:-50px;top:10px;opacity:.25}}
-.ways-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px}
-.way{background:var(--white);padding:64px 54px;position:relative;border:1px solid transparent;transition:all .45s ease}
-.way::before{content:"";position:absolute;inset:14px;border:1px solid var(--line);pointer-events:none;transition:inset .45s ease}
-.way:hover{transform:translateY(-6px);box-shadow:0 40px 70px -45px rgba(138,106,34,.55)}
-.way:hover::before{inset:10px}
-.way-icon{width:64px;height:64px;margin-bottom:30px}
-.way h3{font-size:38px;margin-bottom:8px}
-.way .tag{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:24px;display:block}
-.way p{color:var(--ink-soft);margin-bottom:26px}
+.salon{position:relative;overflow:clip;padding:120px 0 150px;background:linear-gradient(180deg,var(--ivory),var(--sage-mist))}
+.salon-head{grid-column:1/8;margin-bottom:64px}
+.salon-head p{max-width:46ch;margin-top:24px}
+.salon-sprig{position:absolute;left:6%;bottom:30px;width:230px;opacity:.42;pointer-events:none;transform:rotate(-24deg);z-index:0}
+.way{position:relative;padding:56px 52px 52px}
+.way-main{grid-column:1/8;background:var(--sage-ink);color:#fff;align-self:start}
+.way-alt{grid-column:9/13;background:var(--white);margin-top:150px;align-self:start}
+.way::before{content:"";position:absolute;inset:12px;border:1px solid var(--line-soft);pointer-events:none}
+.way-main::before{border-color:rgba(227,204,143,.28)}
+.way h3{font-size:clamp(34px,3.4vw,48px);font-weight:300;margin:14px 0 18px}
+.way p{margin-bottom:24px}
+.way-main p,.way-main li{color:rgba(255,255,255,.86)}
+.way-alt p{color:var(--ink-soft)}
 .way ul{list-style:none;margin-bottom:36px}
-.way li{padding:10px 0 10px 28px;border-bottom:1px solid rgba(176,141,60,.18);position:relative;font-size:16px}
+.way li{padding:11px 0 11px 26px;border-bottom:1px solid var(--line-soft);position:relative;font-size:16px}
+.way-main li{border-color:rgba(227,204,143,.16)}
 .way li::before{content:"";position:absolute;left:0;top:50%;width:12px;height:1px;background:var(--gold)}
-.way.featured{background:var(--sage-ink);color:#fff}
-.way.featured p,.way.featured li{color:rgba(255,255,255,.84)}
-.way.featured .tag{color:var(--gold-light)}
-.way.featured::before{border-color:rgba(227,204,143,.35)}
-.way.featured li{border-color:rgba(227,204,143,.15)}
-.way.featured .btn-ghost{color:#fff;border-color:var(--gold-light)}
-.way.featured .btn-ghost:hover{background:#fff;color:var(--sage-ink)}
-.ribbon-soft{background:none!important;border:1px solid var(--gold);color:var(--gold-deep)!important}
-.ribbon{position:absolute;top:34px;right:34px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;padding:8px 14px;background:var(--gold-grad);color:#fff}
+.way-main .label{color:var(--gold-light)}
 
-/* ---------- Services ---------- */
-.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:60px;flex-wrap:wrap}
-.tab{background:none;border:1px solid var(--line);padding:14px 30px;font-family:var(--sans);font-size:12px;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;color:var(--ink-soft);transition:.3s}
-.tab:hover{border-color:var(--gold);color:var(--ink);transform:translateY(-2px)}
-.tab{transition:color .3s,border-color .3s,background .3s,transform .3s}
-.tab.active{background:var(--sage-deep);color:#fff;border-color:var(--sage-deep)}
-.menu{display:none;grid-template-columns:1fr 1fr;gap:0 80px;max-width:1000px;margin:0 auto;animation:fade .6s ease}
-.menu.active{display:grid}
-@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.menu-item{padding:26px 0;border-bottom:1px solid rgba(176,141,60,.22)}
-.menu-item h3{font-size:26px;display:flex;align-items:baseline;gap:14px}
-.menu-item h3::after{content:"";flex:1;border-bottom:1px dotted var(--gold);transform:translateY(-6px)}
-.menu-item h3 small{order:2;font-family:var(--sans);font-size:15px;font-weight:400;letter-spacing:.04em;color:var(--gold-deep);white-space:nowrap;font-variant-numeric:tabular-nums}
-.menu-item .tiers{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:14px;color:var(--ink-soft)}
-.menu-item .tiers b{font-weight:400;color:var(--ink);margin-left:4px;font-variant-numeric:tabular-nums}
-.menu-item p{color:var(--ink-soft);font-size:15px;margin-top:6px}
-.menu-note{text-align:center;margin-top:56px;color:var(--ink-soft);font-size:15px}
-.menu-note a{display:inline-block}
+.services{padding:140px 0 150px}
+.svc-side{grid-column:1/5;align-self:start;position:sticky;top:110px}
+.svc-side p{margin-top:24px;max-width:34ch}
+.tabs{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:40px}
+.tab{background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:44px;padding:6px 0;font:500 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);transition:color .35s var(--ease),translate .45s var(--ease)}
+.tab::before{content:"";width:28px;height:1px;background:var(--gold);transform:scaleX(.3);transform-origin:left;transition:transform .5s var(--ease)}
+.tab:hover{color:var(--ink);translate:6px 0}
+.tab:hover::before{transform:scaleX(.7)}
+.tab.active{color:var(--ink)}
+.tab.active::before{transform:scaleX(1);background:var(--gold-deep)}
+.tab{position:relative}
+.tab::after{content:"";position:absolute;left:42px;right:0;bottom:4px;height:6px;background:var(--wave) 0 0/24px 6px repeat-x;clip-path:inset(0 100% 0 0);transition:clip-path .6s var(--ease)}
+.tab.active::after{clip-path:inset(0 0 0 0)}
+.svc-note{margin-top:40px;font-size:15px;color:var(--ink-soft);max-width:32ch}
+.menus{grid-column:6/13}
+.menu{display:none}
+.menu.active{display:block}
+@media (prefers-reduced-motion:no-preference){.menu.active{animation:settle .7s var(--ease)}}
+.menu-item{padding:28px 0 26px;border-bottom:1px solid var(--line-soft)}
+.menu-item:first-child{border-top:1px solid var(--line)}
+.menu-item h3{font-size:clamp(25px,2.4vw,32px);display:flex;align-items:baseline;gap:16px}
+.menu-item h3::after{content:"";flex:1;height:1px;background:var(--line-soft);order:1;transform:translateY(-.3em)}
+.menu-item h3 small{order:2;font:400 16px var(--sans);letter-spacing:.03em;color:var(--gold-deep);white-space:nowrap;font-variant-numeric:tabular-nums}
+.menu-item p{color:var(--ink-soft);font-size:15px;margin-top:8px;max-width:56ch}
+.tiers{display:flex;flex-wrap:wrap;gap:6px 22px}
+.tiers b{font-weight:400;color:var(--ink);margin-left:4px;font-variant-numeric:tabular-nums}
 
-/* ---------- Experience / Process ---------- */
-.process{background:var(--sage-ink);color:#fff;position:relative;overflow:hidden}
-.process::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 70% at 100% 0%,rgba(201,165,78,.18),transparent 70%),radial-gradient(ellipse 40% 60% at 0% 100%,rgba(201,165,78,.12),transparent 70%)}
-.process .wrap{position:relative}
-.process .section-head p{color:rgba(255,255,255,.7)}
-.process .eyebrow{color:var(--gold-light)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;counter-reset:s}
-.step{padding:40px 30px;border:1px solid rgba(227,204,143,.22);position:relative;transition:.4s}
-.step:hover{border-color:var(--gold-light);background:rgba(255,255,255,.03)}
-.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:58px;font-weight:300;display:block;line-height:1;margin-bottom:22px;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.step h3{font-size:26px;margin-bottom:12px}
-.step p{color:rgba(255,255,255,.68);font-size:15px}
+.process{padding:150px 0 190px;background:var(--sage-ink);color:#fff}
+.process-head{grid-column:1/7;margin-bottom:70px}
+.process-head p{margin-top:22px;color:rgba(255,255,255,.76);max-width:40ch}
+.steps{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gut);list-style:none}
+.step{position:relative;padding-top:44px}
+.step:nth-child(2){margin-top:70px}.step:nth-child(3){margin-top:140px}.step:nth-child(4){margin-top:210px}
+.sa{display:block;height:0;pointer-events:none}
+.sa-turn{position:absolute;top:7px;left:calc(100% + 12px);width:0}
+.bead{position:absolute;left:0;top:0;width:15px;height:15px;border-radius:50%;border:1px solid var(--gold-light);background:var(--sage-ink);transition:background .6s var(--ease),scale .6s var(--ease),box-shadow .6s var(--ease)}
+.bead.lit,.no-strand .bead{background:var(--gold-light);scale:1.25;box-shadow:0 0 0 6px rgba(227,204,143,.12)}
+.step .num{display:block;font-family:var(--serif);font-size:15px;letter-spacing:.1em;color:var(--gold-light);margin-bottom:10px}
+.step h3{font-size:30px;margin-bottom:12px;font-weight:300}
+.step p{color:rgba(255,255,255,.74);font-size:16px;max-width:28ch}
 
-/* ---------- Gallery ---------- */
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:300px;grid-auto-flow:dense;gap:14px}
+.gallery-sec{padding:130px 0 120px}
+.gal-head{grid-column:1/13;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.gal-head p{max-width:40ch;margin-top:20px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(200px,22vw,300px);grid-auto-flow:dense;gap:14px}
 .g{position:relative;overflow:hidden;background:var(--cream);display:block}
 .g.tall{grid-row:span 2}
-.g img,.g video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s ease}
-.g:hover img,.g:hover video,.g:focus-visible img{transform:scale(1.06)}
-.g::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(28,26,23,.6));opacity:0;transition:.4s;pointer-events:none}
+.g img,.g video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale 1.2s var(--ease)}
+.g:hover img,.g:hover video,.g:focus-visible img,.g:focus-visible video{scale:1.06}
+.g::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(28,26,23,.62));opacity:0;transition:opacity .5s var(--ease);pointer-events:none}
 .g:hover::after,.g:focus-visible::after{opacity:1}
-.g .cap{position:absolute;left:20px;bottom:16px;color:#fff;z-index:2;font-family:var(--serif);font-size:22px;font-style:italic;opacity:0;transform:translateY(10px);transition:.4s}
-.g:hover .cap,.g:focus-visible .cap{opacity:1;transform:none}
-@media (hover:none){.g::after{opacity:1;background:linear-gradient(transparent 70%,rgba(28,26,23,.55))}.g .cap{opacity:1;transform:none;font-size:18px;left:14px;bottom:10px}}
-.g .play{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);z-index:2}
-.g .play::before{content:"";position:absolute;left:13px;top:10px;border-left:11px solid var(--sage-deep);border-top:7px solid transparent;border-bottom:7px solid transparent}
-.g.playing .play{opacity:0;transition:opacity .4s}
-.g-cta{background:var(--sage-deep);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center}
-.g-cta::after{display:none}
-.g-cta-in{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px}
-.g-cta svg{width:34px;height:34px;color:var(--gold-light)}
-.g-cta strong{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}
-.g-cta small{font-size:12px;letter-spacing:.2em;color:#fff}
-.g-cta:hover{background:var(--sage-ink)}
-.gallery-cta{text-align:center;margin-top:50px}
+.g .cap{position:absolute;left:18px;bottom:14px;right:18px;color:#fff;z-index:2;font-family:var(--serif);font-size:23px;font-style:italic;line-height:1.15;opacity:0;translate:0 12px;transition:opacity .5s var(--ease),translate .6s var(--ease)}
+.g:hover .cap,.g:focus-visible .cap{opacity:1;translate:0 0}
+@media (hover:none){.g::after{opacity:1;background:linear-gradient(transparent 62%,rgba(28,26,23,.6))}.g .cap{opacity:1;translate:0 0;font-size:18px;left:12px;bottom:10px}}
+.g .play{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);z-index:2;transition:opacity .4s}
+.g .play::before{content:"";position:absolute;left:13px;top:10px;border-left:11px solid var(--sage-ink);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.g.playing .play{opacity:0}
+.gal-foot{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:40px}
+.gal-foot p{color:var(--ink-soft);font-size:15px}
 
-/* ---------- Promise band ---------- */
-.promise{background:var(--ivory);text-align:center}
-.promise blockquote{font-family:var(--serif);font-size:clamp(30px,4vw,48px);font-weight:300;font-style:italic;max-width:900px;margin:30px auto 0;line-height:1.3}
-.promise-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:80px;text-align:center}
-.promise-grid div h3{font-size:24px;margin:18px 0 8px}
-.promise-grid div p{font-size:15px;color:var(--ink-soft)}
-.promise-grid svg{width:46px;height:46px;margin:0 auto}
+.promise{padding:180px 0 170px;background:var(--ivory)}
+.promise blockquote{grid-column:1/11;font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(34px,4.6vw,68px);line-height:1.08;letter-spacing:-.01em;margin-left:-.04em}
+.hang{color:var(--gold-deep);margin-left:-.42em;padding-right:.04em}
+.promise-list{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);gap:42px var(--gut);margin-top:90px;list-style:none}
+.promise-list li{border-top:1px solid var(--line);padding-top:20px}
+.promise-list h3{font-size:27px;margin-bottom:8px}
+.promise-list p{color:var(--ink-soft);font-size:16px}
 
-/* ---------- Booking ---------- */
-.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
-.book-info h2{font-size:clamp(38px,4.6vw,56px);margin:20px 0 24px}
-.book-info h2 em{font-style:italic;font-weight:300}
-.book-info p{color:var(--ink-soft);margin-bottom:34px}
+.book{padding:140px 0 110px;background:var(--white)}
+.book-info{grid-column:1/6}
+.book-info h2{margin-bottom:22px}
+.book-info>p{color:var(--ink-soft);margin-bottom:30px;max-width:38ch}
 .contact-list{list-style:none}
-.contact-list li{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
-.contact-list svg{width:22px;height:22px;flex-shrink:0;margin-top:4px;color:var(--gold)}
-.contact-list small{display:block;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-deep)}
-.contact-list a{display:inline-block;padding:4px 0}
-.contact-list a:hover{color:var(--gold-deep)}
-.hours{display:grid;grid-template-columns:auto 1fr;gap:2px 24px;font-size:15px}
-.form{background:var(--ivory);padding:56px;position:relative}
-.form::before{content:"";position:absolute;inset:12px;border:1px solid var(--line);pointer-events:none}
-.form h3{font-size:34px;margin-bottom:6px}
-.form > p{color:var(--ink-soft);font-size:15px;margin-bottom:30px}
-.field{margin-bottom:22px;position:relative}
-.field label{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
-.field input,.field select,.field textarea{width:100%;border:0;border-bottom:1px solid rgba(28,26,23,.25);background:transparent;padding:10px 0;font-family:var(--sans);font-size:16px;font-weight:300;color:var(--ink);outline:none;transition:border-color .3s;border-radius:0;-webkit-appearance:none;appearance:none}
-.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b08d3c'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;padding-right:24px}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
-.field textarea{resize:vertical;min-height:80px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.form .btn{width:100%;margin-top:10px}
-.form-foot{font-size:12px;color:var(--ink-soft);margin-top:16px;text-align:center}
+.contact-list li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line-soft)}
+.contact-list li:last-child{border-bottom:1px solid var(--line-soft)}
+.contact-list small{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);font-weight:500;padding-top:4px}
+.contact-list a:not(.link){background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease);padding:2px 0}
+.contact-list a:not(.link):hover{background-size:100% 1px}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:2px 20px;font-size:15px}
+.form{grid-column:7/13;background:var(--ivory);padding:52px 52px 46px;position:relative}
+.form::before{content:"";position:absolute;inset:12px;border:1px solid var(--line-soft);pointer-events:none}
+.form h3{font-size:36px;font-weight:300;margin-bottom:26px}
+
 /* Booking form (shared with book.html) */
-.wa-form .fl{display:block;margin-bottom:20px}
-.wa-form .fl > span{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
-.wa-form .fl > span i{font-style:normal;text-transform:none;letter-spacing:0;color:var(--ink-soft)}
-.wa-form input,.wa-form select,.wa-form textarea{display:block;width:100%;border:0;border-bottom:1px solid rgba(28,26,23,.25);background:transparent;padding:10px 0;font:300 16px var(--sans);color:var(--ink);outline:none;border-radius:0;-webkit-appearance:none;appearance:none;min-height:44px}
-.wa-form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b08d3c'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;padding-right:24px;text-overflow:ellipsis}
-.wa-form input:focus,.wa-form select:focus,.wa-form textarea:focus{border-color:var(--gold)}
+.wa-form .fl{display:block;margin-bottom:20px;position:relative}
+.wa-form .fl>span{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px;transition:color .3s}
+.wa-form .fl>span i{font-style:normal;text-transform:none;letter-spacing:0}
+.wa-form .fl:focus-within>span{color:var(--gold-deep)}
+.wa-form input,.wa-form select,.wa-form textarea{display:block;width:100%;border:0;border-bottom:1px solid rgba(28,26,23,.3);background:transparent;padding:10px 0;font:300 16px var(--sans);color:var(--ink);outline:none;border-radius:0;-webkit-appearance:none;appearance:none;min-height:44px;transition:border-color .3s,box-shadow .3s}
+.wa-form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238a6a22'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;padding-right:24px;text-overflow:ellipsis}
+.wa-form input:focus,.wa-form select:focus,.wa-form textarea:focus{border-color:var(--gold-deep);box-shadow:0 1px 0 0 var(--gold-deep)}
+.wa-form input:focus-visible,.wa-form select:focus-visible,.wa-form textarea:focus-visible{outline:2px solid var(--gold-deep);outline-offset:4px}
 .wa-form textarea{resize:vertical;min-height:60px}
 .wa-form .fl-row{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
-.wa-form .err-msg{display:block;font-style:normal;font-size:13px;color:#a3423a;min-height:0}
+.wa-form .err-msg{display:block;font-style:normal;font-size:13px;color:#a3423a}
 .wa-form .fl.bad input,.wa-form .fl.bad select{border-color:#a3423a}
-.wa-form .wa-btn{width:100%;margin-top:6px;gap:12px}
-.wa-form .wa-btn svg{width:18px;height:18px}
+.wa-form .wa-btn{width:100%;margin-top:8px}
+.wa-btn.lit{box-shadow:0 0 0 1px var(--gold),0 18px 40px -18px rgba(138,106,34,.7);transition:color .45s var(--ease),border-color .45s var(--ease),box-shadow .8s var(--ease),scale .2s var(--ease)}
 .wa-form .wa-fallback{text-align:center;font-size:14px;margin-top:14px;color:var(--ink-soft)}
 .wa-form .wa-fallback a{color:var(--gold-deep);border-bottom:1px solid var(--gold)}
-@media (max-width:560px){.wa-form .fl-row{grid-template-columns:1fr}}
-
 
 /* ---------- Footer ---------- */
-footer{background:var(--sage-ink);color:rgba(255,255,255,.72);padding:90px 0 36px}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px;padding-bottom:60px;border-bottom:1px solid rgba(227,204,143,.18)}
+footer{background:var(--sage-ink);color:rgba(255,255,255,.78);padding:100px 0 0;overflow:hidden;position:relative}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:48px;padding-bottom:56px}
 footer .logo-main{color:#fff}
 footer .logo-sub{color:var(--gold-light)}
-footer h2{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-light);font-weight:500;margin-bottom:22px}
+footer h2{font:500 11px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold-light);margin:0 0 20px}
 footer ul{list-style:none}
-footer li{margin-bottom:6px;font-size:15px}
-footer li a{display:inline-block;padding:4px 0}
-footer a:hover{color:var(--gold-light)}
-.foot-about{font-size:15px;margin-top:22px;max-width:320px}
-.socials{display:flex;gap:12px;margin-top:26px}
-.socials a{width:42px;height:42px;border:1px solid rgba(227,204,143,.35);display:flex;align-items:center;justify-content:center;border-radius:50%;transition:.3s}
-.socials a:hover{background:var(--gold-grad);border-color:transparent;color:#fff}
+footer li{font-size:15px;margin-bottom:4px}
+footer li a{display:inline-block;padding:5px 0;background:linear-gradient(var(--gold-light),var(--gold-light)) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease),color .3s}
+footer li a:hover{background-size:100% 1px;color:#fff}
+.foot-about{font-size:15px;margin-top:22px;max-width:32ch}
+.socials{display:flex;gap:10px;margin-top:24px}
+.socials a{width:44px;height:44px;border:1px solid rgba(227,204,143,.38);display:flex;align-items:center;justify-content:center;border-radius:50%;transition:background .4s var(--ease),color .4s,translate .4s var(--ease)}
+.socials a:hover{background:var(--gold-light);color:var(--sage-ink);translate:0 -3px}
 .socials svg{width:17px;height:17px}
-.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:30px;font-size:13px}
+.wordmark{font-family:var(--serif);font-weight:300;font-size:clamp(76px,21vw,330px);line-height:1;height:.74em;overflow:hidden;letter-spacing:-.035em;color:var(--gold-light);text-align:center;margin:8px -.04em 0;white-space:nowrap;user-select:none}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:26px 0 30px;font-size:13px;border-top:1px solid rgba(227,204,143,.2);position:relative;z-index:2}
 
 /* ---------- Floating WhatsApp ---------- */
-.wa-float{position:fixed;right:24px;bottom:24px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--gold-grad);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -10px rgba(138,106,34,.7);transition:transform .3s}
-.wa-float:hover{transform:scale(1.08)}
-.wa-float svg{width:28px;height:28px;color:#fff}
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--sage-ink);color:var(--gold-light);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--gold),0 14px 30px -12px rgba(28,26,23,.55);transition:scale .4s var(--ease),opacity .5s var(--ease),translate .6s var(--ease),visibility .5s}
+.wa-float:hover{scale:1.08}
+.wa-float svg{width:27px;height:27px}
+.wa-float.tuck{opacity:0;translate:0 24px;pointer-events:none}
+.wa-float.away{opacity:0;translate:0 24px;visibility:hidden;pointer-events:none}
 
-/* ---------- Reveal ---------- */
-.js .reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease}
+/* ---------- The strand (built by motion.js) ---------- */
+main{position:relative;display:block}
+.strand{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:1;overflow:visible}
+.strand path{fill:none;stroke-linecap:round}
+.strand .s-base{stroke:var(--gold);stroke-width:1.4}
+.strand .s-glint{stroke:#f1e0a6;stroke-width:2.2;opacity:.95}
+.strand .s-tip{fill:var(--gold)}
+
+/* ---------- Reveal (only once JS is confirmed) ---------- */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
 .js .reveal.in,.js .reveal:focus-within{opacity:1;transform:none}
 .js .reveal:focus-within{transition:none}
-@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}.marquee-track,.scroll-cue::after,.arch-mark,.menu{animation:none}.btn:hover,.tab:hover,.way:hover{transform:none}html{scroll-behavior:auto}}
+
+@media (prefers-reduced-motion:reduce){
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .btn::before,.nav-links a:not(.btn)::after,.g img,.g video,.g .cap,.tab,.tab::before,.bead{transition:none}
+  .g:hover img,.g:hover video{scale:1}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+
+/* ---------- Page transition ---------- */
+@media (prefers-reduced-motion:no-preference){
+  ::view-transition-old(root){animation:vt-out .28s var(--ease) both}
+  ::view-transition-new(root){animation:vt-in .9s var(--ease) .18s both}
+}
+@keyframes vt-out{to{opacity:0;transform:translateY(-2%)}}
+@keyframes vt-in{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 
 /* ---------- Responsive ---------- */
-@media (max-width:1024px){
-  .steps{grid-template-columns:1fr 1fr}
-  .promise-grid{grid-template-columns:1fr 1fr;gap:50px 30px}
+@media (max-width:1080px){
+  .nav-links{gap:24px}
+  .about-copy{grid-column:8/13}
+  .about-photo{grid-column:1/8}
+  .about-quote{grid-column:3/8}
   .foot-grid{grid-template-columns:1fr 1fr}
-  .about-grid,.book-grid{gap:60px}
+  .way{padding:48px 40px}
 }
-@media (max-width:880px){
-  .section{padding:90px 0}
-  .nav-links{position:fixed;inset:0;background:var(--white);flex-direction:column;justify-content:center;gap:30px;transform:translateY(-100%);transition:transform .5s ease;z-index:-1}
+@media (max-width:900px){
+  .nav-links{position:fixed;inset:0;background:var(--ivory);flex-direction:column;justify-content:center;gap:22px;transform:translateY(-100%);transition:transform .7s var(--ease);z-index:-1}
   .nav-open .nav-links{transform:none}
-  .nav-links a{font-size:14px;visibility:hidden}
-  .nav-open .nav-links a{visibility:visible}
+  .nav-links a:not(.btn){font-size:15px;visibility:hidden}
+  .nav-links .btn{visibility:hidden}
+  .nav-open .nav-links a,.nav-open .nav-links .btn{visibility:visible}
   body.nav-open{overflow:hidden}
   .burger{display:block}
-  .hero-grid,.about-grid,.ways-grid,.book-grid{grid-template-columns:1fr}
-  .hero{padding-top:130px;text-align:center}
-  .hero .eyebrow{justify-content:center;letter-spacing:.28em}
-  .hero .eyebrow::before{display:none}
-  .hero-art{max-width:300px!important}
-  .hero-sprig{width:140px;opacity:.55;left:-36px;bottom:-14px}
-  .logo-mark{height:44px}
-  .about-visual{aspect-ratio:auto;height:420px}
-  .hero p.lead{margin-left:auto;margin-right:auto}
-  .hero-ctas{justify-content:center}
-  .hero-art{margin:30px auto 0;max-width:340px}
-  .hero-badge{left:-20px;width:120px;height:120px;bottom:30px}
-  .hero-badge strong{font-size:36px}
-  .scroll-cue{display:none}
-  .about-visual{margin:0 auto;width:100%}
-  .menu{grid-template-columns:1fr}
-  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:230px;gap:10px}
-  .g-cta strong{font-size:21px}
+  .grid>*{grid-column:1/-1!important;grid-row:auto!important}
+  .hero{padding-top:110px}
+  .hero-copy{padding-bottom:0}
+  .hero-art{justify-content:center;padding-bottom:44px}
+  .arch{width:min(78%,340px);margin:0 auto}
+  .hero-meta dl{grid-template-columns:1fr;gap:0}
+  .hero-meta dl>div{padding:14px 0;border-bottom:1px solid var(--line-soft);display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:baseline}
+  .hero-meta dl>div:last-child{border-bottom:0}
+  .hero-meta dd{margin:0}
+  .about{padding:110px 0 64px}
+  .about-photo{aspect-ratio:4/3}
+  .about-quote{margin:-56px 0 0 12%;padding:26px 24px}
+  .about-quote blockquote{font-size:23px}
+  .about-copy{padding-top:56px}
+  .salon{padding:80px 0 110px}
+  .salon-head{margin-bottom:44px}
+  .salon-sprig{width:120px;opacity:.25;top:24px;right:-30px;left:auto;bottom:auto}
+  .way-alt{margin-top:24px;margin-left:10%}
+  .services{padding:100px 0}
+  .svc-side{position:static}
+  .tabs{flex-direction:row;flex-wrap:wrap;gap:4px 22px;margin:30px 0 22px}
+  .tab::before{width:18px}
+  .svc-note{margin:32px 0 0}
+  .menus{order:2}
+  .svc-side .svc-note{display:none}
+  .svc-note-m{display:block!important}
+  .process{padding:110px 0 120px}
+  .process-head{margin-bottom:50px}
+  .steps{grid-template-columns:1fr;gap:46px}
+  .step{padding:0 0 0 46px;margin-top:0!important}
+  .bead{top:6px}
+  .gallery-sec{padding:100px 0}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(180px,48vw,260px);gap:10px}
+  .promise{padding:120px 0}
+  .hang{margin-left:0}
+  .promise-list{grid-template-columns:1fr 1fr;margin-top:60px}
+  .book{padding:100px 0 80px}
+  .book-info{margin-bottom:56px}
 }
 @media (max-width:560px){
+  :root{--pad:16px}
   body{font-size:16px}
-  .wrap{padding:0 16px}
-  .way{padding:52px 30px}
-  .ribbon{top:26px;right:26px}
-  .steps,.promise-grid{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr 1fr 1fr;gap:10px}
-  .stat strong{font-size:34px}
-  .stat span{font-size:9px;letter-spacing:.14em}
-  .form{padding:40px 26px}
-  .row{grid-template-columns:1fr;gap:0}
-  .foot-grid{grid-template-columns:1fr}
-  .about-visual .p2{padding:24px}
-  .about-visual .p2 blockquote{font-size:20px}
-  .tab{padding:12px 18px;font-size:11px}
-  .menu-item h3{font-size:22px}
-  .hero-ctas .btn{width:100%}
+  .logo-main{font-size:24px}
+  .logo-mark{height:42px}
+  .lead{font-size:17px;margin:26px 0 32px}
+  .ctas .btn{flex:1 1 100%}
+  .way{padding:44px 28px 40px}
+  .way-alt{margin-left:0}
+  .stats{gap:18px}
+  .stat strong{font-size:36px}
+  .stat span{font-size:10px;letter-spacing:.14em}
+  .promise-list{grid-template-columns:1fr;gap:30px}
+  .contact-list li{grid-template-columns:1fr;gap:2px}
+  .form{padding:40px 24px 34px}
+  .wa-form .fl-row{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:36px}
+  .menu-item h3{font-size:24px;gap:10px}
+  .wa-float{width:52px;height:52px;right:14px;bottom:14px}
 }
+.svc-note-m{display:none}
+
+@media (min-width:901px){
+  .gallery{grid-template-rows:repeat(3,clamp(200px,22vw,300px));grid-auto-flow:row}
+  .gallery .g:nth-child(1){grid-area:1/1/3/2}.gallery .g:nth-child(2){grid-area:1/2/2/3}.gallery .g:nth-child(3){grid-area:1/3/3/4}.gallery .g:nth-child(4){grid-area:2/4/4/5}
+  .gallery .g:nth-child(5){grid-area:1/4/2/5}.gallery .g:nth-child(6){grid-area:2/2/4/3}.gallery .g:nth-child(7){grid-area:3/1/4/2}.gallery .g:nth-child(8){grid-area:3/3/4/4}
+}
+.burger span{height:1.5px}
+
+.js .g img{opacity:0;transition:opacity .8s var(--ease)}
+.js .g img.ld{opacity:1}
+@media (prefers-reduced-motion:no-preference){header .logo{view-transition-name:logo}}
 </style>
 </head>
 <body>
-
-<!-- Contact details: public/site.js. Services and prices: public/services.js AND the Services menu below. -->
+<span class="sentinel" id="sentinel" aria-hidden="true"></span>
+<!-- Contact details: public/site.js. Services and prices: public/services.js AND the Services menu below. Design notes: DESIGN.md -->
 <a class="skip" href="#main">Skip to content</a>
 
 <header id="top">
   <div class="wrap nav">
     <a href="#top" class="logo">
       <img class="logo-mark" src="images/logo-mark-sm.webp" alt="" width="120" height="162">
-      <span class="logo-text"><span class="logo-main">Exquisite</span><span class="logo-sub">Styling</span></span>
+      <span class="logo-text"><span class="logo-main">Exquisite</span> <span class="logo-sub">Styling</span></span>
     </a>
     <nav aria-label="Main"><ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
-      <li><a href="#experience">The Salon</a></li>
+      <li><a href="#experience">The salon</a></li>
       <li><a href="#services">Services</a></li>
-      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#gallery">Work</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a href="#book" class="btn btn-gold">Book Now</a></li>
+      <li><a href="#book" class="btn">Book now</a></li>
     </ul></nav>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 <!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="reveal">
-      <span class="eyebrow">Luxury Hair Salon &middot; Claremont</span>
-      <h1>Hair, crafted<br>with over <em class="sage-em">15 years</em><br>of artistry.</h1>
-      <p class="lead">Exquisite Styling brings a lifetime of expertise to every cut, colour and blow-dry, in the calm of our private salon.</p>
-      <div class="hero-ctas">
-        <a href="#book" class="btn btn-sage">Book an Appointment</a>
-        <a href="#services" class="btn btn-ghost">View Services</a>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap grid hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">Private hair salon in Claremont, Cape Town</p>
+      <h1 id="hero-title"><span class="ln"><span>Hair, crafted</span></span><span class="ln" style="--i:1"><span>with over <em>15&nbsp;years</em></span></span><span class="ln" style="--i:2"><span>of artistry.</span></span></h1>
+      <p class="lead">Cuts, colour and blow-dries for ladies, gents, boys and girls, with one stylist's full attention from consultation to finish.</p>
+      <div class="ctas">
+        <a href="#book" class="btn">Book an appointment</a>
+        <a href="#services" class="btn btn-line">View services</a>
       </div>
     </div>
-    <div class="hero-art reveal" aria-hidden="true">
-      <div class="arch-frame"></div>
-      <div class="arch">
-        <img class="arch-mark" src="images/logo-mark.webp" alt="" width="480" height="647" fetchpriority="high">
-      </div>
-      <div class="hero-badge">
-        <strong class="gold-text" data-site="years">15+</strong>
-        <span>Years of<br>Expertise</span>
-      </div>
+    <div class="hero-art">
+      <figure class="arch" data-strand="c,c" data-strand-y="b">
+        <img src="images/work/bridal-up-style.webp" srcset="images/work/bridal-up-style-560.webp 560w, images/work/bridal-up-style.webp 900w" sizes="(max-width: 900px) 92vw, 40vw" alt="A romantic bridal up-style with soft curls, styled in the salon" width="900" height="1351" fetchpriority="high">
+        <figcaption>Bridal up-style</figcaption>
+      </figure>
     </div>
   </div>
-  <img class="hero-sprig" src="images/sage-sprig.webp" alt="" width="560" height="764" aria-hidden="true">
-  <svg class="hero-wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110C240 40 480 30 760 80s520 70 680 10V160H0z" fill="var(--sage-mist)"/><path d="M0 130C300 70 560 70 820 110s440 40 620 0" fill="none" stroke="var(--gold)" stroke-width="1" opacity=".6"/></svg>
-  <div class="scroll-cue">Discover</div>
+  <div class="hero-meta">
+    <div class="wrap">
+      <dl>
+        <div><dt>Salon</dt><dd data-site="address">154 Belvedere Road, Claremont, Cape Town</dd></div>
+        <div><dt>Open</dt><dd>Tuesday to Saturday, 09:00 to 17:00</dd></div>
+        <div><dt>Home visits</dt><dd>Mondays, by request</dd></div>
+      </dl>
+    </div>
+  </div>
 </section>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Precision Cutting</span><span>Signature Blow-Dries</span><span>Colour &amp; Highlights</span><span>Restorative Treatments</span><span>Ladies &middot; Gents &middot; Children</span><span>Private Salon Experience</span>
-    <span>Precision Cutting</span><span>Signature Blow-Dries</span><span>Colour &amp; Highlights</span><span>Restorative Treatments</span><span>Ladies &middot; Gents &middot; Children</span><span>Private Salon Experience</span>
-  </div>
-</div>
-
 <!-- ================= ABOUT ================= -->
-<section class="section" id="about">
-  <div class="wrap about-grid">
-    <div class="about-visual reveal">
-      <div class="panel p1">
-        <img class="stylist-photo" src="images/stylist.jpg" alt="Our stylist putting the finishing touches on a bridal half-up style" width="1600" height="1066" loading="lazy" decoding="async">
-      </div>
-      <div class="panel p2">
-        <blockquote>&ldquo;Beautiful hair is never rushed. It is understood.&rdquo;</blockquote>
-        <cite>The Exquisite Philosophy</cite>
-      </div>
+<section class="about" id="about" aria-labelledby="about-title">
+  <span class="sa" data-strand="78,95" aria-hidden="true"></span>
+  <div class="wrap grid">
+    <div class="about-photo reveal">
+      <img src="images/stylist-1600.webp" srcset="images/stylist-960.webp 960w, images/stylist-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 55vw" alt="Our stylist putting the finishing touches on a bridal half-up style" width="1600" height="1066" loading="lazy" decoding="async">
     </div>
+    <figure class="about-quote reveal">
+      <blockquote>&ldquo;Beautiful hair is never rushed. It is understood.&rdquo;</blockquote>
+      <cite class="label">The Exquisite philosophy</cite>
+    </figure>
     <div class="about-copy reveal">
-      <span class="eyebrow">Our Story</span>
-      <h2>A master stylist,<br><em>a personal touch.</em></h2>
-      <p>For over 15 years, Exquisite Styling has been trusted by families who expect more from their hairdresser. More attention, more skill, and more care. Every appointment begins with listening, because the right style should suit your face, your hair and the way you live.</p>
-      <p>From a precise gentleman's cut to a full colour transformation, from a little one's first trim to a red-carpet blow-dry, you are in experienced hands. Every appointment takes place in our elegant private salon, and for special occasions or clients who can't travel, home visits are available on request.</p>
+      <h2 id="about-title">A master stylist, <em>a personal touch.</em></h2>
+      <p>For over 15 years, families have trusted Exquisite Styling for more attention, more skill and more care. Every appointment begins with listening, because the right style should suit your face, your hair and the way you live.</p>
+      <p>From a precise gentleman's cut to a full colour change, from a little one's first trim to a red-carpet blow-dry, you are in experienced hands.</p>
       <div class="stats">
-        <div class="stat"><strong class="gold-text" data-site="years">15+</strong><span>Years Experience</span></div>
-        <div class="stat"><strong class="gold-text">4</strong><span>Ladies &middot; Gents<br>Boys &middot; Girls</span></div>
-        <div class="stat"><strong class="gold-text">1:1</strong><span>Personal<br>Attention</span></div>
+        <div class="stat"><strong data-site="years">15+</strong><span>Years of<br>experience</span></div>
+        <div class="stat"><strong>R220</strong><span>Kids' cuts<br>from</span></div>
+        <div class="stat"><strong>1:1</strong><span>One client<br>at a time</span></div>
       </div>
     </div>
   </div>
+  <span class="sa" data-strand="64,95" aria-hidden="true"></span>
 </section>
 
 <!-- ================= THE SALON ================= -->
-<section class="section ways" id="experience">
-  <img class="ways-sprig" src="images/sage-sprig.webp" alt="" width="560" height="764" aria-hidden="true" loading="lazy">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow both">The Salon Experience</span>
-      <h2>Your private <em>salon sanctuary.</em></h2>
-      <p>A calm, beautifully appointed space where you have the stylist's undivided attention from consultation to finish.</p>
+<section class="salon" id="experience" aria-labelledby="salon-title">
+  <span class="sa" data-strand="60,95" aria-hidden="true"></span>
+  <img class="salon-sprig" src="images/sage-sprig.webp" alt="" width="560" height="764" aria-hidden="true" loading="lazy">
+  <div class="wrap grid">
+    <div class="salon-head reveal">
+      <h2 id="salon-title">Your private <em>salon sanctuary.</em></h2>
+      <p class="soft">A calm, beautifully kept space where you have the stylist's undivided attention, Tuesday to Saturday.</p>
     </div>
-    <div class="ways-grid">
-      <article class="way featured reveal">
-        <span class="ribbon">Tue to Sat</span>
-        <svg class="way-icon" viewBox="0 0 64 64" fill="none" stroke="#e3cc8f" stroke-width="1.3" aria-hidden="true"><path d="M8 56h48M12 56V26l20-14 20 14v30"/><path d="M26 56V40h12v16"/><circle cx="32" cy="28" r="4"/></svg>
-        <h3>In the Salon</h3>
-        <span class="tag">Private &middot; Relaxed &middot; Refined</span>
-        <p>Step into a calm space where you are the focus. Enjoy unhurried, one-on-one attention, professional products and a finish you'll love, Tuesday to Saturday.</p>
-        <ul>
-          <li>Cuts &amp; blow-dries for ladies, gents, boys &amp; girls</li>
-          <li>Full colour, foils &amp; balayage services</li>
-          <li>Restorative treatments &amp; smoothing</li>
-          <li>Personal consultation with every visit</li>
-        </ul>
-        <a href="#book" class="btn btn-ghost">Book Your Appointment</a>
-      </article>
-      <article class="way reveal">
-        <span class="ribbon ribbon-soft">By Request</span>
-        <svg class="way-icon" viewBox="0 0 64 64" fill="none" stroke="#b08d3c" stroke-width="1.3" aria-hidden="true"><path d="M6 46V30l8-12h26l10 12h6v16"/><circle cx="18" cy="46" r="5"/><circle cx="46" cy="46" r="5"/><path d="M23 46h18M16 30h32"/></svg>
-        <h3>Home Visits</h3>
-        <span class="tag">A Special Request Service</span>
-        <p>For occasions and circumstances where coming to the salon isn't possible, we can come to you. Home visits are arranged personally, subject to availability.</p>
-        <ul>
-          <li>Wedding, matric dance &amp; event styling on location</li>
-          <li>Elderly, less mobile &amp; home-bound clients</li>
-          <li>Mondays reserved for home visits</li>
-          <li>Travel fee may apply, quoted upfront</li>
-        </ul>
-        <a data-site-href="homevisit" target="_blank" rel="noopener" class="btn btn-ghost">Request a Home Visit</a>
-      </article>
-    </div>
+    <article class="way way-main dark reveal">
+      <span class="label">Tuesday to Saturday</span>
+      <h3>In the salon</h3>
+      <p>Step into a quiet room where you are the only client. Unhurried, one-on-one attention, professional products and a finish you'll love.</p>
+      <ul>
+        <li>Cuts and blow-dries for ladies, gents, boys and girls</li>
+        <li>Full colour, foils and balayage</li>
+        <li>Restorative and smoothing treatments</li>
+        <li>A personal consultation at every visit</li>
+      </ul>
+      <a href="#book" class="btn btn-line">Book your appointment</a>
+    </article>
+    <article class="way way-alt reveal">
+      <span class="label">By special request</span>
+      <h3>Home visits</h3>
+      <p>For occasions and clients who can't come to the salon, we come to you. Visits are arranged personally, subject to availability.</p>
+      <ul>
+        <li>Wedding, matric dance and event styling on location</li>
+        <li>Elderly, less mobile and home-bound clients</li>
+        <li>Mondays are kept for home visits</li>
+        <li>Any travel fee is quoted upfront</li>
+      </ul>
+      <a data-site-href="homevisit" target="_blank" rel="noopener" class="btn btn-line">Request a home visit</a>
+    </article>
   </div>
+  <span class="sa" data-strand="63,95" aria-hidden="true"></span>
 </section>
 
-
 <!-- ================= SERVICES ================= -->
-<section class="section" id="services">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow both">The Menu</span>
-      <h2>Services for <em>the whole family.</em></h2>
-      <p>Every service includes a personal consultation. Prices may vary depending on hair length, density and product usage.</p>
-    </div>
-
-    <div class="tabs reveal" role="tablist" aria-label="Service categories">
-      <button class="tab active" role="tab" id="t-cuts" aria-controls="tab-cuts" aria-selected="true" data-tab="cuts">Cuts &amp; Blow-Dry</button>
-      <button class="tab" role="tab" id="t-colour" aria-controls="tab-colour" aria-selected="false" tabindex="-1" data-tab="colour">Colour</button>
-      <button class="tab" role="tab" id="t-treatments" aria-controls="tab-treatments" aria-selected="false" tabindex="-1" data-tab="treatments">Treatments</button>
+<section class="services" id="services" aria-labelledby="services-title">
+  <span class="sa" data-strand="38,95" aria-hidden="true"></span>
+  <div class="wrap grid">
+    <div class="svc-side">
+      <h2 id="services-title">Services for <em>the whole family.</em></h2>
+      <p class="soft">Every service includes a consultation. Prices can change with hair length, density and the product used, and we confirm them before we start.</p>
+      <div class="tabs" role="tablist" aria-label="Service categories">
+        <button class="tab active" role="tab" id="t-cuts" aria-controls="tab-cuts" aria-selected="true" data-tab="cuts">Cuts and blow-dry</button>
+        <button class="tab" role="tab" id="t-colour" aria-controls="tab-colour" aria-selected="false" tabindex="-1" data-tab="colour">Colour</button>
+        <button class="tab" role="tab" id="t-treatments" aria-controls="tab-treatments" aria-selected="false" tabindex="-1" data-tab="treatments">Treatments</button>
+      </div>
+      <p class="svc-note">Not sure what you need? <a class="link" data-site-href="whatsapp" target="_blank" rel="noopener">Ask us on WhatsApp</a> for honest advice, or <a class="link" href="/book">book an appointment</a>.</p>
     </div>
 
     <!-- PRICES: update here and in services.js (booking page) -->
-    <div class="menu active" id="tab-cuts" role="tabpanel" aria-labelledby="t-cuts">
-      <div class="menu-item"><h3>Ladies Cut <small>R385</small></h3><p>Consultation, wash and a precision cut, finished naturally.</p></div>
-      <div class="menu-item"><h3>Ladies Cut &amp; Blow-Dry <small>R605</small></h3><p>Consultation, wash, precision cut and a polished blow-dry.</p></div>
-      <div class="menu-item"><h3>Blow-Dry <small>R275</small></h3><p>Wash and a smooth, bouncy or sleek finish. Includes flat iron.</p></div>
-      <div class="menu-item"><h3>Gents Haircut <small>R290</small></h3><p>A tailored scissor or clipper cut, finished and styled.</p></div>
-      <div class="menu-item"><h3>Kiddies Cut <small>R220</small></h3><p>Patient, school-ready cuts for boys and girls.</p></div>
-      <div class="menu-item"><h3>Upstyles &amp; Styling <small>On consultation</small></h3><p>Upstyles, curls and occasion styling for weddings, matric dances and events. Priced on consultation. <a class="link" data-site-href="whatsapp" target="_blank" rel="noopener">Enquire on WhatsApp</a></p></div>
-    </div>
+    <div class="menus">
+      <div class="menu active" id="tab-cuts" role="tabpanel" aria-labelledby="t-cuts">
+        <div class="menu-item"><h3>Ladies cut <small>R385</small></h3><p>Consultation, wash and a precision cut, finished naturally.</p></div>
+        <div class="menu-item"><h3>Ladies cut and blow‑dry <small>R605</small></h3><p>Consultation, wash, precision cut and a polished blow-dry.</p></div>
+        <div class="menu-item"><h3>Blow-dry <small>R275</small></h3><p>Wash and a smooth, bouncy or sleek finish. Includes flat iron.</p></div>
+        <div class="menu-item"><h3>Gents haircut <small>R290</small></h3><p>A tailored scissor or clipper cut, finished and styled.</p></div>
+        <div class="menu-item"><h3>Kiddies cut <small>R220</small></h3><p>Patient, school-ready cuts for boys and girls.</p></div>
+        <div class="menu-item"><h3>Upstyles and styling <small>On consultation</small></h3><p>Upstyles, curls and occasion styling for weddings, matric dances and events. <a class="link" data-site-href="whatsapp" target="_blank" rel="noopener">Enquire on WhatsApp</a></p></div>
+      </div>
 
-    <div class="menu" id="tab-colour" role="tabpanel" aria-labelledby="t-colour">
-      <div class="menu-item"><h3>Root Tint <small>R825</small></h3><p>Even regrowth coverage that blends into your existing colour.</p></div>
-      <div class="menu-item"><h3>Full Colour <small>R935</small></h3><p>Rich, even colour from roots to ends.</p></div>
-      <div class="menu-item"><h3>T-Panel Foils <small>R495</small></h3><p>10 to 15 foils along the parting and hairline for brightness where it shows.</p></div>
-      <div class="menu-item"><h3>Toner <small>R400</small></h3><p>Refreshes and perfects your tone, from cool blonde to warm brunette.</p></div>
-      <div class="menu-item"><h3>Half Head Highlights <small>R950</small></h3><p>Foils through the top and sides for dimension and brightness.</p></div>
-      <div class="menu-item"><h3>Full Head Highlights <small>R1,210</small></h3><p>All-over foils for maximum brightness and depth.</p></div>
-      <div class="menu-item"><h3>Half Head Balayage <small>R1,100</small></h3><p>Soft, hand-painted colour framing the face and top layers.</p></div>
-      <div class="menu-item"><h3>Full Head Balayage <small>R1,485</small></h3><p>Hand-painted, sun-kissed colour with a natural, low-maintenance grow-out.</p></div>
-    </div>
+      <div class="menu" id="tab-colour" role="tabpanel" aria-labelledby="t-colour">
+        <div class="menu-item"><h3>Root tint <small>R825</small></h3><p>Even regrowth coverage that blends into your existing colour.</p></div>
+        <div class="menu-item"><h3>Full colour <small>R935</small></h3><p>Rich, even colour from roots to ends.</p></div>
+        <div class="menu-item"><h3>T-panel foils <small>R495</small></h3><p>10 to 15 foils along the parting and hairline, for brightness where it shows.</p></div>
+        <div class="menu-item"><h3>Toner <small>R400</small></h3><p>Refreshes and perfects your tone, from cool blonde to warm brunette.</p></div>
+        <div class="menu-item"><h3>Half head highlights <small>R950</small></h3><p>Foils through the top and sides for dimension and brightness.</p></div>
+        <div class="menu-item"><h3>Full head highlights <small>R1,210</small></h3><p>All-over foils for the most brightness and depth.</p></div>
+        <div class="menu-item"><h3>Half head balayage <small>R1,100</small></h3><p>Soft, hand-painted colour framing the face and top layers.</p></div>
+        <div class="menu-item"><h3>Full head balayage <small>R1,485</small></h3><p>Hand-painted, sun-kissed colour with a natural, low-maintenance grow-out.</p></div>
+      </div>
 
-    <div class="menu" id="tab-treatments" role="tabpanel" aria-labelledby="t-treatments">
-      <div class="menu-item"><h3>In-Salon Basin Treatment <small>R250</small></h3><p>An intensive moisture and repair treatment at the basin.</p></div>
-      <div class="menu-item"><h3>Nanoplastia <small>from R950</small></h3><p>Smooths frizz and adds lasting softness and shine.</p><p class="tiers"><span>Short <b>R950</b></span><span>Medium <b>R1,155</b></span><span>Long <b>R1,375</b></span></p></div>
-      <div class="menu-item"><h3>Brazilian Hair Treatment <small>from R1,155</small></h3><p>Long-lasting smoothing for sleek, manageable, frizz-free hair.</p><p class="tiers"><span>Short <b>R1,155</b></span><span>Medium <b>R1,375</b></span><span>Long <b>R1,595</b></span></p></div>
-      <div class="menu-item"><h3>Botox Hair Treatment <small>from R650</small></h3><p>Deep reconstruction that restores softness, body and shine.</p><p class="tiers"><span>Short <b>R650</b></span><span>Medium <b>R850</b></span><span>Long <b>R1,050</b></span></p></div>
+      <div class="menu" id="tab-treatments" role="tabpanel" aria-labelledby="t-treatments">
+        <div class="menu-item"><h3>In-salon basin treatment <small>R250</small></h3><p>An intensive moisture and repair treatment at the basin.</p></div>
+        <div class="menu-item"><h3>Nanoplastia <small>from R950</small></h3><p>Smooths frizz and adds lasting softness and shine.</p><p class="tiers"><span>Short <b>R950</b></span><span>Medium <b>R1,155</b></span><span>Long <b>R1,375</b></span></p></div>
+        <div class="menu-item"><h3>Brazilian hair treatment <small>from R1,155</small></h3><p>Long-lasting smoothing for sleek, manageable, frizz-free hair.</p><p class="tiers"><span>Short <b>R1,155</b></span><span>Medium <b>R1,375</b></span><span>Long <b>R1,595</b></span></p></div>
+        <div class="menu-item"><h3>Botox hair treatment <small>from R650</small></h3><p>Deep reconstruction that restores softness, body and shine.</p><p class="tiers"><span>Short <b>R650</b></span><span>Medium <b>R850</b></span><span>Long <b>R1,050</b></span></p></div>
+      </div>
+      <p class="svc-note svc-note-m">Not sure what you need? <a class="link" data-site-href="whatsapp" target="_blank" rel="noopener">Ask us on WhatsApp</a> for honest advice.</p>
     </div>
-
-    <p class="menu-note reveal">Not sure what you need? <a class="link" data-site-href="whatsapp" target="_blank" rel="noopener">Ask us on WhatsApp</a> and we'll advise you honestly, or <a class="link" href="/book">book an appointment</a>.</p>
   </div>
+  <span class="sa" data-strand="38,95" aria-hidden="true"></span>
 </section>
 
 <!-- ================= PROCESS ================= -->
-<section class="section process">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow both">Your Appointment</span>
-      <h2>Luxury, <em>unhurried.</em></h2>
-      <p>From booking to the final mirror check, every step is designed around you.</p>
+<section class="process dark" aria-labelledby="process-title">
+  <span class="sa" data-strand="3,5" aria-hidden="true"></span>
+  <div class="wrap grid">
+    <div class="process-head reveal">
+      <h2 id="process-title">Your appointment, <em>unhurried.</em></h2>
+      <p>From the booking to the last look in the mirror, four steps and no rush.</p>
     </div>
-    <div class="steps">
-      <div class="step reveal"><h3>Book</h3><p>Fill in your details and book via WhatsApp in under a minute.</p></div>
-      <div class="step reveal"><h3>Consultation</h3><p>We start by listening: your hair, your lifestyle and the look you'd love, with honest advice.</p></div>
-      <div class="step reveal"><h3>Your Service</h3><p>Relax in a calm, private salon with professional products and expert, unhurried hands.</p></div>
-      <div class="step reveal"><h3>Leave Radiant</h3><p>Walk out feeling confident, with simple tips to keep your hair looking its best at home.</p></div>
-    </div>
+    <ol class="steps">
+      <li class="step reveal"><span class="bead" data-strand="c,c" aria-hidden="true"></span><span class="num">01</span><h3>Book</h3><p>Fill in your details and send the request on WhatsApp in under a minute.</p></li>
+      <li class="step reveal"><span class="bead" data-strand="c,c" aria-hidden="true"></span><span class="num">02</span><h3>Consultation</h3><p>We start by listening: your hair, your routine and the look you'd love, with honest advice.</p></li>
+      <li class="step reveal"><span class="bead" data-strand="c,c" aria-hidden="true"></span><span class="num">03</span><h3>Your service</h3><p>Relax in the private salon with professional products and expert, unhurried hands.</p></li>
+      <li class="step reveal"><span class="bead" data-strand="c,c" aria-hidden="true"></span><span class="sa sa-turn" data-strand="c,5" aria-hidden="true"></span><span class="num">04</span><h3>Leave radiant</h3><p>Walk out confident, with simple tips to keep your hair at its best at home.</p></li>
+    </ol>
   </div>
 </section>
 
 <!-- ================= GALLERY ================= -->
-<section class="section" id="gallery">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow both">Portfolio</span>
-      <h2>Recent <em>work.</em></h2>
-      <p>Real clients, real results: a glimpse of the cuts, colours and styles we create every week.</p>
+<section class="gallery-sec" id="gallery" aria-labelledby="gallery-title">
+  <span class="sa" data-strand="97,5" aria-hidden="true"></span>
+  <div class="wrap grid">
+    <div class="gal-head reveal">
+      <div>
+        <h2 id="gallery-title">Recent <em>work.</em></h2>
+        <p class="soft">Real clients from the salon chair: the cuts, colours and styles we do every week.</p>
+      </div>
     </div>
+  </div>
+  <div class="wrap">
     <!-- GALLERY: photos live in images/work/. To swap one, replace the file (keep the name) or edit the src/alt below. -->
     <div class="gallery reveal">
-      <a class="g tall" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/bridal-up-style.webp" alt="A romantic bridal up-style with soft curls" width="900" height="1351" loading="lazy"><span class="cap">Bridal Up-Style</span></a>
-      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/blonde-balayage-waves.webp" alt="Soft blonde balayage with loose waves" width="720" height="1027" loading="lazy"><span class="cap">Blonde Balayage</span></a>
-      <a class="g g-video" data-site-href="instagram" target="_blank" rel="noopener" aria-label="Watch more of our work on Instagram"><video src="images/work/recent-work-reel.mp4" poster="images/work/recent-work-reel-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="cap">Colour Reel</span><span class="play" aria-hidden="true"></span></a>
-      <a class="g tall" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/brunette-balayage.webp" alt="Brunette balayage with bouncy curls" width="720" height="1091" loading="lazy"><span class="cap">Brunette Balayage</span></a>
-      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/copper-colour.webp" alt="Vibrant copper hair colour" width="720" height="1035" loading="lazy"><span class="cap">Copper Colour</span></a>
-      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/natural-curls.webp" alt="Defined, healthy natural curls" width="720" height="929" loading="lazy"><span class="cap">Natural Curls</span></a>
-      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/sleek-blow-dry.webp" alt="Glossy, sleek straight blow-dry" width="720" height="997" loading="lazy"><span class="cap">Sleek Blow-Dry</span></a>
-      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/gents-textured-cut.webp" alt="Gentleman's textured cut" width="720" height="1129" loading="lazy"><span class="cap">Gents' Textured Cut</span></a>
-      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/gents-fade-highlights.webp" alt="Gentleman's skin fade with highlights" width="720" height="892" loading="lazy"><span class="cap">Fade &amp; Highlights</span></a>
-      <a class="g g-cta" data-site-href="instagram" target="_blank" rel="noopener"><span class="g-cta-in"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg><strong>More on Instagram</strong><small>@xquisite_styling</small></span></a>
+      <a class="g tall" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/brunette-balayage-c.webp" srcset="images/work/brunette-balayage-c-400.webp 400w, images/work/brunette-balayage-c.webp 720w" sizes="(max-width: 900px) 46vw, 23vw" alt="Brunette balayage with bouncy curls" width="720" height="940" loading="lazy"><span class="cap">Brunette balayage</span></a>
+      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/blonde-balayage-waves.webp" srcset="images/work/blonde-balayage-waves-400.webp 400w, images/work/blonde-balayage-waves.webp 720w" sizes="(max-width: 900px) 46vw, 23vw" alt="Soft blonde balayage with loose waves" width="720" height="1027" loading="lazy"><span class="cap">Blonde balayage</span></a>
+      <a class="g tall g-video" data-site-href="instagram" target="_blank" rel="noopener" aria-label="Colour reel: watch more of our work on Instagram"><video src="images/work/recent-work-reel.mp4" poster="images/work/recent-work-reel-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="cap">Colour reel</span><span class="play" aria-hidden="true"></span></a>
+      <a class="g tall" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/copper-colour.webp" srcset="images/work/copper-colour-400.webp 400w, images/work/copper-colour.webp 720w" sizes="(max-width: 900px) 46vw, 23vw" alt="Vibrant copper hair colour" width="720" height="1035" loading="lazy"><span class="cap">Copper colour</span></a>
+      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/natural-curls.webp" srcset="images/work/natural-curls-400.webp 400w, images/work/natural-curls.webp 720w" sizes="(max-width: 900px) 46vw, 23vw" alt="Defined, healthy natural curls" width="720" height="929" loading="lazy"><span class="cap">Natural curls</span></a>
+      <a class="g tall" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/gents-textured-cut.webp" srcset="images/work/gents-textured-cut-400.webp 400w, images/work/gents-textured-cut.webp 720w" sizes="(max-width: 900px) 46vw, 23vw" alt="Gentleman's textured cut" width="720" height="1129" loading="lazy"><span class="cap">Gents' textured cut</span></a>
+      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/sleek-blow-dry.webp" srcset="images/work/sleek-blow-dry-400.webp 400w, images/work/sleek-blow-dry.webp 720w" sizes="(max-width: 900px) 46vw, 23vw" alt="Glossy, sleek straight blow-dry" width="720" height="997" loading="lazy"><span class="cap">Sleek blow-dry</span></a>
+      <a class="g" data-site-href="instagram" target="_blank" rel="noopener"><img src="images/work/gents-fade-highlights.webp" srcset="images/work/gents-fade-highlights-400.webp 400w, images/work/gents-fade-highlights.webp 720w" sizes="(max-width: 900px) 46vw, 23vw" alt="Gentleman's skin fade with highlights" width="720" height="892" loading="lazy"><span class="cap">Fade and highlights</span></a>
     </div>
-    <div class="gallery-cta reveal"><a data-site-href="instagram" target="_blank" rel="noopener" class="btn btn-ghost">Follow on Instagram</a></div>
+    <div class="gal-foot reveal">
+      <a data-site-href="instagram" target="_blank" rel="noopener" class="btn btn-line">Follow on Instagram</a>
+      <p>New work most weeks on <a class="link" data-site-href="instagram" target="_blank" rel="noopener">@xquisite_styling</a></p>
+    </div>
   </div>
+  <span class="sa" data-strand="97,5" aria-hidden="true"></span>
 </section>
 
 <!-- ================= PROMISE ================= -->
-<section class="section promise">
-  <div class="wrap">
-    <span class="eyebrow both reveal">The Exquisite Promise</span>
-    <blockquote class="reveal">&ldquo;Every client leaves feeling more confident than when they arrived. That is the only standard we work to.&rdquo;</blockquote>
-    <div class="promise-grid">
-      <div class="reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#b08d3c" stroke-width="1.2" aria-hidden="true"><path d="M24 4l5.6 12.2L43 18l-9.8 9.2L35.6 41 24 34.4 12.4 41l2.4-13.8L5 18l13.4-1.8z"/></svg><h3>15+ Years of Skill</h3><p>Experience you can see in every detail of the finish.</p></div>
-      <div class="reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#b08d3c" stroke-width="1.2" aria-hidden="true"><path d="M24 42s-16-9.6-16-22a9 9 0 0116-5.6A9 9 0 0140 20c0 12.4-16 22-16 22z"/></svg><h3>Personal Care</h3><p>One-on-one attention. You are never just another booking.</p></div>
-      <div class="reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#b08d3c" stroke-width="1.2" aria-hidden="true"><path d="M16 6h16l-2 10h-12z"/><rect x="14" y="16" width="20" height="26" rx="3"/><path d="M20 26h8M20 32h8"/></svg><h3>Premium Products</h3><p>Professional, salon-grade colour and care products only.</p></div>
-      <div class="reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#b08d3c" stroke-width="1.2" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 12v12l8 5"/></svg><h3>Easy Booking</h3><p>Request on WhatsApp any time; we confirm your appointment personally.</p></div>
-    </div>
+<section class="promise" aria-labelledby="promise-title">
+  <div class="wrap grid">
+    <h2 id="promise-title" class="label reveal" style="grid-column:1/-1;margin:0 0 34px;font-family:var(--sans);font-size:12px;letter-spacing:.26em;line-height:1.3">The Exquisite promise</h2>
+    <blockquote class="reveal"><span class="hang">&ldquo;</span>Every client leaves feeling more confident than when they arrived. That is the only standard we work to.&rdquo;</blockquote>
+    <ul class="promise-list">
+      <li class="reveal"><h3>15+ years of skill</h3><p>Experience you can see in every detail of the finish.</p></li>
+      <li class="reveal"><h3>Personal care</h3><p>One client at a time. You are never just another booking.</p></li>
+      <li class="reveal"><h3>Professional products</h3><p>Salon-grade colour and care products only.</p></li>
+      <li class="reveal"><h3>Easy booking</h3><p>Send a request on WhatsApp any time, and we confirm your appointment personally.</p></li>
+    </ul>
   </div>
+  <span class="sa" data-strand="97,5" aria-hidden="true"></span>
 </section>
 
 <!-- ================= BOOK / CONTACT ================= -->
-<section class="section" id="book">
-  <div class="wrap book-grid" id="contact">
+<section class="book" id="book" aria-labelledby="book-heading">
+  <div class="wrap grid" id="contact">
     <div class="book-info reveal">
-      <span class="eyebrow">Reservations</span>
-      <h2>Reserve your<br><em>moment.</em></h2>
-      <p>Appointments are by booking only, so every client receives our full, unhurried attention.</p>
+      <h2 id="book-heading">Reserve your <em>moment.</em></h2>
+      <p>Appointments are by booking only, so every client gets our full, unhurried attention.</p>
       <ul class="contact-list">
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg>
-          <div><small>Call or WhatsApp</small><a data-site-href="tel" data-site="phone">071 499 4433</a></div>
-        </li>
-        <li data-needs="address">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          <div><small>Salon</small><a class="link" data-site-href="map" target="_blank" rel="noopener" data-site="address">154 Belvedere Road, Claremont, Cape Town</a></div>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 17V11l3-5h9l4 5h2v6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
-          <div><small>Home Visits</small><span>By special request. <a class="link" data-site-href="homevisit" target="_blank" rel="noopener">Ask on WhatsApp</a></span></div>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <div><small>Hours</small>
-            <div class="hours" id="hours"><span>Tue – Sat</span><span>09:00 – 17:00</span><span>Monday</span><span>Home visits by request</span><span>Sunday</span><span>Closed</span></div>
-          </div>
-        </li>
+        <li><small>Call or WhatsApp</small><div><a data-site-href="tel" data-site="phone">071 499 4433</a></div></li>
+        <li data-needs="address"><small>Salon</small><div><a class="link" data-site-href="map" target="_blank" rel="noopener" data-site="address">154 Belvedere Road, Claremont, Cape Town</a></div></li>
+        <li><small>Home visits</small><div>By special request. <a class="link" data-site-href="homevisit" target="_blank" rel="noopener">Ask on WhatsApp</a></div></li>
+        <li><small>Hours</small><div class="hours" id="hours"><span>Tue to Sat</span><span>09:00 to 17:00</span><span>Monday</span><span>Home visits by request</span><span>Sunday</span><span>Closed</span></div></li>
       </ul>
     </div>
 
     <form class="form wa-form reveal" data-wa-book novalidate aria-labelledby="book-title">
-      <h3 id="book-title">Book an Appointment</h3>
+      <span class="sa" data-strand="97,5" aria-hidden="true"></span>
+      <h3 id="book-title">Book an appointment</h3>
       <label class="fl"><span>Full name</span><input name="name" autocomplete="name" maxlength="80" required><em class="err-msg"></em></label>
       <label class="fl"><span>Service</span><select name="service" required></select><em class="err-msg"></em></label>
       <label class="fl"><span>Additional service <i>(optional)</i></span><select name="service2"></select></label>
@@ -908,7 +934,7 @@ footer a:hover{color:var(--gold-light)}
         <label class="fl"><span>Preferred time</span><select name="time"><option>Morning</option><option>Midday</option><option>Afternoon</option><option>Any time</option></select></label>
       </div>
       <label class="fl"><span>Notes <i>(optional)</i></span><textarea name="notes" rows="2" maxlength="400"></textarea></label>
-      <button type="submit" class="btn btn-gold wa-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.3a.5.5 0 000-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg>Book via WhatsApp</button>
+      <button type="submit" class="btn wa-btn" data-strand="c,c"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.3a.5.5 0 000-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg>Book via WhatsApp</button>
       <p class="wa-fallback" hidden>WhatsApp didn't open? <a target="_blank" rel="noopener">Tap here</a></p>
     </form>
   </div>
@@ -919,8 +945,8 @@ footer a:hover{color:var(--gold-light)}
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a href="#top" class="logo"><img class="logo-mark" src="images/logo-mark-sm.webp" alt="" width="120" height="162"><span class="logo-text"><span class="logo-main">Exquisite</span><span class="logo-sub">Styling</span></span></a>
-        <p class="foot-about">Over 15 years of hairdressing artistry for ladies, gents, boys and girls, in our private salon. Home visits by special request.</p>
+        <a href="#top" class="logo"><img class="logo-mark" src="images/logo-mark-sm.webp" alt="" width="120" height="162"><span class="logo-text"><span class="logo-main">Exquisite</span> <span class="logo-sub">Styling</span></span></a>
+        <p class="foot-about">Over 15 years of hairdressing for ladies, gents, boys and girls, in our private salon. Home visits by special request.</p>
         <div class="socials">
           <a data-site-href="facebook" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V11H7v4h3v9h4v-9h3l1-4h-4V8.6c0-.4.3-.6.7-.6z"/></svg></a>
           <a data-site-href="instagram" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
@@ -929,25 +955,28 @@ footer a:hover{color:var(--gold-light)}
       </div>
       <div>
         <h2>Explore</h2>
-        <ul><li><a href="#about">About</a></li><li><a href="#experience">The Salon</a></li><li><a href="#services">Services</a></li><li><a href="#gallery">Gallery</a></li></ul>
+        <ul><li><a href="#about">About</a></li><li><a href="#experience">The salon</a></li><li><a href="#services">Services</a></li><li><a href="#gallery">Work</a></li><li><a href="/book">Book online</a></li></ul>
       </div>
       <div>
         <h2>Services</h2>
-        <ul><li>Cuts &amp; Blow-Dry</li><li>Colour &amp; Balayage</li><li>Smoothing Treatments</li><li>Ladies, Gents &amp; Kids</li></ul>
+        <ul><li>Cuts and blow-dries</li><li>Colour and balayage</li><li>Smoothing treatments</li><li>Ladies, gents and kids</li></ul>
       </div>
       <div>
         <h2>Contact</h2>
         <ul>
           <li><a data-site-href="tel" data-site="phone">071 499 4433</a></li>
-          <li><a data-site-href="email" data-site="email">Xquisitestyling@gmail.com</a></li>
+          <li><a data-site-href="email" data-site="email">xquisitestyling@gmail.com</a></li>
           <li data-needs="address"><a data-site-href="map" target="_blank" rel="noopener" data-site="address">154 Belvedere Road, Claremont, Cape Town</a></li>
           <li><a data-site-href="instagram" target="_blank" rel="noopener">@xquisite_styling</a></li>
         </ul>
       </div>
     </div>
+  </div>
+  <p class="wordmark" aria-hidden="true">Exquisite</p>
+  <div class="wrap">
     <div class="foot-bottom">
-      <span>&copy; <span id="yr"></span> Exquisite Styling. All rights reserved.</span>
-      <span>Luxury Hair Salon &middot; Home visits by request</span>
+      <span>&copy; <span id="yr">2026</span> Exquisite Styling. All rights reserved.</span>
+      <span>Private hair salon in Claremont, Cape Town</span>
     </div>
   </div>
 </footer>
@@ -968,6 +997,8 @@ footer a:hover{color:var(--gold-light)}
     if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
   }), {threshold:.12, rootMargin:"0px 0px -40px 0px"});
   els.forEach(el => io.observe(el));
+  // Safety net: anything still hidden after 4 seconds is shown (e.g. very tall blocks on short screens).
+  setTimeout(() => document.querySelectorAll(".reveal:not(.in)").forEach(el => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); }), 4000);
 })();
 </script>
 <script>
@@ -991,10 +1022,16 @@ const SITE = window.SITE || {};
   document.getElementById("yr").textContent = new Date().getFullYear();
   } catch (err) { console.error("Contact details could not be filled in:", err); }
 
-  // Header on scroll
   const header = document.querySelector("header");
-  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 40);
-  onScroll(); window.addEventListener("scroll", onScroll, {passive:true});
+  const float = document.querySelector(".wa-float");
+  if ("IntersectionObserver" in window) {
+    // Header gets its solid background once the top of the page has scrolled away
+    new IntersectionObserver(([en]) => header.classList.toggle("scrolled", !en.isIntersecting)).observe(document.getElementById("sentinel"));
+    // The WhatsApp button steps aside while the booking form or the footer is on screen
+    const near = new Set();
+    const away = new IntersectionObserver(es => { es.forEach(en => en.isIntersecting ? near.add(en.target) : near.delete(en.target)); float.classList.toggle("away", near.size > 0); }, { rootMargin: "0px 0px -15% 0px" });
+    away.observe(document.getElementById("book")); away.observe(document.querySelector("footer"));
+  }
 
   // Mobile menu
   const burger = document.getElementById("burger");
@@ -1002,6 +1039,7 @@ const SITE = window.SITE || {};
     document.body.classList.toggle("nav-open", open);
     burger.setAttribute("aria-expanded", open);
     burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    if (window.lenis) open ? window.lenis.stop() : window.lenis.start();
   };
   burger.addEventListener("click", () => {
     const open = !document.body.classList.contains("nav-open");
@@ -1023,10 +1061,14 @@ const SITE = window.SITE || {};
   // Mark the section in view in the nav
   if ("IntersectionObserver" in window) {
     const navLinks = [...document.querySelectorAll('.nav-links a:not(.btn)')];
-    const spy = new IntersectionObserver(es => es.forEach(en => {
-      if (!en.isIntersecting) return;
-      navLinks.forEach(a => { const on = a.getAttribute("href") === "#" + en.target.id; a.classList.toggle("current", on); on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
-    }), { rootMargin: "-45% 0px -50% 0px" });
+    const seen = new Map();
+    const spy = new IntersectionObserver(es => {
+      es.forEach(en => seen.set(en.target.id, en.isIntersecting ? en.intersectionRect.height : 0));
+      let best = null, max = 0; seen.forEach((h, k) => { if (h > max) { max = h; best = k; } });
+      if (!best) return;
+      const id = best === "book" ? "contact" : best;
+      navLinks.forEach(a => { const on = a.getAttribute("href") === "#" + id; a.classList.toggle("current", on); on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
+    }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
     ["about","experience","services","gallery","book"].forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
   }
 
@@ -1039,7 +1081,7 @@ const SITE = window.SITE || {};
   tabs.forEach((t, i) => {
     t.addEventListener("click", () => selectTab(t));
     t.addEventListener("keydown", e => {
-      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      const d = (e.key === "ArrowRight" || e.key === "ArrowDown") ? 1 : (e.key === "ArrowLeft" || e.key === "ArrowUp") ? -1 : 0;
       if (!d) return;
       const n = tabs[(i + d + tabs.length) % tabs.length]; selectTab(n); n.focus(); e.preventDefault();
     });
@@ -1053,8 +1095,14 @@ const SITE = window.SITE || {};
       else reel.pause();
     }, { threshold: .4 }).observe(reel);
   }
-
 })();
 </script>
+<script>
+document.querySelectorAll(".g img").forEach(function(i){function d(){i.classList.add("ld")}if(i.complete&&i.naturalWidth)d();else{i.addEventListener("load",d);i.addEventListener("error",d)}});
+setTimeout(function(){document.querySelectorAll(".g img").forEach(function(i){i.classList.add("ld")})},8000);
+</script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="motion.js" defer></script>
 </body>
 </html>
