@@ -36,6 +36,7 @@
       const f = q(name).closest(".fl");
       f.classList.toggle("bad", !!msg);
       f.querySelector(".err-msg").textContent = msg || "";
+      if (msg) q(name).setAttribute("aria-invalid", "true"); else q(name).removeAttribute("aria-invalid");
     };
     ["name", "service", "date"].forEach((n) => q(n).addEventListener("input", () => setErr(n, "")));
     q("date").addEventListener("change", () => setErr("date", q("date").value ? dateProblem(q("date").value) : ""));
