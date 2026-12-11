@@ -354,6 +354,79 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://exquisitestylings.co.za/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I book?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Send a request on WhatsApp to 071 499 4433, or use the booking form, which opens WhatsApp with your details filled in. We reply personally to confirm a time, usually the same day during salon hours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is the salon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "154 Belvedere Road, Claremont, in Cape Town's Southern Suburbs. It is a private salon, and appointments are by booking only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When are you open?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tuesday to Saturday, 09:00 to 17:00. Mondays are kept for home visits. We are closed on Sundays and public holidays."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you do home visits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, by special request and subject to availability, mainly on Mondays. They suit weddings, matric dances, events, and elderly or home-bound clients. Any travel fee is quoted upfront."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you cut children's and men's hair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Kiddies cuts for boys and girls are R220, and a gents haircut is R290."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is balayage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Half head balayage is R1,100 and full head balayage is R1,485."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the price change on the day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Prices are a guide. Long or thick hair, or extra product, can change the final price, and we confirm it with you before we start."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you do wedding and matric dance hair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Upstyles and occasion styling are priced on consultation. Ask us on WhatsApp."
+      }
+    }
+  ]
+}
+</script>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
@@ -578,6 +651,24 @@ section{position:relative}
 .promise-list li{border-top:1px solid var(--line);padding-top:20px}
 .promise-list h3{font-size:27px;margin-bottom:8px}
 .promise-list p{color:var(--ink-soft);font-size:16px}
+
+/* ---------- FAQ ---------- */
+.faq{padding:140px 0 130px;background:var(--cream)}
+.faq-head{grid-column:1/5;align-self:start}
+.faq-head p{margin-top:24px;max-width:30ch}
+.faq-list{grid-column:6/13;border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line-soft)}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;min-height:44px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary h3{font-size:clamp(23px,2.2vw,29px)}
+.faq-item summary:hover h3{color:var(--gold-deep)}
+.faq-icon{flex:none;position:relative;width:16px;height:16px}
+.faq-icon::before,.faq-icon::after{content:"";position:absolute;left:0;top:50%;width:16px;height:1px;background:var(--gold-deep);transition:rotate .45s var(--ease)}
+.faq-icon::after{rotate:90deg}
+.faq-item[open] .faq-icon::after{rotate:0deg}
+.faq-item p{color:var(--ink-soft);font-size:16px;max-width:60ch;padding:0 40px 26px 0;margin-top:-6px}
+@media (max-width:900px){.faq{padding:100px 0}.faq-head{margin-bottom:40px}}
+@media (max-width:560px){.faq-item summary{padding:20px 0}.faq-item summary h3{font-size:22px}.faq-item p{padding-right:0}}
 
 .book{padding:140px 0 110px;background:var(--white)}
 .book-info{grid-column:1/6}
@@ -980,6 +1071,29 @@ main{position:relative;display:block}
       <li class="reveal"><h3>Professional products</h3><p>Salon-grade colour and care products only.</p></li>
       <li class="reveal"><h3>Easy booking</h3><p>Send a request on WhatsApp any time, and we confirm your appointment personally.</p></li>
     </ul>
+  </div>
+  <span class="sa" data-strand="97,5" aria-hidden="true"></span>
+</section>
+
+<!-- ================= FAQ ================= -->
+<!-- FAQ: each answer here must match the FAQPage structured data in the <head>. Edit both together. -->
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <span class="sa" data-strand="97,5" aria-hidden="true"></span>
+  <div class="wrap grid">
+    <div class="faq-head reveal">
+      <h2 id="faq-title">Good to <em>know.</em></h2>
+      <p class="soft">Quick answers to what clients ask most. Anything else, just ask on WhatsApp.</p>
+    </div>
+    <div class="faq-list reveal">
+      <details class="faq-item" open><summary><h3>How do I book?</h3><span class="faq-icon" aria-hidden="true"></span></summary><p>Send a request on WhatsApp to <a class="link" href="https://wa.me/27714994433" data-site-href="whatsapp" target="_blank" rel="noopener">071&nbsp;499&nbsp;4433</a>, or use the <a class="link" href="#book">booking form</a>, which opens WhatsApp with your details filled in. We reply personally to confirm a time, usually the same day during salon hours.</p></details>
+      <details class="faq-item"><summary><h3>Where is the salon?</h3><span class="faq-icon" aria-hidden="true"></span></summary><p>154 Belvedere Road, Claremont, in Cape Town&rsquo;s Southern Suburbs. It is a private salon, and appointments are by booking only.</p></details>
+      <details class="faq-item"><summary><h3>When are you open?</h3><span class="faq-icon" aria-hidden="true"></span></summary><p>Tuesday to Saturday, 09:00 to 17:00. Mondays are kept for home visits. We are closed on Sundays and public holidays.</p></details>
+      <details class="faq-item"><summary><h3>Do you do home visits?</h3><span class="faq-icon" aria-hidden="true"></span></summary><p>Yes, by special request and subject to availability, mainly on Mondays. They suit weddings, matric dances, events, and elderly or home-bound clients. Any travel fee is quoted upfront.</p></details>
+      <details class="faq-item"><summary><h3>Do you cut children&rsquo;s and men&rsquo;s hair?</h3><span class="faq-icon" aria-hidden="true"></span></summary><p>Yes. Kiddies cuts for boys and girls are R220, and a gents haircut is R290.</p></details>
+      <details class="faq-item"><summary><h3>How much is balayage?</h3><span class="faq-icon" aria-hidden="true"></span></summary><p>Half head balayage is R1,100 and full head balayage is R1,485.</p></details>
+      <details class="faq-item"><summary><h3>Can the price change on the day?</h3><span class="faq-icon" aria-hidden="true"></span></summary><p>Prices are a guide. Long or thick hair, or extra product, can change the final price, and we confirm it with you before we start.</p></details>
+      <details class="faq-item"><summary><h3>Do you do wedding and matric dance hair?</h3><span class="faq-icon" aria-hidden="true"></span></summary><p>Yes. Upstyles and occasion styling are priced on consultation. <a class="link" href="https://wa.me/27714994433" data-site-href="whatsapp" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p></details>
+    </div>
   </div>
   <span class="sa" data-strand="97,5" aria-hidden="true"></span>
 </section>
