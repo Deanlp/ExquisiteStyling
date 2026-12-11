@@ -18,6 +18,8 @@
 <meta property="og:image:alt" content="Exquisite Styling, luxury hair salon in Cape Town">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fbf8f2">
+<!-- Content is only hidden for the scroll-reveal effect once JavaScript is confirmed to be running. -->
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="/fonts/cormorant-garamond-300_500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jost-300_500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
@@ -577,10 +579,10 @@ footer a:hover{color:var(--gold-light)}
 .wa-float svg{width:28px;height:28px;color:#fff}
 
 /* ---------- Reveal ---------- */
-.reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease}
-.reveal.in,.reveal:focus-within{opacity:1;transform:none}
-.reveal:focus-within{transition:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.marquee-track,.scroll-cue::after,.arch-mark,.menu{animation:none}.btn:hover,.tab:hover,.way:hover{transform:none}html{scroll-behavior:auto}}
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease}
+.js .reveal.in,.js .reveal:focus-within{opacity:1;transform:none}
+.js .reveal:focus-within{transition:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}.marquee-track,.scroll-cue::after,.arch-mark,.menu{animation:none}.btn:hover,.tab:hover,.way:hover{transform:none}html{scroll-behavior:auto}}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1024px){
@@ -958,8 +960,21 @@ footer a:hover{color:var(--gold-light)}
 <script src="services.js"></script>
 <script src="booking-form.js" defer></script>
 <script>
-const SITE = window.SITE;
+// Reveal on scroll. Runs first, on its own, so a problem further down can never leave the page hidden.
 (function(){
+  const els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) { els.forEach(el => el.classList.add("in")); return; }
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  }), {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+  els.forEach(el => io.observe(el));
+})();
+</script>
+<script>
+const SITE = window.SITE || {};
+(function(){
+  // Contact details from site.js. Wrapped so a missing or broken site.js can't stop the menu and tabs from working.
+  try {
   const links = {
     tel:       "tel:" + SITE.phone.replace(/[^\d+]/g,""),
     whatsapp:  "https://wa.me/" + SITE.whatsapp,
@@ -974,6 +989,7 @@ const SITE = window.SITE;
   document.querySelectorAll("[data-needs]").forEach(el => { if (!SITE[el.dataset.needs]) el.remove(); });
   document.getElementById("hours").innerHTML = SITE.hours.map(h => `<span>${h[0]}</span><span>${h[1]}</span>`).join("");
   document.getElementById("yr").textContent = new Date().getFullYear();
+  } catch (err) { console.error("Contact details could not be filled in:", err); }
 
   // Header on scroll
   const header = document.querySelector("header");
@@ -1038,11 +1054,6 @@ const SITE = window.SITE;
     }, { threshold: .4 }).observe(reel);
   }
 
-  // Reveal on scroll
-  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(en => {
-    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-  }), {threshold:.12, rootMargin:"0px 0px -40px 0px"}) : null;
-  document.querySelectorAll(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
 })();
 </script>
 </body>
